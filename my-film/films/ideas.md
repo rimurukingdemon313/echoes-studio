@@ -5,7 +5,7 @@
 - [x] SOUP: one shot, one soup kettle, one surrender (Kettle War, 1784)
 - [x] BALLOONS (air): 1,100 men fool an army with inflatable tanks and loudspeakers (Ghost Army, 1944)
 - [ ] LIAR: a spy invents 27 agents, and both sides give him a medal (Agent Garbo)
-- [ ] GENERAL: a penguin is promoted to Major General (Nils Olav)
+- [x] GENERAL (being made, do not start it): a penguin is promoted to Major General (Nils Olav)
 - [x] CAKE: a pastry chef's bill helps start a war (France and Mexico, 1838)
 - [ ] BEAR: a bear joins the Polish army (Wojtek). The ammunition story is reported, not documented
 - [ ] PLUS ONE: 80 men leave, 81 come home (Liechtenstein, 1866). A popular legend, say so
@@ -16,7 +16,7 @@
 Invented stories (the owner allowed them on 26 December 2026; mix them in, about one in three):
 
 - [ ] FRIDGE: vegetables against cake, at night, when the door closes and the light goes out
-- [ ] MOON: a tiny king declares war on the Moon because it keeps following him
+- [x] MOON (being made, do not start it): a tiny king declares war on the Moon because it keeps following him
 - [ ] CHAIR: two tiny countries fight 100 years over one chair, then somebody brings a second chair
 - [ ] PIGEONS: the pigeons of the park hold a meeting. The statue is theirs now
 - [ ] BLOCKS: a square world finds one round ball. Our own blocky paper people, never characters, names or logos from Roblox or any other game
