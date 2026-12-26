@@ -1,0 +1,38 @@
+"""Score for OOPS: a sea shanty that forgets what it was doing. Run: python sound/oops.py"""
+from kit import *
+
+song(1350); say("oops")
+def shanty(a, b, vol=1.0, slow=1.0):
+    B = ((50, 57, 62), (48, 55, 60), (45, 52, 57), (50, 57, 62))
+    for i, at in enumerate(np.arange(a, b, 7.5 * slow)):
+        c = B[(i // 6) % 4]; put(at, pluck(c[0] if i % 3 == 0 else c[1 + i % 2], .5, .7), (.7 if i % 3 == 0 else .36) * vol, (i % 3 - 1) * .3)
+        if i % 6 == 3: put(at, tick(), .3 * vol)
+def sea(a, b, vol):
+    n = int((b - a) / 30 * SR); x = np.arange(n) / SR; put(a, low(rng.normal(size=n), 700) * (.4 + .6 * np.sin(2 * np.pi * .16 * x) ** 2) * np.minimum(1, x * 2) * np.minimum(1, (x[-1] - x) * 2), vol)
+acc = lambda n, d: reedy(n, d) + .5 * reedy(n + 12, d)
+sea(0, 150, .5); put(0, boom(), 1.1)
+for i, n in enumerate((38, 45, 50, 53)): put(6, brass(n, 1.6), .34, (i - 1.5) * .4)
+put(47, boom(), .9); put(49, crash(1.4), .8); put(97, thump(100, 32, .8), 1.4); put(97, brass(50, 1.2, -1), .4); put(97, brass(53, 1.2, -1), .3)
+sea(150, 315, .25); shanty(150, 315, .6, 1.33); play(170, [(74, 1.5), (72, .5), (69, 2), (67, 1), (69, 2)], acc, .22)
+put(224, boing(.5), .4); put(250, whistle(88, .2, 82), .2, .4); put(262, whistle(88, .3, 80), .2)
+shanty(315, 525); play(315, [(74, .5), (74, .5), (77, .5), (74, .5), (72, 1), (69, 1), (72, .5), (72, .5), (76, .5), (72, .5), (69, 2)], acc, .3); put(327, thump(140, 60, .1), .8)
+put(439, bubble(500, 900, .12), .7)
+for i in range(5): put(420 + i * 9, snare(), .16)
+put(502, xylo(81, .3), .4); put(529, boom(), .8); put(529, brass(62, .5), .5); put(529, brass(68, .5), .4)
+shanty(583, 645, .6); play(585, [(74, .5), (72, .5), (69, .5), (67, .5), (62, 1.5)], acc, .26); put(590, swish(1.2), .3)
+sea(645, 900, .22)
+for at, n in ((667, 74), (711, 72), (797, 69)): put(at, thump(140, 60, .1), .7); put(at, xylo(n, .8), .5)
+for i, at in enumerate((690, 735, 780, 825)): put(at, pluck(50 - i, .9, .3), .5); put(at + 15, tick(), .25)
+for i in range(3): put(857 + i * 9, whistle(90, .22, 80), .28, .5 - i * .25)
+put(881, boing(.4), .6); put(882, bubble(300, 600, .1), .6)
+put(959, thump(140, 60, .1), .7)
+for i in range(9): put(905 + i * 8, tick(.03), .35, (-1) ** i * .3)
+for i in range(4): put(984 + i * 12, swish(.12), .4, (-1) ** i * .4)
+put(1050, high(rng.normal(size=int(.3 * SR)), 1200) * np.exp(-t(.3) * 9), .3); put(1052, brass(63, .35), .5); put(1052, brass(57, .35), .5)
+for i in range(8): put(1062 + i * 7.5, thump(80, 45, .1), .9)
+shanty(1125, 1245, 1.1); play(1125, [(74, .5), (74, .5), (77, .5), (74, .5), (81, 1), (77, 1), (76, .5), (77, .5), (79, .5), (76, .5), (74, 1)], acc, .32)
+for i in range(6): put(1203 + i * 4, tick(), .3)
+put(1225, crash(), .5)
+for i, n in enumerate((62, 69, 74, 78, 74, 69)): put(1246 + i * 14, xylo(n, 1.2), .3); put(1246 + i * 14, pluck(n - 12, 1.2, .3), .24)
+put(1320, whistle(82, .25, 78), .12)
+save("oops")

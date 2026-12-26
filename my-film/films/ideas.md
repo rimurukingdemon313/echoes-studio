@@ -8,22 +8,22 @@
 - [x] GENERAL: a penguin is promoted to Major General (Nils Olav)
 - [x] CAKE: a pastry chef's bill helps start a war (France and Mexico, 1838)
 - [ ] BEAR: a bear joins the Polish army (Wojtek). The ammunition story is reported, not documented
-- [x] PLUS ONE (mini, being made, do not start it): 80 men leave, 81 come home (Liechtenstein, 1866). A popular legend, say so
-- [x] OOPS (mini, being made, do not start it): a war everyone forgot to end for 335 years. Historians doubt it was ever a war, say so
+- [x] PLUS ONE (mini, made): 80 men leave, 81 come home (Liechtenstein, 1866). A popular legend, say so
+- [x] OOPS (mini, made): a war everyone forgot to end for 335 years. Historians doubt it was ever a war, say so
 
 - [x] SOCKS: missing socks have joined the army. Invented
 
 Invented stories (the owner allowed them on 26 December 2026; mix them in, about one in three):
 
-- [x] FRIDGE (mini, being made, do not start it): vegetables against cake, at night, when the door closes and the light goes out
-- [x] MOON (being made, do not start it): a tiny king declares war on the Moon because it keeps following him
-- [x] CHAIR (mini, being made, do not start it): two tiny countries fight 100 years over one chair, then somebody brings a second chair
-- [x] PIGEONS (mini, being made, do not start it): the pigeons of the park hold a meeting. The statue is theirs now
-- [x] BLOCKS (mini, being made, do not start it): a square world finds one round ball. Our own blocky paper people, never characters, names or logos from Roblox or any other game
+- [x] FRIDGE (mini, made): vegetables against cake, at night, when the door closes and the light goes out
+- [x] MOON (made): a tiny king declares war on the Moon because it keeps following him
+- [x] CHAIR (mini, made): two tiny countries fight 100 years over one chair, then somebody brings a second chair
+- [x] PIGEONS (mini, made): the pigeons of the park hold a meeting. The statue is theirs now
+- [x] BLOCKS (mini, made): a square world finds one round ball. Our own blocky paper people, never characters, names or logos from Roblox or any other game
 
 An invented story says so in the first line of its description ("Not a true story. Probably."), never carries a real
 country's or person's name, and its title does not claim it happened. True stories stay exactly true: viewers check.
 
 When fewer than 6 are left, find 10 more: strange, visual, understood without a voice.
 
-- [x] ALARM (mini, being made, do not start it): you against the alarm clock. Invented
+- [x] ALARM (mini, made): you against the alarm clock. Invented

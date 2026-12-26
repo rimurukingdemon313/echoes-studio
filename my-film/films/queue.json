@@ -111,6 +111,137 @@
   "voice": "pig"
  },
  {
+  "slug": "soup",
+  "comp": "Soup",
+  "kind": "film",
+  "frames": 4125,
+  "audio": "soup",
+  "thumb": "Soup-thumb",
+  "title": "The Soup War",
+  "description": "One cannonball hit one pot of soup. Then somebody declared war. The Kettle War, 1784.\n\nThe war is real. The soup is how people have told it for generations.\n\nSources:\nhttps://en.wikipedia.org/wiki/Kettle_War\nhttps://www.amusingplanet.com/2020/03/the-kettle-war.html\nhttps://en.wikipedia.org/wiki/Treaty_of_Fontainebleau_(1785)\n\nPaper world made in code, with AI help and an AI voice.\n\n#history #funny #animation #soup #food",
+  "tags": [
+   "kettle war",
+   "kettle war 1784",
+   "joseph ii",
+   "dutch history",
+   "history",
+   "funny history",
+   "animation",
+   "paper animation",
+   "weird history",
+   "strange wars"
+  ],
+  "voice": "soup"
+ },
+ {
+  "slug": "air",
+  "comp": "Air",
+  "kind": "film",
+  "frames": 3120,
+  "audio": "air",
+  "thumb": "Air-thumb",
+  "title": "The Balloon Army",
+  "description": "1,100 artists. Hundreds of rubber tanks. One very big lie. The Ghost Army, 1944 and 1945.\n\nThe tank with the hole is our joke. The rest really happened.\n\nSources:\nhttps://ghostarmy.org/about/history\nhttps://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/\nhttps://www.history.com/articles/ghost-army-world-war-ii\n\nPaper world made in code, with AI help and an AI voice.\n\n#history #funny #animation #ww2 #tank",
+  "tags": [
+   "ghost army",
+   "ww2",
+   "funny history",
+   "history animation",
+   "true story",
+   "weird history",
+   "inflatable tank",
+   "military history",
+   "paper animation"
+  ],
+  "voice": "air"
+ },
+ {
+  "slug": "cake",
+  "comp": "Cake",
+  "kind": "film",
+  "frames": 3210,
+  "audio": "cake",
+  "thumb": "Cake-thumb",
+  "title": "The War Over Cake",
+  "description": "He wanted money for his cakes. France sent warships. The Pastry War, 1838.\n\nThe cakes were only one item on France's list, but they gave the war its name. People were hurt in the real one.\n\nSources:\nhttps://www.history.com/articles/pastry-war-france-mexico\nhttps://www.mentalfloss.com/history/military/pastries-cost-santa-anna-his-leg\nhttps://en.wikipedia.org/wiki/Pastry_War\n\nPaper world made in code, with AI help and an AI voice.\n\n#history #funny #animation #cake #mexico",
+  "tags": [
+   "pastry war",
+   "funny history",
+   "history animation",
+   "true story",
+   "weird history",
+   "santa anna",
+   "mexico history",
+   "weird wars",
+   "paper animation"
+  ],
+  "voice": "cake"
+ },
+ {
+  "slug": "socks",
+  "comp": "Socks",
+  "kind": "film",
+  "frames": 2595,
+  "thumb": "Socks-thumb",
+  "title": "Where Lost Socks Go",
+  "description": "Not a true story. Probably. The Great Sock War, from the top drawer to the washing machine.\n\nPaper world made in code, with AI help and an AI voice.\n\n#funny #animation #socks #comedy #shortfilm",
+  "audio": "socks",
+  "voice": "socks",
+  "tags": [
+   "funny animation",
+   "socks",
+   "missing socks",
+   "paper animation",
+   "stop motion style",
+   "comedy short film",
+   "weird wars",
+   "cartoon"
+  ]
+ },
+ {
+  "slug": "general",
+  "comp": "General",
+  "kind": "film",
+  "frames": 2865,
+  "thumb": "General-thumb",
+  "title": "The Penguin General",
+  "description": "A real penguin. A real major general. Sir Nils Olav, Edinburgh Zoo, since 1972. Three penguins have held the job.\n\nSources:\nhttps://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands\nhttps://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192\nhttps://en.wikipedia.org/wiki/Nils_Olav\n\nPaper world made in code, with AI help and an AI voice.\n\n#penguin #funny #history #animation #norway",
+  "audio": "general",
+  "voice": "general",
+  "tags": [
+   "penguin",
+   "nils olav",
+   "funny history",
+   "true story",
+   "edinburgh zoo",
+   "norway",
+   "weird history",
+   "paper animation",
+   "king penguin"
+  ]
+ },
+ {
+  "slug": "moon",
+  "comp": "Moon",
+  "kind": "film",
+  "frames": 2295,
+  "start": 0,
+  "audio": "moon",
+  "voice": "moon",
+  "title": "He declared WAR on the Moon",
+  "description": "Not a true story. Probably. The Moon follows the king home every night. The king has had enough.\n\nPaper world made in code, with AI help and an AI voice.\n\n#moon #funny #king #animation #story",
+  "tags": [
+   "moon",
+   "king",
+   "fairy tale",
+   "bedtime story",
+   "funny animation",
+   "paper animation",
+   "comedy"
+  ],
+  "thumb": "Moon-thumb"
+ },
+ {
   "slug": "soup-stop-short",
   "comp": "Soup-short-1",
   "kind": "short",
@@ -134,27 +265,25 @@
   "voice": "soup"
  },
  {
-  "slug": "soup",
-  "comp": "Soup",
-  "kind": "film",
-  "frames": 4125,
-  "audio": "soup",
-  "thumb": "Soup-thumb",
-  "title": "The Soup War",
-  "description": "One cannonball hit one pot of soup. Then somebody declared war. The Kettle War, 1784.\n\nThe war is real. The soup is how people have told it for generations.\n\nSources:\nhttps://en.wikipedia.org/wiki/Kettle_War\nhttps://www.amusingplanet.com/2020/03/the-kettle-war.html\nhttps://en.wikipedia.org/wiki/Treaty_of_Fontainebleau_(1785)\n\nPaper world made in code, with AI help and an AI voice.\n\n#history #funny #animation #soup #food",
+  "slug": "blocks-short",
+  "comp": "Blocks-short",
+  "kind": "short",
+  "frames": 900,
+  "start": 0,
+  "audio": "blocks",
+  "voice": "blocks",
+  "title": "Square world. One ball.",
+  "description": "Not a true story. Probably. Everything was square. Then something rolled in.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #football #soccer #funny #animation",
   "tags": [
-   "kettle war",
-   "kettle war 1784",
-   "joseph ii",
-   "dutch history",
-   "history",
-   "funny history",
-   "animation",
+   "blocky",
+   "square world",
+   "football",
+   "soccer",
+   "funny animation",
    "paper animation",
-   "weird history",
-   "strange wars"
-  ],
-  "voice": "soup"
+   "comedy",
+   "shorts"
+  ]
  },
  {
   "slug": "soup-war-short",
@@ -180,6 +309,48 @@
   "voice": "soup"
  },
  {
+  "slug": "fridge-short",
+  "comp": "Fridge-short",
+  "kind": "short",
+  "frames": 960,
+  "start": 0,
+  "audio": "fridge",
+  "voice": "fridge",
+  "title": "Your fridge at 2 AM",
+  "description": "Not a true story. Probably. Vegetables against cake. Somebody always loses.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #food #animation #midnightsnack",
+  "tags": [
+   "fridge",
+   "food animation",
+   "broccoli",
+   "cake",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
+ },
+ {
+  "slug": "pigeons-short",
+  "comp": "Pigeons-short",
+  "kind": "short",
+  "frames": 690,
+  "start": 0,
+  "audio": "pigeons",
+  "voice": "pigeons",
+  "title": "The pigeons want your sandwich",
+  "description": "Not a true story. Probably. The Monday meeting has three points.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #pigeons #funny #animals #animation",
+  "tags": [
+   "pigeons",
+   "birds",
+   "mafia parody",
+   "sandwich",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
+ },
+ {
   "slug": "air-strong-short",
   "comp": "Air-short-1",
   "kind": "short",
@@ -203,26 +374,26 @@
   "voice": "air"
  },
  {
-  "slug": "air",
-  "comp": "Air",
-  "kind": "film",
-  "frames": 3120,
-  "audio": "air",
-  "thumb": "Air-thumb",
-  "title": "The Balloon Army",
-  "description": "1,100 artists. Hundreds of rubber tanks. One very big lie. The Ghost Army, 1944 and 1945.\n\nThe tank with the hole is our joke. The rest really happened.\n\nSources:\nhttps://ghostarmy.org/about/history\nhttps://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/\nhttps://www.history.com/articles/ghost-army-world-war-ii\n\nPaper world made in code, with AI help and an AI voice.\n\n#history #funny #animation #ww2 #tank",
+  "slug": "oops-short",
+  "comp": "Oops-short",
+  "kind": "short",
+  "frames": 1350,
+  "start": 0,
+  "audio": "oops",
+  "voice": "oops",
+  "title": "They FORGOT the war",
+  "description": "The Three Hundred and Thirty Five Years' War: the Netherlands and the Isles of Scilly, 1651 to 1986. The peace of 1986 is real. Historians doubt that the war was ever properly declared, which makes it even better.\n\nRead more:\nhttps://en.wikipedia.org/wiki/Three_Hundred_and_Thirty_Five_Years%27_War\nhttps://historic-uk.com/HistoryUK/HistoryofEngland/The-335-Year-War-the-Longest-War-in-History\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #netherlands #animation",
   "tags": [
-   "ghost army",
-   "ww2",
-   "funny history",
-   "history animation",
-   "true story",
-   "weird history",
-   "inflatable tank",
-   "military history",
-   "paper animation"
-  ],
-  "voice": "air"
+   "335 years war",
+   "isles of scilly",
+   "netherlands",
+   "longest war",
+   "history",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
  },
  {
   "slug": "air-hole-short",
@@ -248,6 +419,27 @@
   "voice": "air"
  },
  {
+  "slug": "alarm-short",
+  "comp": "Alarm-short",
+  "kind": "short",
+  "frames": 795,
+  "start": 0,
+  "audio": "alarm",
+  "voice": "alarm",
+  "title": "You vs your alarm",
+  "description": "Not a true story. Probably. Three rounds. One pillow. One window.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #relatable #funny #morning #animation",
+  "tags": [
+   "alarm clock",
+   "morning",
+   "relatable",
+   "monday",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
+ },
+ {
   "slug": "cake-wreck-short",
   "comp": "Cake-short-1",
   "kind": "short",
@@ -271,26 +463,25 @@
   "voice": "cake"
  },
  {
-  "slug": "cake",
-  "comp": "Cake",
-  "kind": "film",
-  "frames": 3210,
-  "audio": "cake",
-  "thumb": "Cake-thumb",
-  "title": "The War Over Cake",
-  "description": "He wanted money for his cakes. France sent warships. The Pastry War, 1838.\n\nThe cakes were only one item on France's list, but they gave the war its name. People were hurt in the real one.\n\nSources:\nhttps://www.history.com/articles/pastry-war-france-mexico\nhttps://www.mentalfloss.com/history/military/pastries-cost-santa-anna-his-leg\nhttps://en.wikipedia.org/wiki/Pastry_War\n\nPaper world made in code, with AI help and an AI voice.\n\n#history #funny #animation #cake #mexico",
+  "slug": "chair-short",
+  "comp": "Chair-short",
+  "kind": "short",
+  "frames": 780,
+  "start": 0,
+  "audio": "chair",
+  "voice": "chair",
+  "title": "100 years. One chair.",
+  "description": "Not a true story. Probably. Two countries want to sit down.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #war #goose #animation",
   "tags": [
-   "pastry war",
-   "funny history",
-   "history animation",
-   "true story",
-   "weird history",
-   "santa anna",
-   "mexico history",
-   "weird wars",
-   "paper animation"
-  ],
-  "voice": "cake"
+   "chair",
+   "tiny war",
+   "goose",
+   "funny war",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
  },
  {
   "slug": "cake-leg-short",
@@ -316,6 +507,27 @@
   "voice": "cake"
  },
  {
+  "slug": "plusone-short",
+  "comp": "PlusOne-short",
+  "kind": "short",
+  "frames": 990,
+  "start": 0,
+  "audio": "plusone",
+  "voice": "plusone",
+  "title": "80 left. 81 came back.",
+  "description": "Liechtenstein, 1866. Eighty soldiers guarded a mountain pass, had no battle, and are said to have come home with one extra friend. The friend is part legend: stories disagree about who he was.\n\nRead more:\nhttps://en.wikipedia.org/wiki/Military_history_of_Liechtenstein\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #liechtenstein #animation",
+  "tags": [
+   "liechtenstein",
+   "1866",
+   "smallest army",
+   "history",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
+ },
+ {
   "slug": "socks-drawer-short",
   "comp": "Socks-short-1",
   "kind": "short",
@@ -323,49 +535,6 @@
   "start": 360,
   "title": "The underwear stays neutral.",
   "description": "Not a true story. Probably. Left sock against right sock, one dresser, no mercy.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #socks #animation #comedy",
-  "audio": "socks",
-  "voice": "socks",
-  "tags": [
-   "funny animation",
-   "socks",
-   "missing socks",
-   "paper animation",
-   "stop motion style",
-   "comedy short film",
-   "weird wars",
-   "cartoon",
-   "shorts"
-  ]
- },
- {
-  "slug": "socks",
-  "comp": "Socks",
-  "kind": "film",
-  "frames": 2595,
-  "thumb": "Socks-thumb",
-  "title": "Where Lost Socks Go",
-  "description": "Not a true story. Probably. The Great Sock War, from the top drawer to the washing machine.\n\nPaper world made in code, with AI help and an AI voice.\n\n#funny #animation #socks #comedy #shortfilm",
-  "audio": "socks",
-  "voice": "socks",
-  "tags": [
-   "funny animation",
-   "socks",
-   "missing socks",
-   "paper animation",
-   "stop motion style",
-   "comedy short film",
-   "weird wars",
-   "cartoon"
-  ]
- },
- {
-  "slug": "socks-tunnel-short",
-  "comp": "Socks-short-2",
-  "kind": "short",
-  "frames": 1530,
-  "start": 1065,
-  "title": "That's NOT a tunnel.",
-  "description": "Not a true story. Probably. Four brave socks, one very bad idea.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #socks #laundry #animation",
   "audio": "socks",
   "voice": "socks",
   "tags": [
@@ -404,25 +573,45 @@
   ]
  },
  {
-  "slug": "general",
-  "comp": "General",
-  "kind": "film",
-  "frames": 2865,
-  "thumb": "General-thumb",
-  "title": "The Penguin General",
-  "description": "A real penguin. A real major general. Sir Nils Olav, Edinburgh Zoo, since 1972. Three penguins have held the job.\n\nSources:\nhttps://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands\nhttps://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192\nhttps://en.wikipedia.org/wiki/Nils_Olav\n\nPaper world made in code, with AI help and an AI voice.\n\n#penguin #funny #history #animation #norway",
-  "audio": "general",
-  "voice": "general",
+  "slug": "moon-follows-short",
+  "comp": "Moon-short-1",
+  "kind": "short",
+  "frames": 720,
+  "start": 0,
+  "audio": "moon",
+  "voice": "moon",
+  "title": "The Moon is following him",
+  "description": "Not a true story. Probably. A king, a tree, and a thousand arrows.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #moon #funny #king #animation",
   "tags": [
-   "penguin",
-   "nils olav",
-   "funny history",
-   "true story",
-   "edinburgh zoo",
-   "norway",
-   "weird history",
+   "moon",
+   "king",
+   "fairy tale",
+   "funny animation",
    "paper animation",
-   "king penguin"
+   "comedy",
+   "shorts"
+  ]
+ },
+ {
+  "slug": "socks-tunnel-short",
+  "comp": "Socks-short-2",
+  "kind": "short",
+  "frames": 1530,
+  "start": 1065,
+  "title": "That's NOT a tunnel.",
+  "description": "Not a true story. Probably. Four brave socks, one very bad idea.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #socks #laundry #animation",
+  "audio": "socks",
+  "voice": "socks",
+  "tags": [
+   "funny animation",
+   "socks",
+   "missing socks",
+   "paper animation",
+   "stop motion style",
+   "comedy short film",
+   "weird wars",
+   "cartoon",
+   "shorts"
   ]
  },
  {
@@ -449,83 +638,20 @@
   ]
  },
  {
-  "slug": "fridge-short",
-  "comp": "Fridge-short",
+  "slug": "moon-dark-short",
+  "comp": "Moon-short-2",
   "kind": "short",
-  "frames": 960,
-  "start": 0,
-  "audio": "fridge",
-  "voice": "fridge",
-  "title": "Your fridge at 2 AM",
-  "description": "Not a true story. Probably. Vegetables against cake. Somebody always loses.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #food #animation #midnightsnack",
+  "frames": 1260,
+  "start": 1035,
+  "audio": "moon",
+  "voice": "moon",
+  "title": "Moon? I'm sorry.",
+  "description": "Not a true story. Probably. The king wins. Then it gets really dark.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #moon #wholesome #funny #animation",
   "tags": [
-   "fridge",
-   "food animation",
-   "broccoli",
-   "cake",
-   "funny animation",
-   "paper animation",
-   "comedy",
-   "shorts"
-  ]
- },
- {
-  "slug": "alarm-short",
-  "comp": "Alarm-short",
-  "kind": "short",
-  "frames": 795,
-  "start": 0,
-  "audio": "alarm",
-  "voice": "alarm",
-  "title": "You vs your alarm",
-  "description": "Not a true story. Probably. Three rounds. One pillow. One window.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #relatable #funny #morning #animation",
-  "tags": [
-   "alarm clock",
-   "morning",
-   "relatable",
-   "monday",
-   "funny animation",
-   "paper animation",
-   "comedy",
-   "shorts"
-  ]
- },
- {
-  "slug": "blocks-short",
-  "comp": "Blocks-short",
-  "kind": "short",
-  "frames": 900,
-  "start": 0,
-  "audio": "blocks",
-  "voice": "blocks",
-  "title": "Square world. One ball.",
-  "description": "Not a true story. Probably. Everything was square. Then something rolled in.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #football #soccer #funny #animation",
-  "tags": [
-   "blocky",
-   "square world",
-   "football",
-   "soccer",
-   "funny animation",
-   "paper animation",
-   "comedy",
-   "shorts"
-  ]
- },
- {
-  "slug": "pigeons-short",
-  "comp": "Pigeons-short",
-  "kind": "short",
-  "frames": 690,
-  "start": 0,
-  "audio": "pigeons",
-  "voice": "pigeons",
-  "title": "The pigeons want your sandwich",
-  "description": "Not a true story. Probably. The Monday meeting has three points.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #pigeons #funny #animals #animation",
-  "tags": [
-   "pigeons",
-   "birds",
-   "mafia parody",
-   "sandwich",
+   "moon",
+   "king",
+   "fairy tale",
+   "wholesome",
    "funny animation",
    "paper animation",
    "comedy",

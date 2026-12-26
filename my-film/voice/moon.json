@@ -1,5 +1,5 @@
-{"at": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
- "hide": [14, 17, 18],
+{"at": [4, 110, 200, 387, 425, 500, 651, 725, 860, 1041, 1131, 1204, 1265, 1418, 1643, 1745, 1913, 2063, 2120],
+ "hide": [14, 18],
  "lines": [
   ["There's a king who hates the Moon.", "sly, confiding, instantly interested"],
   ["Because every night... it follows him.", "spooky whisper"],

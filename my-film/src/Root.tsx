@@ -7,9 +7,11 @@ import { Badge, Banner } from "./Brand";
 import { EmuFilm, LEN, Thumb } from "./Emu";
 import { AIR_CUT, AIR_LEN, AirFilm, AirThumb } from "./Air";
 import { CAKE_CUT, CAKE_LEN, CakeFilm, CakeThumb } from "./Cake";
+import { MOON_AT, MOON_LEN, MoonFilm, MoonThumb } from "./Moon";
 import { SOCKS_AT, SOCKS_LEN, SocksFilm, SocksThumb } from "./Socks";
 import { GENERAL_AT, GENERAL_LEN, GeneralFilm, GeneralThumb } from "./General";
 import { MINIS, Mini } from "./Minis";
+import { MINIS2, Mini2 } from "./Minis2";
 import { PIG_LEN, PigFilm, PigThumb } from "./Pig";
 import { SOUP_CUT, SOUP_LEN, SoupFilm, SoupThumb } from "./Soup";
 
@@ -20,11 +22,14 @@ const AirShort1: React.FC = () => <Tall start={AIR_CUT[0]}><AirFilm /></Tall>;
 const AirShort2: React.FC = () => <Tall start={AIR_CUT[2]}><AirFilm /></Tall>;
 const CakeShort1: React.FC = () => <Tall start={CAKE_CUT[0] + 6}><CakeFilm /></Tall>;
 const CakeShort2: React.FC = () => <Tall start={CAKE_CUT[1]}><CakeFilm /></Tall>;
+const MoonShort1: React.FC = () => <Tall><MoonFilm /></Tall>;
+const MoonShort2: React.FC = () => <Tall start={MOON_AT[9]}><MoonFilm /></Tall>;
 const SocksShort1: React.FC = () => <Tall start={SOCKS_AT[2]}><SocksFilm /></Tall>;
 const SocksShort2: React.FC = () => <Tall start={SOCKS_AT[6]}><SocksFilm /></Tall>;
 const GeneralShort1: React.FC = () => <Tall start={GENERAL_AT[2]}><GeneralFilm /></Tall>;
 const GeneralShort2: React.FC = () => <Tall start={GENERAL_AT[9]}><GeneralFilm /></Tall>;
 const Fridge: React.FC = () => <Tall><Mini name="fridge" /></Tall>, Alarm: React.FC = () => <Tall><Mini name="alarm" /></Tall>, Blocks: React.FC = () => <Tall><Mini name="blocks" /></Tall>, Pigeons: React.FC = () => <Tall><Mini name="pigeons" /></Tall>;
+const Chair: React.FC = () => <Tall><Mini2 name="chair" /></Tall>, Oops: React.FC = () => <Tall><Mini2 name="oops" /></Tall>, PlusOne: React.FC = () => <Tall><Mini2 name="plusone" /></Tall>;
 const PigShort1: React.FC = () => <Tall><PigFilm /></Tall>;
 const PigShort2: React.FC = () => <Tall start={1500}><PigFilm /></Tall>;
 const SoupShort1: React.FC = () => <Tall start={SOUP_CUT[0]}><SoupFilm /></Tall>;
@@ -41,6 +46,10 @@ export const Root: React.FC = () => (<>
   <Composition id="Cake-short-1" component={CakeShort1} durationInFrames={CAKE_CUT[1] - CAKE_CUT[0] - 6} fps={FPS} width={1080} height={1920} />
   <Composition id="Cake-short-2" component={CakeShort2} durationInFrames={CAKE_CUT[2] - CAKE_CUT[1] + 165} fps={FPS} width={1080} height={1920} />
   <Still id="Cake-thumb" component={CakeThumb} width={1280} height={720} />
+  <Composition id="Moon" component={MoonFilm} durationInFrames={MOON_LEN} fps={FPS} width={W} height={H} />
+  <Composition id="Moon-short-1" component={MoonShort1} durationInFrames={MOON_AT[7]} fps={FPS} width={1080} height={1920} />
+  <Composition id="Moon-short-2" component={MoonShort2} durationInFrames={MOON_LEN - MOON_AT[9]} fps={FPS} width={1080} height={1920} />
+  <Still id="Moon-thumb" component={MoonThumb} width={1280} height={720} />
   <Composition id="Socks" component={SocksFilm} durationInFrames={SOCKS_LEN} fps={FPS} width={W} height={H} />
   <Composition id="Socks-short-1" component={SocksShort1} durationInFrames={SOCKS_AT[6] - SOCKS_AT[2]} fps={FPS} width={1080} height={1920} />
   <Composition id="Socks-short-2" component={SocksShort2} durationInFrames={SOCKS_LEN - SOCKS_AT[6]} fps={FPS} width={1080} height={1920} />
@@ -53,6 +62,9 @@ export const Root: React.FC = () => (<>
   <Composition id="Alarm-short" component={Alarm} durationInFrames={lengthOf(MINIS.alarm.shots)} fps={FPS} width={1080} height={1920} />
   <Composition id="Blocks-short" component={Blocks} durationInFrames={lengthOf(MINIS.blocks.shots)} fps={FPS} width={1080} height={1920} />
   <Composition id="Pigeons-short" component={Pigeons} durationInFrames={lengthOf(MINIS.pigeons.shots)} fps={FPS} width={1080} height={1920} />
+  <Composition id="Chair-short" component={Chair} durationInFrames={lengthOf(MINIS2.chair.shots)} fps={FPS} width={1080} height={1920} />
+  <Composition id="Oops-short" component={Oops} durationInFrames={lengthOf(MINIS2.oops.shots)} fps={FPS} width={1080} height={1920} />
+  <Composition id="PlusOne-short" component={PlusOne} durationInFrames={lengthOf(MINIS2.plusone.shots)} fps={FPS} width={1080} height={1920} />
   <Composition id="Pig" component={PigFilm} durationInFrames={PIG_LEN} fps={FPS} width={W} height={H} />
   <Composition id="Pig-short-1" component={PigShort1} durationInFrames={1155} fps={FPS} width={1080} height={1920} />
   <Composition id="Pig-short-2" component={PigShort2} durationInFrames={1080} fps={FPS} width={1080} height={1920} />
