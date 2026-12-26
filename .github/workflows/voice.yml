@@ -1,0 +1,25 @@
+# Records the narration of every script in my-film/voice that has no timing yet, and commits it.
+name: voice
+on:
+  push: {branches: [main], paths: ["my-film/voice/*.json"]}
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: voice, cancel-in-progress: false}
+jobs:
+  record:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q faster-whisper & sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; wait
+      - env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
+        run: |
+          cd my-film/voice; bad=0
+          for f in *.json; do case "$f" in *.times.json) continue;; esac; n=${f%.json}; [ -e "$n.times.json" ] || python record.py "$n" || bad=1; done
+          git config user.name echoes-bot; git config user.email echoes-bot@users.noreply.github.com
+          git add . && { git diff --cached --quiet || { git commit -qm "Record narration" && git pull -q --rebase origin main && git push -q; }; }
+          exit $bad
