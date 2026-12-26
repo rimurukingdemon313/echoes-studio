@@ -2,7 +2,8 @@
 
     python record.py <film>
 
-Reads <film>.json: {"lines": [[words, feeling], ...]}. Writes <film>.m4a and <film>.times.json:
+Reads <film>.json: {"at": [frame each line starts], "hide": [lines without captions, because a speech bubble
+or the title shows them], "lines": [[words, feeling], ...]}. Writes <film>.m4a and <film>.times.json:
 {"seconds": length, "lines": [[start, end], ...], "words": [[word, start, end, line], ...]}.
 An existing .m4a is kept and only timed; delete it to record again. Needs GEMINI_API_KEY to record.
 Feelings go in their own field: written into the words, they get read out loud.
@@ -17,7 +18,7 @@ shown = [(w, n) for n, (t, _) in enumerate(LINES) for w in re.sub(r"<.*?>", " ",
 
 
 def plain(w):
-    w = re.sub(r"[^a-z0-9]", "", w.lower()); return {"1": "one", "0": "zero", "2": "two", "3": "three", "6": "six"}.get(w, w)
+    w = re.sub(r"[^a-z0-9]", "", w.lower()); return dict(zip("0 1 2 3 4 5 6 7 8 9 10 11 12 100".split(), "zero one two three four five six seven eight nine ten eleven twelve hundred".split())).get(w, w)
 
 
 def ask(lines):

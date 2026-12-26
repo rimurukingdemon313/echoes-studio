@@ -145,8 +145,8 @@ export const TitleCard: React.FC<{ f: number; word: string; line: string; last: 
 
 // ---------- the narrator
 /** voice/<film>.json (words, feelings, and `at`: the frame each line starts) with voice/<film>.times.json. */
-export type Voice = { at: number[]; lines: number[][]; words: [string, number, number, number][] };
-export const voice = (script: { at: number[] }, times: { lines: number[][]; words: (string | number)[][] }): Voice => ({ at: script.at, lines: times.lines, words: times.words as Voice["words"] });
+export type Voice = { at: number[]; hide: number[]; lines: number[][]; words: [string, number, number, number][] };
+export const voice = (script: { at: number[]; hide?: number[] }, times: { lines: number[][]; words: (string | number)[][] }): Voice => ({ at: script.at, hide: script.hide ?? [], lines: times.lines, words: times.words as Voice["words"] });
 /** The spoken words, a few at a time, the one being said in yellow. */
 export const Captions: React.FC<{ f: number; v: Voice }> = ({ f, v }) => {
   const { tall } = useContext(View), max = tall ? 15 : 30, z = tall ? 106 : 78, on = (w: Voice["words"][0]) => v.at[w[3]] + (w[1] - v.lines[w[3]][0]) * FPS;
@@ -158,7 +158,8 @@ export const Captions: React.FC<{ f: number; v: Voice }> = ({ f, v }) => {
     for (;; room++) { cut = [[]]; for (const u of part) { const g = cut[cut.length - 1]; if (g.length && size(g) + 1 + u[0].length > room) cut.push([u]); else g.push(u); } if (cut.length <= want || room >= max) break; }
     groups.push(...cut); part = []; });
   const i = groups.findLastIndex((g) => f >= on(g[0])); if (i < 0) return null;
-  const g = groups[i], end = v.at[g[0][3]] + (g[g.length - 1][2] - v.lines[g[0][3]][0]) * FPS + 14; if (f > end) return null;
+  const g = groups[i]; if (v.hide.includes(g[0][3])) return null;
+  const end = v.at[g[0][3]] + (g[g.length - 1][2] - v.lines[g[0][3]][0]) * FPS + 14; if (f > end) return null;
   const now = g.findLastIndex((w) => f >= on(w)), s = 0.86 + 0.14 * Math.min(1.12, pop(f, on(g[0]) - 2));
   return (<text transform={`translate(${tall ? 540 : W / 2} ${tall ? 350 : 192}) scale(${s})`} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={z} stroke="#2A0F0C" strokeWidth={z * 0.22} strokeOpacity={0.85} strokeLinejoin="round" paintOrder="stroke">{g.map((w, j) => <tspan key={j} fill={j === now ? "#FFD84D" : "#fff"}>{(j ? " " : "") + (j === g.length - 1 ? w[0].replace(/,$/, "") : w[0])}</tspan>)}</text>);
 };
