@@ -1,10 +1,10 @@
 // EMUS. The Great Emu War of 1932, played for laughs. Facts and sources: films/emu.md
 // Every shot length is a multiple of 15 frames, one beat of the music in sound/emu.py.
 import React, { useContext } from "react";
-import { Audio, random, staticFile, useCurrentFrame } from "remotion";
+import { random } from "remotion";
 import { FONT, H, P, Pose, TEAL, W, clamp, hit, k, mix, pop, shake, wave } from "./kit";
 import { Bang, DAY, DUSK, Dust, Farm, Gun } from "./props";
-import { Actor, Backlight, Cap, Cut, Limb, Line, PAPER, Sheet, Slouch, Stage, TitleCard, View, walk } from "./paper";
+import { Actor, Backlight, Cap, Cut, Film, Limb, PAPER, Shot, Slouch, Stage, TitleCard, View, lengthOf, walk } from "./paper";
 
 const KHAKI = "#8C7A4E";
 
@@ -84,25 +84,18 @@ const Home: React.FC<{ f: number }> = ({ f }) => {
   const x = k(f / 1, [0, 120], [1060, 640]), t = f / 30, copy = f / 30 + 0.06;
   return (<Farm f={f + 810} pal={DUSK} wheat={false} sun={[560, 500]} r={210} pump={1500} front={<g>
     <Major x={x - 390} y={858} s={0.96} f={f + 20} p={{ ...walk(t + 0.4, -1), lean: -0.2, neck: [-12, 26], brow: -0.9, mouth: -0.9 }} />
-    <Gunner x={x} y={864} s={1.1} f={f} hat={false} lit={0.6} p={{ ...walk(t, -1), lean: -0.22, neck: [-14, 28], brow: -1, mouth: -0.9, look: [-0.4, 0.8], hr: [66, -190] }} held={<g transform={`rotate(${20 + wave(f, 30) * 5})`}><path d="M0 60L0 -230" stroke="#6B4A30" strokeWidth={11} strokeLinecap="round" /><path d={`M0 -228Q50 ${-250 + wave(f, 22) * 14} 90 -226T176 -222L172 -124Q130 ${-108 + wave(f, 22, 0.3) * 14} 86 -128T0 -126Z`} fill="#fff" stroke="#E8D9C0" strokeWidth={3} /></g>} />
+    <Gunner x={x} y={864} s={1.1} f={f} hat={false} lit={0.6} p={{ ...walk(t, -1), lean: -0.22, neck: [-14, 28], brow: -1, mouth: -0.9, look: [-0.4, 0.8], hr: [66, -190] }} held={<g transform={`rotate(${20 + wave(f, 30) * 5})`}><path d="M0 60L0 -230" stroke="#6B4A30" strokeWidth={11} strokeLinecap="round" /><path d={`M0 -228Q50 ${-250 + wave(f, 22) * 14} 90 -226T176 -222L172 -124Q130 ${-108 + wave(f, 22, 0.3) * 14} 86 -128T0 -126Z`} fill="#F3E6D0" stroke="#D9C4A4" strokeWidth={3} /></g>} />
     <Emu x={x + 610} y={872} s={1.0} dir={-1} f={f} run={copy} e={0.42} hat brow={0.2} seed={2} open={f > 78 && f < 96 ? 0.8 : 0} />
     <Emu x={x + 910} y={866} s={0.86} dir={-1} f={f} run={copy + 0.3} e={0.42} brow={0.2} seed={0} /><Emu x={x + 1180} y={860} s={0.74} dir={-1} f={f} run={copy + 0.6} e={0.42} brow={0.2} seed={1} /></g>} />);
 };
 const End: React.FC<{ f: number }> = ({ f }) => { const { tall } = useContext(View), y = k(f, [210, 228], [1900, 1130]); return (<TitleCard f={f} word="EMUS." line="Australia lost a war to birds." last="The birds never even knew." deep="#4A1C22" glow="#F0894A"><Emu x={tall ? 1290 : 1590} y={y + (tall ? 420 : 0)} s={1.25} dir={-1} f={f} hat brow={-0.2} blink={f > 262 && f < 272 ? 1 : 0} tilt={wave(f, 50) * 5} seed={2} /></TitleCard>); };
 
-/** Each shot: length, picture, and where a short looks. */
-const SHOTS: [number, React.FC<{ f: number }>, (f: number) => number][] = [[120, Hello, () => 1010], [105, Crowd, (f) => k(f, [0, 105], [760, 1160])], [120, Army, (f) => k(f, [0, 56, 74], [330, 700, 880])], [90, Stare, () => 900], [150, Fire, (f) => k(f, [92, 112], [700, 560])],
+const SHOTS: Shot[] = [[120, Hello, () => 1010], [105, Crowd, (f) => k(f, [0, 105], [760, 1160])], [120, Army, (f) => k(f, [0, 56, 74], [330, 700, 880])], [90, Stare, () => 900], [150, Fire, (f) => k(f, [92, 112], [700, 560])],
   [150, Truck, () => 800], [75, Smug, () => 990], [120, Home, (f) => k(f, [0, 120], [1060, 640]) + 230], [360, End, () => W / 2]];
-export const LEN = SHOTS.reduce((a, s) => a + s[0], 0);
-export const EmuFilm: React.FC = () => {
-  const f = useCurrentFrame(); let at = 0, i = 0;
-  while (i < SHOTS.length - 1 && f >= at + SHOTS[i][0]) at += SHOTS[i++][0];
-  const Shot = SHOTS[i][1];
-  return (<><Audio src={staticFile("emu.wav")} /><Stage words={<>
-    <Line f={f} a={6} b={114}>In 1932, Australia went to war with this.</Line><Line f={f} a={136} b={222}>20,000 of them came for the wheat.</Line><Line f={f} a={238} b={342}>So the army sent machine guns.</Line>
-    <Line f={f} a={442} b={524}>The emus had a plan: run.</Line><Line f={f} a={594} b={722}>The army tried a truck. Too slow.</Line><Line f={f} a={822} b={925}>In December, the army went home.</Line></>} cx={SHOTS[i][2](f - at)}>
-    <Shot f={f - at} /><Bang f={f} at={532} to={582} x={880} tx={690} y={450}>CLICK.</Bang></Stage></>);
-};
+export const LEN = lengthOf(SHOTS);
+export const EmuFilm: React.FC = () => (<Film shots={SHOTS} audio="emu" over={(f) => <Bang f={f} at={532} to={582} x={880} tx={690} y={450}>CLICK.</Bang>} words={[
+  [6, 114, "In 1932, Australia went to war with this."], [136, 222, "20,000 of them came for the wheat."], [238, 342, "So the army sent machine guns."],
+  [442, 524, "The emus had a plan: run."], [594, 722, "The army tried a truck. Too slow."], [822, 925, "In December, the army went home."]]} />);
 
 /** Channel picture and banner. */
 export const Badge: React.FC<{ wide?: boolean }> = ({ wide }) => { const { deep, mid } = DAY; return (<Stage bars={false}>

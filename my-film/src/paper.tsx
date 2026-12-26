@@ -1,6 +1,6 @@
 // Paper cut-out kit: sheets of cut paper in a light box, and the paper actors that live between them.
 import React, { createContext, useContext } from "react";
-import { AbsoluteFill, Img, random, staticFile } from "remotion";
+import { AbsoluteFill, Audio, Img, Sequence, random, staticFile, useCurrentFrame } from "remotion";
 import { ACCENT, BAR, FLOOR, FONT, Face, Glow, H, P, Pose, W, clamp, mix, pop, wave } from "./kit";
 
 export const PAPER = "#FFF4DC";
@@ -125,7 +125,9 @@ export const Line: React.FC<{ f: number; a: number; b: number; children: string 
   const { tall } = useContext(View);
   if (o <= 0) return null;
   const rows = [""], z = tall ? 82 : 56;
-  for (const w of children.split(" ")) { const i = rows.length - 1; if (tall && rows[i] && (rows[i] + " " + w).length > 19) rows.push(w); else rows[i] = (rows[i] + " " + w).trim(); }
+  const wrap = (max: number) => { rows.length = 1; rows[0] = ""; for (const w of children.split(" ")) { const i = rows.length - 1; if (rows[i] && (rows[i] + " " + w).length > max) rows.push(w); else rows[i] = (rows[i] + " " + w).trim(); } return rows.length; };
+  // the narrowest wrap that needs no extra line, so no word is left alone
+  if (tall) { const n = wrap(22); let m = 22; while (m > 6 && wrap(m - 1) === n && Math.max(...rows.map((t) => t.length)) <= m - 1) m--; wrap(m); } else rows[0] = children;
   return (<g opacity={o}>{rows.map((t, i) => <text key={i} x={tall ? 540 : W / 2} y={(tall ? 340 : 178) + i * z * 1.14} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={z} fill="#fff" stroke="#2A0F0C" strokeWidth={z * 0.21} strokeOpacity={0.6} strokeLinejoin="round" paintOrder="stroke">{t}</text>)}</g>);
 };
 /** The closing card, 12 seconds: one word, a wavy line, one white line, one accent line, black. */
@@ -140,3 +142,18 @@ export const TitleCard: React.FC<{ f: number; word: string; line: string; last: 
     {u > 0 && <Cut><path d={"M" + pts.map((q) => q.join(" ")).join("L")} fill="none" stroke={ACCENT} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" /></Cut>}
     {txt(770, 120, line, "#fff", 54)}{txt(864, 180, last, "#FF6B84", 62)}</g></g>);
 };
+
+// ---------- putting a film together
+/** Length in frames, the picture (it gets its own clock, from 0), and the x a short looks at. */
+export type Shot = [number, React.FC<{ f: number }>, (f: number) => number];
+/** First frame, last frame, words. Frames count from the start of the film. */
+export type Words = [number, number, string];
+export const lengthOf = (shots: Shot[]) => shots.reduce((a, s) => a + s[0], 0);
+export const Film: React.FC<{ shots: Shot[]; words: Words[]; audio: string; over?: (f: number) => React.ReactNode }> = ({ shots, words, audio, over }) => {
+  const f = useCurrentFrame(); let at = 0, i = 0;
+  while (i < shots.length - 1 && f >= at + shots[i][0]) at += shots[i++][0];
+  const Picture = shots[i][1];
+  return (<><Audio src={staticFile(`${audio}.wav`)} /><Stage cx={shots[i][2](f - at)} words={words.map(([a, b, t]) => <Line key={a} f={f} a={a} b={b}>{t}</Line>)}><Picture f={f - at} />{over?.(f)}</Stage></>);
+};
+/** A film as a vertical short, starting at frame `start`. Put the same number in queue.json as "start". */
+export const Tall: React.FC<{ children: React.ReactNode; start?: number }> = ({ children, start = 0 }) => <View.Provider value={{ tall: true }}><Sequence from={-start} layout="none">{children}</Sequence></View.Provider>;

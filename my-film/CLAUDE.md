@@ -27,11 +27,17 @@ thumbnails, stories or wording.
 - One light source in every shot, and it belongs to the story: a moon, a fire, a window, a lamp, an
   explosion. It sets the colour of the whole scene.
 - 4 or 5 colours to a scene. One accent colour, kept for the thing that matters most.
+- It must look like a photograph of real handmade paper, never like flat vector art or an AI picture.
+  Every piece goes through `Sheet`, `Cut` or a filter from `Defs`: fibres, lit top edge, contact
+  shadow. Plain untextured shapes are allowed only for text, eyes and thin lines.
 - Smoke, water, rain, fire and blast are paper too: curls, strips, scraps and layered rings.
 
 ## Format
 - 1920x1080, 30 frames per second, 2 to 3 minutes (shorts and tests may be
   shorter), thin black bars top and bottom.
+- **Shorts** are 1080x1920, 20 to 58 seconds, no bars: the same scenes through `Tall`. Each shot's third
+  value is the x the short looks at; keep the face and the joke inside 400 either side of it. The joke
+  must be on screen in the first second. Two shorts of one film use different moments.
 - No voiceover. Music and sound effects are made in code (see `sound/`), so they are safe on
   YouTube. Never use downloaded music or samples.
 - Everything is drawn in code in Remotion. No AI video, no stock footage.
