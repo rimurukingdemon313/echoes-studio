@@ -94,7 +94,7 @@ jobs:
           python3 studio/upload.py out; publish "Published $SLUG"
   tell:
     needs: [plan, render, publish]
-    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || needs.plan.outputs.entry == '{}')
+    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || (needs.plan.outputs.entry == '{}' && github.event.schedule == '11 15 * * *'))
     runs-on: ubuntu-latest
     env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
     steps:
