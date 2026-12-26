@@ -19,7 +19,7 @@ They are switched off. Leave them alone.
 
 ## The daily film job
 
-The target is **two films and six shorts a day**: two stories and two mini stories (shorts of their own, 20 to 40 seconds, no film). Each story gives one film (2 to 3 minutes)
+The schedule publishes **a short every hour and a film every four hours for as long as there are finished ones** (the owner asked for this on 26 December 2026). The writing target is at least **two films and six shorts a day**: two stories and two mini stories (shorts of their own, 20 to 40 seconds, no film). Each story gives one film (2 to 3 minutes)
 and two shorts (20 to 58 seconds, different moments, each starting on a joke). Quality comes first. A
 second film that is not good yet waits for tomorrow; an empty slot costs less than a bad film.
 

@@ -79,9 +79,13 @@ def main(out):
                     "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "license": "youtube"}}).encode()
     video = out / "video.mp4"
-    head = call("POST", f"{API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", body,
-                {**auth, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4",
-                 "X-Upload-Content-Length": str(video.stat().st_size)})[1]
+    try:
+        head = call("POST", f"{API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", body,
+                    {**auth, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4",
+                     "X-Upload-Content-Length": str(video.stat().st_size)})[1]
+    except RuntimeError as exc:  # refused at the door: nothing was sent, so it can go out later
+        q.release(meta["slug"], str(exc))
+        sys.exit(f"YouTube refused {meta['slug']}: {exc}")
     done = send({k.lower(): v for k, v in head.items()}["location"], video, auth)
     s = q.state()
     s[meta["slug"]] = {"status": "done", "id": done["id"], "privacy": done["status"]["privacyStatus"], "title": meta["title"],

@@ -29,14 +29,26 @@ def voiced(e):
     return not e.get("hold") and (HERE.parent / "my-film/voice" / f"{e.get('voice')}.times.json").exists()
 
 
-GAP = {"film": 4.5, "short": 2.0}  # hours
+GAP = {"film": 3.0, "short": 0.75}  # hours; the owner asked for everything as fast as possible on 26 December 2026
+PAUSE = HERE / "pause.json"  # written when YouTube says "enough for today"
 
 
 def rested(kind):
     """Scheduled uploads keep their distance, so that new videos do not take each other's viewers."""
+    if PAUSE.exists() and time.time() < json.loads(PAUSE.read_text())["until"]: return False
     kinds = {e["slug"]: e["kind"] for e in json.loads((HERE.parent / "my-film/films/queue.json").read_text())}
     last = max((calendar.timegm(time.strptime(v["at"], "%Y-%m-%dT%H:%MZ")) for k, v in state().items() if kinds.get(k) == kind and v.get("at")), default=0)
     return time.time() - last >= GAP[kind] * 3600
+
+
+def release(slug, why):
+    """Give a claim back. Only for an upload YouTube refused before it took a single byte."""
+    s = state()
+    if s.get(slug) == {"status": "uploading"}:
+        del s[slug]
+        save(s)
+    if "xceeded" in why or "HTTP 429" in why:
+        PAUSE.write_text(json.dumps({"until": int(time.time()) + 6 * 3600, "why": " ".join(why.split())[:300]}) + "\n")
 
 
 def film(kind):

@@ -1,16 +1,11 @@
-# Renders the next animated film or short and uploads it: two films and four shorts a day.
+# Renders the next animated film or short and uploads it: a short every hour and a film every four hours, while there are any.
 # To stop: Actions > films > ... > Disable workflow.
 name: films
 on:
   schedule:
-    - cron: "11 15 * * *" # film, morning in New York
-    - cron: "11 21 * * *" # film, evening in Europe
-    - cron: "41 0 * * *" # shorts, one every three hours of the American and European day
-    - cron: "41 3 * * *"
-    - cron: "41 12 * * *"
-    - cron: "41 15 * * *"
-    - cron: "41 18 * * *"
-    - cron: "41 21 * * *"
+    - cron: "11 15 * * *" # film, morning in New York; also the run that says so when the queue is empty
+    - cron: "11 3,7,11,19,23 * * *" # films
+    - cron: "41 * * * *" # shorts
   workflow_dispatch:
     inputs:
       kind: {type: choice, options: [short, film], default: short}
@@ -90,10 +85,11 @@ jobs:
         if: needs.plan.outputs.upload == 'true' && env.YT_REFRESH_TOKEN != ''
         run: |
           git config user.name echoes-bot; git config user.email echoes-bot@users.noreply.github.com
-          publish() { git add studio/published.json && git commit -qm "$1" && git pull -q --rebase origin main && git push -q; }
+          publish() { git add studio/published.json $(ls studio/pause.json 2>/dev/null) && git commit -qm "$1" && git pull -q --rebase origin main && git push -q; }
           python3 studio/upload.py check
           python3 studio/queue_state.py claim "$SLUG"; publish "Claim $SLUG"
-          python3 studio/upload.py out; publish "Published $SLUG"
+          python3 studio/upload.py out || { publish "Release $SLUG"; exit 1; }
+          publish "Published $SLUG"
       - name: Preview branch
         if: needs.plan.outputs.upload != 'true'
         run: |
