@@ -1,7 +1,7 @@
 # Stories, in order. Cross one out when its film is in queue.json.
 
 - [x] EMUS: Australia's army loses to 20,000 birds (1932)
-- [ ] PIG: a pig eats a potato and two empires send warships (1859). Only the pig died
+- [x] PIG: a pig eats a potato and two empires send warships (1859). Only the pig died
 - [ ] SOUP: one shot, one soup kettle, one surrender (Kettle War, 1784)
 - [ ] BALLOONS: 1,100 men fool an army with inflatable tanks and loudspeakers (Ghost Army, 1944)
 - [ ] LIAR: a spy invents 27 agents, and both sides give him a medal (Agent Garbo)

@@ -39,5 +39,70 @@
    "weird history",
    "animated short"
   ]
+ },
+ {
+  "slug": "pig-potato-short",
+  "comp": "Pig-short-1",
+  "kind": "short",
+  "frames": 1155,
+  "audio": "pig",
+  "title": "This pig almost started a war #shorts",
+  "description": "In June 1859, on San Juan Island, a British company's pig ate an American farmer's potatoes. He shot it and offered 10 dollars. The owner is said to have asked for 100. Soon there were soldiers and warships.\n\nA true story told with paper. The napkin, the sneeze, the hungry pigs at the end and most of the faces are our jokes. The argument about the potatoes is often repeated, but it was probably invented later. The pig did die: an American farmer shot it, and it was the only one killed.\n\nSources:\nhttps://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm\nhttps://en.wikipedia.org/wiki/Pig_War_(1859)\nhttps://www.thecanadianencyclopedia.ca/en/article/pig-war\n\nDrawn, animated and scored in code, with AI help.\n\n#shorts #history #animation",
+  "tags": [
+   "pig war",
+   "pig war 1859",
+   "san juan island",
+   "history",
+   "funny history",
+   "animation",
+   "paper animation",
+   "weird history",
+   "strange wars",
+   "animated short"
+  ]
+ },
+ {
+  "slug": "pig",
+  "comp": "Pig",
+  "kind": "film",
+  "frames": 3810,
+  "audio": "pig",
+  "thumb": "Pig-thumb",
+  "title": "The Pig That Almost Started a War",
+  "description": "In June 1859, on San Juan Island, a pig that belonged to the British Hudson's Bay Company ate an American farmer's potatoes. He shot it, offered 10 dollars, and the owner is said to have asked for 100. Both countries claimed the island, so 66 American soldiers landed, and British warships came to face them. By August there were 461 Americans and 2,140 British. Admiral Baynes refused to start a war \"over a squabble about a pig\". Both sides then kept small camps on the island for twelve years, visited each other and held sports days, until the German emperor gave the island to the United States in 1872.\n\nA true story told with paper. The napkin, the sneeze, the hungry pigs at the end and most of the faces are our jokes. The argument about the potatoes is often repeated, but it was probably invented later. The pig did die: an American farmer shot it, and it was the only one killed.\n\nSources:\nhttps://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm\nhttps://en.wikipedia.org/wiki/Pig_War_(1859)\nhttps://www.thecanadianencyclopedia.ca/en/article/pig-war\n\nDrawn, animated and scored in code, with AI help.",
+  "tags": [
+   "pig war",
+   "pig war 1859",
+   "san juan island",
+   "history",
+   "funny history",
+   "animation",
+   "paper animation",
+   "weird history",
+   "strange wars",
+   "animated short"
+  ]
+ },
+ {
+  "slug": "pig-admiral-short",
+  "comp": "Pig-short-2",
+  "kind": "short",
+  "frames": 1080,
+  "start": 1500,
+  "audio": "pig",
+  "title": "Warships came. Over one pig. #shorts",
+  "description": "In August 1859, 461 Americans faced 2,140 British on and around San Juan Island, because an American farmer had shot a British company's pig. The British admiral refused to start a war over it. Both sides stayed for twelve years, and nobody fought.\n\nA true story told with paper. The napkin, the sneeze, the hungry pigs at the end and most of the faces are our jokes. The argument about the potatoes is often repeated, but it was probably invented later. The pig did die: an American farmer shot it, and it was the only one killed.\n\nSources:\nhttps://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm\nhttps://en.wikipedia.org/wiki/Pig_War_(1859)\nhttps://www.thecanadianencyclopedia.ca/en/article/pig-war\n\nDrawn, animated and scored in code, with AI help.\n\n#shorts #history #animation",
+  "tags": [
+   "pig war",
+   "pig war 1859",
+   "san juan island",
+   "history",
+   "funny history",
+   "animation",
+   "paper animation",
+   "weird history",
+   "strange wars",
+   "animated short"
+  ]
  }
 ]
