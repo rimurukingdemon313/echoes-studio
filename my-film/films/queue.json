@@ -131,8 +131,7 @@
    "weird history",
    "strange wars"
   ],
-  "voice": "soup",
-  "hold": "narration not timed yet"
+  "voice": "soup"
  },
  {
   "slug": "soup",
@@ -155,8 +154,7 @@
    "weird history",
    "strange wars"
   ],
-  "voice": "soup",
-  "hold": "narration not timed yet"
+  "voice": "soup"
  },
  {
   "slug": "soup-war-short",
@@ -179,7 +177,6 @@
    "weird history",
    "strange wars"
   ],
-  "voice": "soup",
-  "hold": "narration not timed yet"
+  "voice": "soup"
  }
 ]

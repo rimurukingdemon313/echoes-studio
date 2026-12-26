@@ -1,7 +1,7 @@
 """Score for SOUP. A street organ waltzing along in two, a harpsichord for the emperor, one very lonely cannon. Times match src/Soup.tsx. Run: python sound/soup.py"""
 from kit import *
 
-song(4125)
+song(4125); say("soup")
 S1, S2 = 1395, 2760
 
 

@@ -4,7 +4,9 @@ import React, { useContext } from "react";
 import { random } from "remotion";
 import { ACCENT, FONT, Impact, P, Pose, TEAL, W, clamp, hit, k, mix, pop, shake, wave } from "./kit";
 import { Bang, Bubble, Cannon, ChefHat, Cow, Duck, Flag, Kettle, Pal, Rowboat, Scraps, Sea, Ship, Smoke, Tag, Tricorne, Windmill, roll } from "./props";
-import { Actor, Backlight, Cap, Cut, Film, Flame, PAPER, Sheet, Shot, Stage, TitleCard, View, lengthOf, ridge, walk } from "./paper";
+import { Actor, Backlight, Cap, Cut, Film, Flame, PAPER, Sheet, Shot, Stage, TitleCard, View, lengthOf, ridge, voice, walk } from "./paper";
+import script from "../voice/soup.json";
+import times from "../voice/soup.times.json";
 
 // Delft blue and cream, with one hot orange thing in the middle of it: the soup.
 const DELFT: Pal = { deep: "#2F62A6", mid: "#F7E8C8" }, MIST: Pal = { deep: "#4A7C9C", mid: "#EDEBD8" }, GOLD: Pal = { deep: "#C06A34", mid: "#FFE09A" }, WINTER: Pal = { deep: "#56749E", mid: "#F3E4D4" };
@@ -183,10 +185,7 @@ export const SoupFilm: React.FC = () => { const { tall } = useContext(View); ret
   <Bang f={g} at={435} to={452} x={700} tx={1150} y={440} s={1.9}>BOOM.</Bang><Impact f={g} at={435} x={760} y={700} big={1.3} /><Bang f={g} at={693} to={730} x={1330} tx={1070} y={300} s={1.4}>CLANG!</Bang>
   <Bubble f={g} at={1140} end={1184} x={1560} y={330} to={[-60, 150]} c="#27457F" size={92} lines={["Already?"]} />
   <Bubble f={h} at={96} end={138} x={tall ? 1040 : 1190} y={290} to={[-200, 140]} c="#8A2F5A" size={104} lines={["The SOUP?!"]} /><Bang f={h} at={150} to={194} x={1000} y={330} s={2}>WAR!</Bang>
-  <Bubble f={h} at={746} end={776} x={tall ? 1110 : 1210} y={300} to={[80, 170]} c="#8A2F5A" size={82} lines={tall ? ["And the", "river?"] : ["And the river?"]} /></>); }} words={[
-  [4, 124, "In 1784, a cannon shot this soup."], [160, 306, "The Dutch had closed this river to ships."], [326, 480, "Ducks could pass. Ships could not."], [499, 562, "The emperor wanted it open."], [728, 868, "So he sent ships. And a big flag."],
-  [S1 + 300, S1 + 425, "The Dutch fired. Once."], [S1 + 855, S1 + 995, "It hit the soup. Only the soup."], [S1 + 1016, S1 + 1130, "One shot. And the ship gave up."],
-  [S2 + 4, S2 + 90, "The emperor heard: they shot our soup."], [S2 + 212, S2 + 390, "So he really did declare war."], [S2 + 420, S2 + 580, "Then both sides talked. For a year."], [S2 + 640, S2 + 742, "The Dutch paid millions. The river stayed closed."]]} />); };
+  <Bubble f={h} at={746} end={776} x={tall ? 1110 : 1210} y={300} to={[80, 170]} c="#8A2F5A" size={82} lines={tall ? ["And the", "river?"] : ["And the river?"]} /></>); }} voice={voice(script, times)} />); };
 
 /** Thumbnail: the last second of a good soup. */
 export const SoupThumb: React.FC = () => { const t = (x: number, y: number, s: string, z: number, c = "#fff") => <text x={x} y={y} fontFamily={FONT} fontWeight={700} fontSize={z} fill={c} stroke="#12284E" strokeWidth={z * 0.17} strokeLinejoin="round" paintOrder="stroke">{s}</text>;
