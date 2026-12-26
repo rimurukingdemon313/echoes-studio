@@ -1,7 +1,7 @@
 """Score for PIG. A lazy banjo, two marching bands and a lot of potatoes. Times match src/Pig.tsx. Run: python sound/pig.py"""
 from kit import *
 
-song(3810)
+song(3810); say("pig")
 SHIP = [(D, 4), (A - 12, 4), (G - 12, 4), (A - 12, 4)]
 
 

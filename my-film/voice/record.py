@@ -37,7 +37,7 @@ def ask(lines):
             if pcm: return pcm
             print("no audio:", str(a)[:300])
         except urllib.error.HTTPError as e:
-            print("HTTP", e.code, e.read()[:500].decode(errors="replace"))
+            print("HTTP", e.code, " ".join(e.read().decode(errors="replace").split())[:1500])
             if e.code not in (429, 500, 503): sys.exit(1)
         except (KeyError, IndexError): print("no audio:", str(a)[:300])
         time.sleep(wait)
@@ -69,7 +69,7 @@ for attempt in range(3):
     fresh = not SOUND.exists()
     if fresh:
         # long scripts in pieces, so the voice does not drift
-        pcm = b"".join(ask(LINES[i:i + 12]) for i in range(0, len(LINES), 12))
+        pcm = b"".join(ask(LINES[i:i + 14]) for i in range(0, len(LINES), 14))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "48000", "-ac", "1", "-i", "-", "-af", "highpass=f=70,loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "160k", SOUND], input=pcm, check=True)
     ok, seconds, at = listen()
     if ok: break

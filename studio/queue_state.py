@@ -25,8 +25,8 @@ def pending():
 
 
 def voiced(e):
-    """Nothing goes out without its narrator."""
-    return (HERE.parent / "my-film/voice" / f"{e.get('voice')}.times.json").exists()
+    """Nothing goes out without its narrator, or while the entry has a "hold" reason."""
+    return not e.get("hold") and (HERE.parent / "my-film/voice" / f"{e.get('voice')}.times.json").exists()
 
 
 def film(kind):

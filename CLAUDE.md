@@ -36,7 +36,10 @@ second film that is not good yet waits for tomorrow; an empty slot costs less th
    its own feeling, different from the line before. Feelings go in their own field, never in the words.
    Push it: the `voice` workflow records it in about 2 minutes and commits `<name>.m4a` and
    `<name>.times.json`. Then set `at`, the frame each line starts, so words and pictures land together.
-   A free plan records it, so ask once per film, and never pay for more.
+   A free plan records it, about 10 requests a day (it starts again at 08:00 UTC): a film takes two, so ask
+   once per film and never pay for more. If it is refused, the workflow tries again at 08:20 UTC. Import the
+   times file in `src/` only once it exists, or no film renders. An entry with `"hold": "why"` in
+   `queue.json` waits; use it for a film that is not finished.
    Then write the shots as a list, with a joke about every 5 seconds and a turn in the middle. The
    enemy, the danger or the absurd fact is on screen within the first second.
 5. Draw it in `src/<Name>.tsx` with `Film` and `voice={voice(script, times)}` (captions come with it), add new animals, uniforms and places to `props.tsx` when

@@ -59,6 +59,14 @@ def send(session, path, auth):
             sent = int(head["range"].split("-")[1]) + 1 if "range" in head else 0
 
 
+def more():
+    """Links to the newest public films, for the end of a film's description."""
+    try: films = {e["slug"] for e in json.loads((q.HERE.parent / "my-film/films/queue.json").read_text()) if e["kind"] == "film"}
+    except FileNotFoundError: return ""
+    old = [v for k, v in q.state().items() if k in films and v.get("status") == "done" and v.get("privacy") == "public"][-4:]
+    return "\n\nMore tiny paper wars:\n" + "\n".join(f"{v['title']}: https://youtu.be/{v['id']}" for v in reversed(old)) if old else ""
+
+
 def main(out):
     out = pathlib.Path(out)
     meta = json.loads((out / "meta.json").read_text())
@@ -67,7 +75,7 @@ def main(out):
         sys.exit("PRIVACY must be private, unlisted or public")
     auth = {"Authorization": "Bearer " + token()}
     body = json.dumps({
-        "snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"], "categoryId": meta.get("category", "27"),
+        "snippet": {"title": meta["title"], "description": meta["description"] + (more() if meta.get("kind") == "film" else ""), "tags": meta["tags"], "categoryId": meta.get("category", "27"),
                     "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "license": "youtube"}}).encode()
     video = out / "video.mp4"

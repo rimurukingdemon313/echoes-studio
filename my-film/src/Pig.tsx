@@ -4,7 +4,9 @@ import React, { useContext } from "react";
 import { random } from "remotion";
 import { ACCENT, FONT, Impact, P, Pose, TEAL, W, clamp, hit, k, mix, pop, shake, wave } from "./kit";
 import { Bang, Bicorne, Bubble, Cabin, Cannon, Coast, Dust, Fir, Flag, Pal, Pig, PotatoPlant, Rowboat, Scraps, Sea, Shako, Ship, Smoke, Spud, StrawHat, Tag, TopHat } from "./props";
-import { Actor, Backlight, Cap, Cut, Film, Flame, PAPER, Sheet, Shot, Stage, TitleCard, View, lengthOf, ridge, walk } from "./paper";
+import { Actor, Backlight, Cap, Cut, Film, Flame, PAPER, Sheet, Shot, Stage, TitleCard, View, lengthOf, ridge, voice, walk } from "./paper";
+import script from "../voice/pig.json";
+import times from "../voice/pig.times.json";
 
 const MORN: Pal = { deep: "#7C5CD6", mid: "#FFD2B0" }, NIGHT: Pal = { deep: "#1B2358", mid: "#7FA0E0" }, ROSE: Pal = { deep: "#8A3F86", mid: "#FFB48E" }, PEACH: Pal = { deep: "#C2607A", mid: "#FFD894" }, FALL: Pal = { deep: "#A04A2E", mid: "#FFC56A" }, SNOW: Pal = { deep: "#6C8AB8", mid: "#E4EDF2" };
 const BLUE = "#3D5FA8", RED = ACCENT, SKIN = ["#F2B48C", "#E09A70", "#F6C8A0", "#C98058"];
@@ -135,10 +137,7 @@ export const PIG_LEN = lengthOf(SHOTS);
 export const PigFilm: React.FC = () => (<Film shots={SHOTS} audio="pig" over={(f) => <>
   <Bang f={f} at={267} to={298} x={1500} y={440}>BURP.</Bang><Bang f={f} at={738} to={793} x={960} y={400} s={1.5}>BANG.</Bang>
   <Bubble f={f} at={998} end={1054} x={820} y={236} to={[-90, 170]} c="#1E8F7A" size={74} lines={["Your pig ate", "my potatoes!"]} /><Bubble f={f} at={1058} end={1152} x={1085} y={236} to={[120, 130]} c="#8A2F6A" size={72} lines={["Keep your potatoes", "out of my pig!"]} />
-  <Bang f={f} at={2050} to={2086} x={960} y={380} s={1.2}>ACHOO!</Bang><Bubble f={f} at={2203} end={2258} x={1195} y={290} to={[-170, 150]} c="#2C3A78" size={84} lines={["A war?", "Over a pig?"]} /><Bang f={f} at={2265} to={2325} x={1250} y={360} s={1.9}>NO.</Bang></>} words={[
-  [8, 128, "In 1859, this pig almost started a war."], [306, 420, "The potatoes belonged to an American farmer."], [638, 732, "The pig came back. One time too many."], [806, 975, "He offered 10 dollars. The owner wanted 100."],
-  [1162, 1326, "Britain and America both wanted this island."], [1342, 1490, "So America sent 66 soldiers."], [1508, 1610, "Britain sent a warship. Over a pig."], [1690, 1905, "By August: 461 men against 2,140."],
-  [2122, 2196, "The admiral got an order: land your men."], [2350, 2565, "So both armies stayed. For twelve years."], [2952, 3110, "In 1872, a German emperor chose: America."], [3128, 3290, "The British went home. Nobody had fought."]]} />);
+  <Bang f={f} at={2050} to={2086} x={960} y={380} s={1.2}>ACHOO!</Bang><Bubble f={f} at={2203} end={2258} x={1195} y={290} to={[-170, 150]} c="#2C3A78" size={84} lines={["A war?", "Over a pig?"]} /><Bang f={f} at={2265} to={2325} x={1250} y={360} s={1.9}>NO.</Bang></>} voice={voice(script, times)} />);
 
 /** Thumbnail: the guilty face. */
 export const PigThumb: React.FC = () => { const t = (x: number, y: number, s: string, z: number, c = "#fff") => <text x={x} y={y} fontFamily={FONT} fontWeight={700} fontSize={z} fill={c} stroke="#2A1238" strokeWidth={z * 0.17} strokeLinejoin="round" paintOrder="stroke">{s}</text>;

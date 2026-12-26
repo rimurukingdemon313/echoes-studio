@@ -2,6 +2,7 @@
 name: voice
 on:
   push: {branches: [main], paths: ["my-film/voice/*.json"]}
+  schedule: [{cron: "20 8 * * *"}] # the free plan starts again at midnight in California
   workflow_dispatch: {}
 permissions: {contents: write}
 concurrency: {group: voice, cancel-in-progress: false}
