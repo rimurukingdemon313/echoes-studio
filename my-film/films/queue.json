@@ -178,5 +178,73 @@
    "strange wars"
   ],
   "voice": "soup"
+ },
+ {
+  "slug": "air-strong-short",
+  "comp": "Air-short-1",
+  "kind": "short",
+  "frames": 765,
+  "start": 630,
+  "audio": "air",
+  "title": "4 guys lifted a TANK?!",
+  "description": "Two Frenchmen on bicycles saw it happen. True story, 1944.\n\nSources:\nhttps://ghostarmy.org/about/history\nhttps://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/\nhttps://www.history.com/articles/ghost-army-world-war-ii\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #ww2 #tank",
+  "tags": [
+   "ghost army",
+   "ww2",
+   "funny history",
+   "history animation",
+   "true story",
+   "weird history",
+   "inflatable tank",
+   "military history",
+   "paper animation",
+   "shorts"
+  ],
+  "voice": "air"
+ },
+ {
+  "slug": "air",
+  "comp": "Air",
+  "kind": "film",
+  "frames": 3120,
+  "audio": "air",
+  "thumb": "Air-thumb",
+  "title": "The Balloon Army",
+  "description": "1,100 artists. Hundreds of rubber tanks. One very big lie. The Ghost Army, 1944 and 1945.\n\nThe tank with the hole is our joke. The rest really happened.\n\nSources:\nhttps://ghostarmy.org/about/history\nhttps://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/\nhttps://www.history.com/articles/ghost-army-world-war-ii\n\nPaper world made in code, with AI help and an AI voice.\n\n#history #funny #animation #ww2 #tank",
+  "tags": [
+   "ghost army",
+   "ww2",
+   "funny history",
+   "history animation",
+   "true story",
+   "weird history",
+   "inflatable tank",
+   "military history",
+   "paper animation"
+  ],
+  "voice": "air"
+ },
+ {
+  "slug": "air-hole-short",
+  "comp": "Air-short-2",
+  "kind": "short",
+  "frames": 1530,
+  "start": 1590,
+  "audio": "air",
+  "title": "Do NOT pop the tank.",
+  "description": "1,100 men had to look like 30,000. They used balloons. The Ghost Army, March 1945.\n\nSources:\nhttps://ghostarmy.org/about/history\nhttps://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/\nhttps://www.history.com/articles/ghost-army-world-war-ii\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #ww2 #balloon",
+  "tags": [
+   "ghost army",
+   "ww2",
+   "funny history",
+   "history animation",
+   "true story",
+   "weird history",
+   "inflatable tank",
+   "military history",
+   "paper animation",
+   "shorts"
+  ],
+  "voice": "air"
  }
 ]
