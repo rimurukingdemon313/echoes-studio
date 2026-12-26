@@ -85,7 +85,7 @@ jobs:
         if: needs.plan.outputs.upload == 'true' && env.YT_REFRESH_TOKEN != ''
         run: |
           git config user.name echoes-bot; git config user.email echoes-bot@users.noreply.github.com
-          publish() { git add studio/published.json $(ls studio/pause.json 2>/dev/null) && git commit -qm "$1" && git pull -q --rebase origin main && git push -q; }
+          publish() { git add studio/published.json $(ls studio/pause.json 2>/dev/null) && git commit -qm "$1" && for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q && return 0; sleep $((i * 3)); done; return 1; }
           python3 studio/upload.py check
           python3 studio/queue_state.py claim "$SLUG"; publish "Claim $SLUG"
           python3 studio/upload.py out || { publish "Release $SLUG"; exit 1; }
