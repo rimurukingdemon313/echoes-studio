@@ -92,6 +92,12 @@ jobs:
           python3 studio/upload.py check
           python3 studio/queue_state.py claim "$SLUG"; publish "Claim $SLUG"
           python3 studio/upload.py out; publish "Published $SLUG"
+      - name: Preview branch
+        if: needs.plan.outputs.upload != 'true'
+        run: |
+          cd out && git init -q -b preview && git add video.mp4 meta.json $(ls thumb.jpg 2>/dev/null)
+          git -c user.name=echoes-bot -c user.email=echoes-bot@users.noreply.github.com commit -qm "Preview $SLUG"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "preview:preview-$SLUG"
   tell:
     needs: [plan, render, publish]
     if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || (needs.plan.outputs.entry == '{}' && github.event.schedule == '11 15 * * *'))
