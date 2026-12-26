@@ -56,6 +56,11 @@
   "thumb": null
  },
  "soup": {
-  "status": "uploading"
+  "status": "done",
+  "id": "FpyFrnnWraw",
+  "privacy": "public",
+  "title": "The Soup War",
+  "at": "2026-12-26T22:37Z",
+  "thumb": true
  }
 }
