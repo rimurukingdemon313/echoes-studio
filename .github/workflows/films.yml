@@ -68,7 +68,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           cd out && for i in $(seq 0 $((PARTS - 1))); do echo "file part-$i.mp4"; done > list.txt
-          ffmpeg -v error -f concat -safe 0 -i list.txt -ss "$(python3 -c "print(${START:-0}/30)")" -i audio.wav -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.5,afade=t=out:st=$(python3 -c "print($N/30-.3)"):d=.3" -ar 48000 -c:a aac -b:a 192k -t "$(python3 -c "print($N/30)")" -movflags +faststart video.mp4
+          ffmpeg -v error -f concat -safe 0 -i list.txt -ss "$(python3 -c "print(${START:-0}/30)")" -i audio.wav -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.5,afade=t=out:st=$(python3 -c "print($N/30-.3)"):d=0.3" -ar 48000 -c:a aac -b:a 192k -t "$(python3 -c "print($N/30)")" -movflags +faststart video.mp4
           python3 - <<'P'
           import json, os, subprocess
           e = json.loads(os.environ["ENTRY"]); e["category"] = "24"; json.dump(e, open("meta.json", "w"))
