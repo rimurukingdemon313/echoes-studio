@@ -379,5 +379,73 @@
    "cartoon",
    "shorts"
   ]
+ },
+ {
+  "slug": "general-job-short",
+  "comp": "General-short-1",
+  "kind": "short",
+  "frames": 780,
+  "start": 480,
+  "title": "His job? Eat fish.",
+  "description": "Norway made a penguin a soldier. Then he kept getting promoted. Sir Nils Olav, Edinburgh Zoo, since 1972.\n\nSources:\nhttps://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands\nhttps://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192\nhttps://en.wikipedia.org/wiki/Nils_Olav\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #penguin #funny #history #norway",
+  "audio": "general",
+  "voice": "general",
+  "tags": [
+   "penguin",
+   "nils olav",
+   "funny history",
+   "true story",
+   "edinburgh zoo",
+   "norway",
+   "weird history",
+   "paper animation",
+   "king penguin",
+   "shorts"
+  ]
+ },
+ {
+  "slug": "general",
+  "comp": "General",
+  "kind": "film",
+  "frames": 2865,
+  "thumb": "General-thumb",
+  "title": "The Penguin General",
+  "description": "A real penguin. A real major general. Sir Nils Olav, Edinburgh Zoo, since 1972. Three penguins have held the job.\n\nSources:\nhttps://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands\nhttps://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192\nhttps://en.wikipedia.org/wiki/Nils_Olav\n\nPaper world made in code, with AI help and an AI voice.\n\n#penguin #funny #history #animation #norway",
+  "audio": "general",
+  "voice": "general",
+  "tags": [
+   "penguin",
+   "nils olav",
+   "funny history",
+   "true story",
+   "edinburgh zoo",
+   "norway",
+   "weird history",
+   "paper animation",
+   "king penguin"
+  ]
+ },
+ {
+  "slug": "general-line-short",
+  "comp": "General-short-2",
+  "kind": "short",
+  "frames": 1065,
+  "start": 1800,
+  "title": "Do NOT laugh at the general.",
+  "description": "Real soldiers. Real inspection. Real penguin. Sir Nils Olav, 21 August 2023.\n\nSources:\nhttps://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands\nhttps://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192\nhttps://en.wikipedia.org/wiki/Nils_Olav\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #penguin #funny #army #norway",
+  "audio": "general",
+  "voice": "general",
+  "tags": [
+   "penguin",
+   "nils olav",
+   "funny history",
+   "true story",
+   "edinburgh zoo",
+   "norway",
+   "weird history",
+   "paper animation",
+   "king penguin",
+   "shorts"
+  ]
  }
 ]

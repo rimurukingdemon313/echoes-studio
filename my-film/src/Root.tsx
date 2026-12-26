@@ -8,6 +8,7 @@ import { EmuFilm, LEN, Thumb } from "./Emu";
 import { AIR_CUT, AIR_LEN, AirFilm, AirThumb } from "./Air";
 import { CAKE_CUT, CAKE_LEN, CakeFilm, CakeThumb } from "./Cake";
 import { SOCKS_AT, SOCKS_LEN, SocksFilm, SocksThumb } from "./Socks";
+import { GENERAL_AT, GENERAL_LEN, GeneralFilm, GeneralThumb } from "./General";
 import { PIG_LEN, PigFilm, PigThumb } from "./Pig";
 import { SOUP_CUT, SOUP_LEN, SoupFilm, SoupThumb } from "./Soup";
 
@@ -20,6 +21,8 @@ const CakeShort1: React.FC = () => <Tall start={CAKE_CUT[0] + 6}><CakeFilm /></T
 const CakeShort2: React.FC = () => <Tall start={CAKE_CUT[1]}><CakeFilm /></Tall>;
 const SocksShort1: React.FC = () => <Tall start={SOCKS_AT[2]}><SocksFilm /></Tall>;
 const SocksShort2: React.FC = () => <Tall start={SOCKS_AT[6]}><SocksFilm /></Tall>;
+const GeneralShort1: React.FC = () => <Tall start={GENERAL_AT[2]}><GeneralFilm /></Tall>;
+const GeneralShort2: React.FC = () => <Tall start={GENERAL_AT[9]}><GeneralFilm /></Tall>;
 const PigShort1: React.FC = () => <Tall><PigFilm /></Tall>;
 const PigShort2: React.FC = () => <Tall start={1500}><PigFilm /></Tall>;
 const SoupShort1: React.FC = () => <Tall start={SOUP_CUT[0]}><SoupFilm /></Tall>;
@@ -40,6 +43,10 @@ export const Root: React.FC = () => (<>
   <Composition id="Socks-short-1" component={SocksShort1} durationInFrames={SOCKS_AT[6] - SOCKS_AT[2]} fps={FPS} width={1080} height={1920} />
   <Composition id="Socks-short-2" component={SocksShort2} durationInFrames={SOCKS_LEN - SOCKS_AT[6]} fps={FPS} width={1080} height={1920} />
   <Still id="Socks-thumb" component={SocksThumb} width={1280} height={720} />
+  <Composition id="General" component={GeneralFilm} durationInFrames={GENERAL_LEN} fps={FPS} width={W} height={H} />
+  <Composition id="General-short-1" component={GeneralShort1} durationInFrames={GENERAL_AT[6] - GENERAL_AT[2]} fps={FPS} width={1080} height={1920} />
+  <Composition id="General-short-2" component={GeneralShort2} durationInFrames={GENERAL_LEN - GENERAL_AT[9]} fps={FPS} width={1080} height={1920} />
+  <Still id="General-thumb" component={GeneralThumb} width={1280} height={720} />
   <Composition id="Pig" component={PigFilm} durationInFrames={PIG_LEN} fps={FPS} width={W} height={H} />
   <Composition id="Pig-short-1" component={PigShort1} durationInFrames={1155} fps={FPS} width={1080} height={1920} />
   <Composition id="Pig-short-2" component={PigShort2} durationInFrames={1080} fps={FPS} width={1080} height={1920} />

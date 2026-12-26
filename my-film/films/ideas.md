@@ -5,7 +5,7 @@
 - [x] SOUP: one shot, one soup kettle, one surrender (Kettle War, 1784)
 - [x] BALLOONS (air): 1,100 men fool an army with inflatable tanks and loudspeakers (Ghost Army, 1944)
 - [ ] LIAR: a spy invents 27 agents, and both sides give him a medal (Agent Garbo)
-- [x] GENERAL (being made, do not start it): a penguin is promoted to Major General (Nils Olav)
+- [x] GENERAL: a penguin is promoted to Major General (Nils Olav)
 - [x] CAKE: a pastry chef's bill helps start a war (France and Mexico, 1838)
 - [ ] BEAR: a bear joins the Polish army (Wojtek). The ammunition story is reported, not documented
 - [x] PLUS ONE (mini, being made, do not start it): 80 men leave, 81 come home (Liechtenstein, 1866). A popular legend, say so
