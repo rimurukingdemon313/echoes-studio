@@ -54,7 +54,7 @@ thumbnails, stories or wording.
 - A funny guy in his early twenties who cannot believe this story is true and is having a great time.
   Pitch climbs when he is amazed, drops for the punchline; he laughs, whispers, speeds up, stops dead.
 - Lines of 5 to 20 words, spoken English: "Okay, so", "Wait, what?", "Of course it does." No lecture words.
-- The first sentence is the hook: the most absurd true fact of the story, said in under 6 seconds.
+- The first sentence is the hook: the most absurd fact of the story, said in under 6 seconds.
 - He talks for about two thirds of a film. Leave gaps of 1 to 3 seconds for jokes that are only seen.
 - The picture shows the thing as he says it: the reveal lands on the word, not after it.
 

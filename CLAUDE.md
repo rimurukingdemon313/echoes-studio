@@ -55,7 +55,9 @@ No two videos open the same way: a different first picture, first sentence and k
 never starts with the opening of its film. Do not start two narrations in a row with "In 1932...".
 Scheduled uploads keep a distance (`GAP` in `studio/queue_state.py`); never publish the whole stock at once.
 
-Titles are 2 to 6 words, true, and make people curious without explaining the story ("The War Over One Pig").
+Stories are true or openly invented, never invented and passed off as true: see `my-film/films/ideas.md`.
+
+Titles are 2 to 6 words, true to the film, and make people curious without explaining the story ("The War Over One Pig").
 The description starts with one or two short, funny sentences, nothing longer; then one line if part of it is
 legend, the source links, the line about AI help and the AI voice, and last five hashtags: `#shorts #history #funny`
 (films: `#history #funny #animation`) and two about the story. Changing a title in `queue.json` renames it on YouTube too.
