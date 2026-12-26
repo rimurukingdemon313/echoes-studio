@@ -3,17 +3,17 @@
 Every time is in frames (30 a second). 120 beats a minute, so one beat is 15 frames.
 Start a film with `song(length_in_frames)`, place sounds with `put`, end with `save("name")`.
 """
-import pathlib, wave
+import json, pathlib, subprocess, wave
 import numpy as np
 
 SR, FPS = 44100, 30
 rng = np.random.default_rng(7)
-mix, LEN = None, 0
+mix, talk, LEN = None, None, 0
 
 
 def song(frames):
-    global mix, LEN
-    LEN = frames; mix = np.zeros((int(SR * LEN / FPS) + SR * 3, 2))
+    global mix, talk, LEN
+    LEN = frames; mix = np.zeros((int(SR * LEN / FPS) + SR * 3, 2)); talk = None
 
 
 def put(at, x, vol=1.0, pan=0.0):
@@ -92,12 +92,31 @@ def tune(at, notes, vol=.42, up=0, pan=-.2):
         at += b * 15
 
 
+def say(film):
+    """Put the narrator in: every line of voice/<film>.json starts at its frame in `at`."""
+    global talk
+    here = pathlib.Path(__file__).resolve().parents[1] / "voice"
+    at, times = json.loads((here / f"{film}.json").read_text())["at"], json.loads((here / f"{film}.times.json").read_text())["lines"]
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", here / f"{film}.m4a", "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(float); talk, busy = np.zeros(len(mix)), 0
+    for n, (a, b) in enumerate(times):
+        a0, b0 = max(0, a - .06), min(b + .5, times[n + 1][0] - .08 if n + 1 < len(times) else len(x) / SR)
+        y = x[int(a0 * SR):int(b0 * SR)].copy(); e = min(400, len(y) // 4); y[:e] *= np.linspace(0, 1, e); y[-e:] *= np.linspace(1, 0, e)
+        i = max(0, int((at[n] / FPS - (a - a0)) * SR)); assert at[n] / FPS >= busy, f"line {n} starts while line {n - 1} is still talking (free from frame {busy * FPS:.0f})"
+        busy = at[n] / FPS + b - a; assert busy <= LEN / FPS, f"line {n} runs past the end"
+        y = y[:len(talk) - i]; talk[i:i + len(y)] += y
+
+
 def save(name):
-    """A small room, an even level, then public/<name>.wav."""
+    """A small room, an even level, the music under the narrator, then public/<name>.wav."""
     room = np.zeros_like(mix)
     for ms, g in ((23, .16), (37, .13), (61, .09), (89, .06)): n = int(SR * ms / 1000); room[n:] += mix[:-n, ::-1] * g
-    out = (mix + room)[: int(SR * LEN / FPS)]
+    n = int(SR * LEN / FPS); out = (mix + room)[:n]
     out = np.tanh(out / np.percentile(abs(out), 99.7) * .95) * .84
+    if talk is not None:
+        y = talk[:n] / np.percentile(abs(talk[abs(talk) > 1e-3]), 99.5) * .8; w = SR // 4
+        near = np.convolve((abs(y) > .03).astype(float)[::21], np.ones(w // 21) / (w // 21), "same"); near = np.interp(np.arange(n), np.arange(len(near)) * 21, np.minimum(1, near * 3))
+        out = np.tanh(out * (.62 - .44 * near)[:, None] + y[:, None]) * .93
     out[-SR:] *= np.linspace(1, 0, SR)[:, None]
     path = pathlib.Path(__file__).resolve().parents[1] / "public" / f"{name}.wav"
     with wave.open(str(path), "wb") as w:

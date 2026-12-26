@@ -4,7 +4,9 @@ import React, { useContext } from "react";
 import { random } from "remotion";
 import { FONT, H, P, Pose, TEAL, W, clamp, hit, k, mix, pop, shake, wave } from "./kit";
 import { Bang, DAY, DUSK, Dust, Farm, Gun } from "./props";
-import { Actor, Backlight, Cap, Cut, Film, Limb, PAPER, Shot, Slouch, Stage, TitleCard, View, lengthOf, walk } from "./paper";
+import { Actor, Backlight, Cap, Cut, Film, Limb, PAPER, Shot, Slouch, Stage, TitleCard, View, lengthOf, voice, walk } from "./paper";
+import script from "../voice/emu.json";
+import times from "../voice/emu.times.json";
 
 const KHAKI = "#8C7A4E";
 
@@ -39,14 +41,23 @@ const Gunner: React.FC<{ x: number; y?: number; s?: number; f: number; p: Pose; 
 const Major: React.FC<{ x: number; y?: number; s?: number; f: number; p: Pose }> = (r) => <Actor c="#F0A878" coat="#7C6A40" lit={0.85} light="#FFE9B8" from={[0.4, -0.25]} hat={<g><Cap c="#7C6A40" peak dir={r.p.dir ?? 1} /><path d={`M${19 * (r.p.dir ?? 1) - 36} 24q18 -17 36 0q18 -17 36 0q-18 15 -36 5q-18 10 -36 -5Z`} fill="#5A3420" /></g>} {...r} />;
 
 // ---------- shots
-const Hello: React.FC<{ f: number }> = ({ f }) => { const q = f < 7 ? 0 : pop(f, 7), up = 1420 - 515 * Math.min(q, 1) + (q > 1 ? (1 - q) * 300 : 0); return (<Farm f={f} sun={[1090, 460]} r={190} z={k(f, [10, 120], [1.45, 1.85])} at={[1035, 540]} back={<Emu x={905} y={up} s={0.95} f={f} up={0.2} brow={f > 80 ? 0.15 : -0.6} tilt={k(f, [72, 80], [0, -15])} blink={(f > 46 && f < 51) || (f > 56 && f < 61) ? 1 : 0} open={f > 96 && f < 108 ? 0.6 : 0} sq={1 - hit(f, 7, 12) * 0.1} />} />); };
-const Crowd: React.FC<{ f: number }> = ({ f }) => (<Farm f={f + 120} z={k(f, [0, 105], [1.06, 1])} back={<g>
-  {Array.from({ length: 15 }, (_, i) => { const at = i === 7 ? -40 : 4 + ((i * 7) % 15) * 4.6, q = f < at ? 0 : pop(f, at), far = i % 2; return q > 0 && <Emu key={i} seed={i} x={90 + i * 124} y={(far ? 850 : 905) + (1 - q) * 480} s={far ? 0.66 : 0.92} dir={i % 3 === 1 ? -1 : 1} f={f} up={0.2 * random(`up${i}`)} brow={0.5} open={i === 7 && f > 80 ? 0.9 : 0} tilt={wave(f, 40, i * 0.17) * 5} />; })}</g>} />);
+const Hello: React.FC<{ f: number }> = ({ f }) => { const q = f < 7 ? 0 : pop(f, 7), up = 1420 - 515 * Math.min(q, 1) + (q > 1 ? (1 - q) * 300 : 0), hey = hit(f, 168, 18); return (<Farm f={f} sun={[1090, 460]} r={190} z={k(f, [10, 160], [1.4, 1.62]) + k(f, [166, 171], [0, 0.5])} at={[1035, 540]} d={shake(f, 168, 14)} back={<Emu x={905} y={up} s={0.95} f={f} up={0.2 + hey * 0.25} brow={f > 166 ? 0.9 : f > 104 ? 0.15 : -0.6} tilt={k(f, [96, 104, 160, 167], [0, -15, -15, 0])} blink={(f > 46 && f < 51) || (f > 56 && f < 61) || (f > 128 && f < 133) ? 1 : 0} open={f > 168 && f < 188 ? 0.9 : 0} sq={1 - hit(f, 7, 12) * 0.1 - hey * 0.06} />} />); };
+/** Big. Angry. Six foot tall. */
+const Measure: React.FC<{ f: number }> = ({ f }) => {
+  const big = 0.92 + 0.32 * (f < 64 ? 0 : pop(f, 64)), h = 560 * k(f, [108, 124], [0, 1]), jump = f < 140 ? 0 : pop(f, 140), yell = f > 140 && f < 160;
+  return (<Farm f={f + 195} sun={[1090, 430]} r={175} pump={1750} d={shake(f, 140, 12)} front={<g>
+    {h > 0 && <Cut t="translate(1236 872)"><rect x={0} y={-h} width={58} height={h} fill="#F2D58A" stroke={PAPER} strokeWidth={3} />{Array.from({ length: 18 }, (_, i) => (i + 1) * 31 < h && <path key={i} d={`M0 ${-(i + 1) * 31}h${i % 3 === 2 ? 34 : 18}`} stroke="#5A3420" strokeWidth={5} />)}</Cut>}
+    <Emu x={1030} y={878} s={big} dir={-1} f={f} up={0.15} brow={f > 88 ? 1.1 : 0.1} open={yell ? 0.95 : 0} tilt={yell ? 12 : k(f, [86, 94], [0, 6])} seed={2} sq={1 - hit(f, 64, 14) * 0.12} />
+    <Gunner x={640 - jump * 46} y={872} s={1.12} f={f} p={{ dir: 1, lean: -0.05 - jump * 0.16, brow: f > 88 ? -0.9 : 0.1, mouth: f > 140 ? -0.8 : f > 24 && f < 62 ? 0.9 : -0.2, open: f > 24 && f < 58 ? 0.35 + 0.25 * wave(f, 7) : f > 140 ? 0.7 : 0, look: [0.7, f > 64 ? -0.8 : -0.2], hr: f > 140 ? [70, -300] : [60, -110], sq: 1 + hit(f, 140, 12) * 0.08 }} />
+  </g>} over={f > 124 && <Cut t={`translate(1206 330) scale(${pop(f, 124)}) rotate(5)`}><text textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={92} fill="#FFD84D" stroke="#2A0F0C" strokeWidth={18} strokeLinejoin="round" paintOrder="stroke">6 FT</text></Cut>} />);
+};
+const Crowd: React.FC<{ f: number }> = ({ f }) => (<Farm f={f + 120} z={k(f, [0, 135], [1.08, 1])} back={<g>
+  {Array.from({ length: 15 }, (_, i) => { const at = i === 7 ? -40 : 4 + ((i * 7) % 15) * 4.6, q = f < at ? 0 : pop(f, at), far = i % 2; return q > 0 && <Emu key={i} seed={i} x={90 + i * 124} y={(far ? 850 : 905) + (1 - q) * 480} s={far ? 0.66 : 0.92} dir={i % 3 === 1 ? -1 : 1} f={f} up={0.2 * random(`up${i}`)} brow={0.5} open={i === 7 && f > 80 ? 0.9 : 0} tilt={wave(f, 40, i * 0.17) * 5 + (i % 3 && f > 84 ? Math.max(0, wave(f, 24, i * 0.31)) * 34 : 0)} />; })}</g>} />);
 const Army: React.FC<{ f: number }> = ({ f }) => {
   const t = clamp(f / 56), e = 1 - clamp((f - 50) / 8), dn = clamp((f - 60) / 12) ** 2, land = hit(f, 72, 16), s = shake(f, 72, 16), sal = k(f, [84, 94], [0, 1]);
   return (<Farm f={f + 225} wheat={false} sun={[1500, 420]} pump={1700} d={s} front={<g>
-    <Major x={-420 + t * 800} y={856} s={1.02} f={f + 9} p={{ ...walk(t * 4, 1, e), brow: 0.7, mouth: -0.2, hr: f > 58 ? [118, -240 + wave(f, 14) * 10] : [46, -90], open: f > 60 && f < 84 ? 0.4 + 0.3 * wave(f, 7) : 0 }} />
-    <Gunner x={-160 + t * 880} y={862} s={1.12} f={f} p={{ ...walk(t * 4 + 0.5, 1, e), brow: f > 72 ? 0.6 : 0.2, mouth: 0.8, sq: 1 + land * 0.1, hr: [46 + sal * 34, -90 - sal * 236] }} armOver />
+    <Major x={-420 + t * 800} y={856} s={1.02} f={f + 9} p={{ ...walk(t * 4, 1, e), brow: 0.7, mouth: -0.2, hr: f > 58 ? [118, -240 + wave(f, 14) * 10] : [46, -90], open: f > 60 && f < 118 ? 0.4 + 0.3 * wave(f, 7) : 0 }} />
+    <Gunner x={-160 + t * 880} y={862} s={1.12} f={f} p={{ ...walk(t * 4 + 0.5, 1, e), brow: f > 122 ? -0.5 : f > 72 ? 0.6 : 0.2, mouth: f > 122 ? 0.1 : 0.8, sq: 1 + land * 0.1, hr: [46 + sal * 34, -90 - sal * 236] }} armOver />
     {f > 58 && <Gun x={1130} y={870 - (1 - dn) * 900} s={1.32} f={f} />}<Dust f={f} x={1130} y={866} at={72} n={14} />
   </g>} />);
 };
@@ -59,14 +70,14 @@ const Stare: React.FC<{ f: number }> = ({ f }) => {
     <path d={`M-60 574L${W + 60} 510`} stroke={PAPER} strokeWidth={24} strokeDasharray={W * 1.1} strokeDashoffset={k(f, [9, 18], [W * 1.1, 0])} /></g>);
 };
 const Fire: React.FC<{ f: number }> = ({ f }) => {
-  const on = f > 6 && f < 92, kick = on ? (f % 4 < 2 ? 1 : 0.2) : 0, br = f < 98 ? 0 : pop(f, 98), peek = k(f, [112, 128], [0, 1]);
-  const flock = Array.from({ length: 9 }, (_, i) => { const dir = i % 3 === 0 ? -1 : 1, v = 9 + random(`v${i}`) * 9, x0 = 980 + i * 95, t = Math.max(0, f - 8 - i), x = x0 + dir * v * t + wave(t, 38, i * 0.3) * 70, bk = random(`b${i}`) > 0.5; return { i, dir, x, bk, t }; });
+  const J = 165, on = f > 6 && f < J, kick = on ? (f % 4 < 2 ? 1 : 0.2) : 0, br = f < J + 2 ? 0 : pop(f, J + 2), peek = k(f, [J + 30, J + 46], [0, 1]);
+  const flock = Array.from({ length: 19 }, (_, i) => { const late = i > 8, dir = i % 3 === 0 ? -1 : 1, v = 9 + random(`v${i}`) * 9, x0 = late ? (dir > 0 ? -260 : 2180) : 980 + i * 95, t = Math.max(0, f - (late ? 34 + (i - 9) * 9 : 8 + i)), x = x0 + dir * v * t + wave(t, 38, i * 0.3) * 70, bk = random(`b${i}`) > 0.5; return { i, dir, x, bk, t }; });
   return (<Farm f={f + 435} wheat={false} sun={[1180, 420]} d={on ? [Math.sin(f * 2.7) * 5, Math.cos(f * 3.3) * 4] : [0, 0]} pump={1560}
     back={<g>{flock.filter((q) => q.bk).map((q) => <g key={q.i}><Emu seed={q.i} x={q.x} y={812} s={0.62} dir={q.dir} f={f} run={q.t / 13} brow={-0.8} open={0.8} /><Dust f={f + q.i * 5} x={q.x} y={806} n={5} /></g>)}</g>}
     front={<g>{flock.filter((q) => !q.bk).map((q) => <g key={q.i}><Emu seed={q.i} x={q.x} y={858 - Math.abs(wave(q.t, 44, q.i)) * 40} s={0.88} dir={q.dir} f={f} run={q.t / 14} brow={-0.8} open={0.9} /><Dust f={f + q.i * 5} x={q.x} y={858} n={6} /></g>)}
       {on && [0, 1, 2, 3].map((i) => { const t = ((f * 1.0 + i * 5) % 20) / 20, an = -0.3 - random(`tr${Math.floor((f + i * 5) / 20)}${i}`) * 0.28; return <path key={i} d={`M${900 + Math.cos(an) * t * 1300} ${680 + Math.sin(an) * t * 1300}l${Math.cos(an) * 90} ${Math.sin(an) * 90}`} stroke={PAPER} strokeWidth={9} strokeLinecap="round" />; })}
       {peek > 0 && <Emu x={-150 + peek * 205} y={866} s={1.12} f={f} up={0.1} brow={-0.5} tilt={wave(f, 26) * 9} seed={1} />}
-      <Gunner x={420} y={868} s={1.12} f={f} armOver p={f < 98 ? { dir: 1, lean: 0.12 - kick * 0.05, brow: 1, open: on ? 0.8 : 0, mouth: 0.3, hr: [104, -172], hl: [80, -150], sq: 1 + kick * 0.03 } : { dir: 1, lean: 0.03, brow: k(f, [100, 108], [0.6, -1]), mouth: -0.7, look: [k(f, [122, 132], [0.7, -1]), k(f, [100, 108], [0, 0.5])], hr: [92, -150], hl: [-50, -84] }} />
+      <Gunner x={420} y={868} s={1.12} f={f} armOver p={f < J + 2 ? { dir: 1, lean: 0.12 - kick * 0.05, brow: 1, open: on ? 0.8 : 0, mouth: 0.3, hr: [104, -172], hl: [80, -150], sq: 1 + kick * 0.03 } : { dir: 1, lean: 0.03, brow: k(f, [J + 4, J + 12], [0.6, -1]), mouth: -0.7, look: [k(f, [J + 40, J + 50], [0.7, -1]), k(f, [J + 4, J + 12], [0, 0.5])], hr: [92, -150], hl: [-50, -84] }} />
       <Gun x={610} y={872} s={1.12} f={f} kick={kick} broken={br} />
       {on && f % 4 < 2 && <Cut t={`translate(930 ${694}) rotate(${f * 40}) scale(${0.8 + (f % 3) * 0.2})`}><path d="M0 -80L20 -24L76 -34L34 6L56 60L4 34L-44 66L-28 10L-78 -20L-22 -24Z" fill="#FF9A3D" /><path d="M0 -44L12 -14L42 -18L18 4L30 32L2 18L-24 36L-16 6L-42 -10L-12 -14Z" fill={PAPER} /></Cut>}</g>} />);
 };
@@ -88,14 +99,21 @@ const Home: React.FC<{ f: number }> = ({ f }) => {
     <Emu x={x + 610} y={872} s={1.0} dir={-1} f={f} run={copy} e={0.42} hat brow={0.2} seed={2} open={f > 78 && f < 96 ? 0.8 : 0} />
     <Emu x={x + 910} y={866} s={0.86} dir={-1} f={f} run={copy + 0.3} e={0.42} brow={0.2} seed={0} /><Emu x={x + 1180} y={860} s={0.74} dir={-1} f={f} run={copy + 0.6} e={0.42} brow={0.2} seed={1} /></g>} />);
 };
-const End: React.FC<{ f: number }> = ({ f }) => { const { tall } = useContext(View), y = k(f, [210, 228], [1900, 1130]); return (<TitleCard f={f} word="EMUS." line="Australia lost a war to birds." last="The birds never even knew." deep="#4A1C22" glow="#F0894A"><Emu x={tall ? 1290 : 1660} y={y + (tall ? 420 : 0)} s={1.25} dir={-1} f={f} hat brow={-0.2} blink={f > 262 && f < 272 ? 1 : 0} tilt={wave(f, 50) * 5} seed={2} /></TitleCard>); };
+/** Final score. */
+const Score: React.FC<{ f: number }> = ({ f }) => {
+  const y = 398 - (1 - pop(f, 1)) * 620, one = f >= 41, nil = f >= 113, row = (dy: number, t: string, n: string, at: number, c: string) => <g><text x={-318} y={dy} fontFamily={FONT} fontWeight={700} fontSize={84} fill={PAPER}>{t}</text><g transform={`translate(262 ${dy - 28}) scale(${f >= at ? 1 + hit(f, at, 14) * 0.7 : 1})`}><rect x={-52} y={-58} width={104} height={112} rx={10} fill="#2A1812" /><text y={36} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={104} fill={c}>{n}</text></g></g>;
+  return (<Farm f={f + 1320} sun={[960, 560]} r={200} pump={-900} wheat={false} d={shake(f, 113, 12)} front={<g>
+    <Cut t={`translate(960 ${y}) rotate(${wave(f, 90) * 0.8})`}><path d="M-300 -160V-900M300 -160V-900" stroke="#4A2C1A" strokeWidth={11} /><rect x={-366} y={-164} width={732} height={326} rx={16} fill="#6B4428" stroke="#A9764A" strokeWidth={7} />{row(-26, "EMUS", one ? "1" : "", 41, "#FFD84D")}{row(116, "AUSTRALIA", nil ? "0" : "", 113, "#FF6B84")}</Cut>
+    <Gunner x={740} y={896} s={0.8} f={f} hat={false} p={{ dir: 1, lean: nil ? 0.12 : 0, brow: nil ? -1.1 : one ? -0.5 : 0.1, mouth: nil ? -1 : -0.2, look: [nil ? 0 : 0.4, nil ? 0.8 : -0.9], neck: nil ? [8, 20] : [0, 0] }} />
+    <Emu x={1215} y={905 - (one ? Math.abs(wave(f, 26)) * 26 : 0)} s={0.6} dir={-1} f={f} hat brow={-0.4} blink={nil ? 0.4 : undefined} open={one && f < 62 ? 0.7 : 0} tilt={wave(f, 26) * 6} seed={2} /></g>}
+    over={<g>{[41, 113].flatMap((at) => Array.from({ length: 26 }, (_, i) => { const t = (f - at) / 40; if (t < 0 || t > 1.3) return null; const a = -Math.PI * (0.15 + 0.7 * random(`c${at}${i}`)), v = 420 + 420 * random(`w${at}${i}`); return <Cut key={at + "" + i} t={`translate(${(i % 2 ? 1330 : 590) + Math.cos(a) * v * 0.8 * t} ${600 + Math.sin(a) * v * t + 640 * t * t}) rotate(${t * 520 + i * 40})`}><rect x={-13} y={-8} width={26} height={16} fill={["#FFD84D", "#FF3B5C", "#4FD1B8", PAPER][i % 4]} /></Cut>; }))}</g>} />);
+};
+const End: React.FC<{ f: number }> = ({ f }) => { const { tall } = useContext(View), g = (f * 4) / 3, y = k(g, [210, 228], [1900, 1130]); return (<TitleCard f={g} word="EMUS." line="Australia lost a war to birds." last="The birds never even knew." deep="#4A1C22" glow="#F0894A"><Emu x={tall ? 1290 : 1660} y={y + (tall ? 420 : 0)} s={1.25} dir={-1} f={f} hat brow={-0.2} blink={g > 262 && g < 272 ? 1 : 0} tilt={wave(f, 50) * 5} seed={2} /></TitleCard>); };
 
-const SHOTS: Shot[] = [[120, Hello, () => 1010], [105, Crowd, (f) => k(f, [0, 105], [760, 1160])], [120, Army, (f) => k(f, [0, 56, 74], [330, 700, 880])], [90, Stare, () => 900], [150, Fire, (f) => k(f, [92, 112], [700, 560])],
-  [150, Truck, () => 800], [75, Smug, () => 990], [120, Home, (f) => k(f, [0, 120], [1060, 640]) + 230], [360, End, () => W / 2]];
+const SHOTS: Shot[] = [[195, Hello, () => 1010], [165, Measure, () => 905], [135, Crowd, (f) => k(f, [0, 135], [760, 1160])], [150, Army, (f) => k(f, [0, 56, 74], [330, 700, 880])], [90, Stare, () => 900], [240, Fire, (f) => k(f, [160, 180], [700, 560])],
+  [150, Truck, () => 800], [75, Smug, () => 990], [120, Home, (f) => k(f, [0, 120], [1060, 640]) + 230], [135, Score, () => 960], [270, End, () => W / 2]];
 export const LEN = lengthOf(SHOTS);
-export const EmuFilm: React.FC = () => (<Film shots={SHOTS} audio="emu" over={(f) => <Bang f={f} at={532} to={582} x={880} tx={690} y={450}>CLICK.</Bang>} words={[
-  [6, 114, "In 1932, Australia went to war with this."], [136, 222, "20,000 of them came for the wheat."], [238, 342, "So the army sent machine guns."],
-  [442, 524, "The emus had a plan: run."], [594, 722, "The army tried a truck. Too slow."], [822, 925, "In December, the army went home."]]} />);
+export const EmuFilm: React.FC = () => (<Film shots={SHOTS} audio="emu" voice={voice(script, times)} over={(f) => <Bang f={f} at={902} to={956} x={880} tx={690} y={450}>CLICK.</Bang>} />);
 
 /** Channel picture and banner. */
 export const Badge: React.FC<{ wide?: boolean }> = ({ wide }) => { const { deep, mid } = DAY; return (<Stage bars={false}>

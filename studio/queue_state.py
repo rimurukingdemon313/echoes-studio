@@ -24,10 +24,15 @@ def pending():
     return [s for s in order if s not in done and (HERE / "scripts" / f"{s}.json").exists()]
 
 
+def voiced(e):
+    """Nothing goes out without its narrator."""
+    return (HERE.parent / "my-film/voice" / f"{e.get('voice')}.times.json").exists()
+
+
 def film(kind):
     """The next animated film or short, whole entry."""
     done = state()
-    return next((e for e in json.loads((HERE.parent / "my-film/films/queue.json").read_text()) if e["kind"] == kind and e["slug"] not in done), None)
+    return next((e for e in json.loads((HERE.parent / "my-film/films/queue.json").read_text()) if e["kind"] == kind and e["slug"] not in done and voiced(e)), None)
 
 
 if __name__ == "__main__":

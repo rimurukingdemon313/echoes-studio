@@ -1,7 +1,7 @@
 // Paper cut-out kit: sheets of cut paper in a light box, and the paper actors that live between them.
 import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Audio, Img, Sequence, random, staticFile, useCurrentFrame } from "remotion";
-import { ACCENT, BAR, FLOOR, FONT, Face, Glow, H, P, Pose, W, clamp, mix, pop, wave } from "./kit";
+import { ACCENT, BAR, FLOOR, FONT, Face, Glow, H, P, Pose, W, clamp, mix, pop, wave, FPS } from "./kit";
 
 export const PAPER = "#FFF4DC";
 /** Real paper: a photographed-looking surface, a cut edge that catches the light, a contact shadow and a soft one. */
@@ -143,17 +143,37 @@ export const TitleCard: React.FC<{ f: number; word: string; line: string; last: 
     {txt(770, 120, line, "#fff", 54)}{txt(864, 180, last, "#FF6B84", 62)}</g></g>);
 };
 
+// ---------- the narrator
+/** voice/<film>.json (words, feelings, and `at`: the frame each line starts) with voice/<film>.times.json. */
+export type Voice = { at: number[]; lines: number[][]; words: [string, number, number, number][] };
+export const voice = (script: { at: number[] }, times: { lines: number[][]; words: (string | number)[][] }): Voice => ({ at: script.at, lines: times.lines, words: times.words as Voice["words"] });
+/** The spoken words, a few at a time, the one being said in yellow. */
+export const Captions: React.FC<{ f: number; v: Voice }> = ({ f, v }) => {
+  const { tall } = useContext(View), max = tall ? 15 : 30, z = tall ? 106 : 78, on = (w: Voice["words"][0]) => v.at[w[3]] + (w[1] - v.lines[w[3]][0]) * FPS;
+  const groups: Voice["words"][] = [], size = (g: Voice["words"]) => g.reduce((n, u) => n + u[0].length + 1, -1);
+  // sentence by sentence, each cut into even pieces so no word is left behind alone
+  let part: Voice["words"] = [];
+  v.words.forEach((w, n) => { part.push(w); const next = v.words[n + 1]; if (next && next[3] === w[3] && !/[.!?:]$/.test(w[0])) return;
+    let room = Math.max(Math.ceil(size(part) / Math.ceil(size(part) / max)), ...part.map((u) => u[0].length)), cut: Voice["words"][] = []; const want = Math.ceil(size(part) / max);
+    for (;; room++) { cut = [[]]; for (const u of part) { const g = cut[cut.length - 1]; if (g.length && size(g) + 1 + u[0].length > room) cut.push([u]); else g.push(u); } if (cut.length <= want || room >= max) break; }
+    groups.push(...cut); part = []; });
+  const i = groups.findLastIndex((g) => f >= on(g[0])); if (i < 0) return null;
+  const g = groups[i], end = v.at[g[0][3]] + (g[g.length - 1][2] - v.lines[g[0][3]][0]) * FPS + 14; if (f > end) return null;
+  const now = g.findLastIndex((w) => f >= on(w)), s = 0.86 + 0.14 * Math.min(1.12, pop(f, on(g[0]) - 2));
+  return (<text transform={`translate(${tall ? 540 : W / 2} ${tall ? 350 : 192}) scale(${s})`} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={z} stroke="#2A0F0C" strokeWidth={z * 0.22} strokeOpacity={0.85} strokeLinejoin="round" paintOrder="stroke">{g.map((w, j) => <tspan key={j} fill={j === now ? "#FFD84D" : "#fff"}>{(j ? " " : "") + (j === g.length - 1 ? w[0].replace(/,$/, "") : w[0])}</tspan>)}</text>);
+};
+
 // ---------- putting a film together
 /** Length in frames, the picture (it gets its own clock, from 0), and the x a short looks at. */
 export type Shot = [number, React.FC<{ f: number }>, (f: number) => number];
 /** First frame, last frame, words. Frames count from the start of the film. */
 export type Words = [number, number, string];
 export const lengthOf = (shots: Shot[]) => shots.reduce((a, s) => a + s[0], 0);
-export const Film: React.FC<{ shots: Shot[]; words: Words[]; audio: string; over?: (f: number) => React.ReactNode }> = ({ shots, words, audio, over }) => {
+export const Film: React.FC<{ shots: Shot[]; words?: Words[]; voice?: Voice; audio: string; over?: (f: number) => React.ReactNode }> = ({ shots, words = [], voice: v, audio, over }) => {
   const f = useCurrentFrame(); let at = 0, i = 0;
   while (i < shots.length - 1 && f >= at + shots[i][0]) at += shots[i++][0];
   const Picture = shots[i][1];
-  return (<><Audio src={staticFile(`${audio}.wav`)} /><Stage cx={shots[i][2](f - at)} words={words.map(([a, b, t]) => <Line key={a} f={f} a={a} b={b}>{t}</Line>)}><Picture f={f - at} />{over?.(f)}</Stage></>);
+  return (<><Audio src={staticFile(`${audio}.wav`)} /><Stage cx={shots[i][2](f - at)} words={<>{words.map(([a, b, t]) => <Line key={a} f={f} a={a} b={b}>{t}</Line>)}{v && <Captions f={f} v={v} />}</>}><Picture f={f - at} />{over?.(f)}</Stage></>);
 };
 /** A film as a vertical short, starting at frame `start`. Put the same number in queue.json as "start". */
 export const Tall: React.FC<{ children: React.ReactNode; start?: number }> = ({ children, start = 0 }) => <View.Provider value={{ tall: true }}><Sequence from={-start} layout="none">{children}</Sequence></View.Provider>;

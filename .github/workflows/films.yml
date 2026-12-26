@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm, cache-dependency-path: my-film/package-lock.json}
       - run: npm ci --no-audit --no-fund && npx remotion browser ensure && pip install -q numpy
-      - run: python3 "sound/$AUDIO.py" && mkdir -p out
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; python3 "sound/$AUDIO.py" && mkdir -p out
       - run: npx remotion render src/index.ts "$COMP" "out/part-$I.mp4" --frames=$((N * I / PARTS))-$((N * (I + 1) / PARTS - 1)) --muted --crf=17 --concurrency=4 --log=error
       - if: matrix.part == 0
         run: cp "public/$AUDIO.wav" out/audio.wav; if [ -n "$THUMB" ]; then npx remotion still src/index.ts "$THUMB" out/thumb.jpg --image-format=jpeg --jpeg-quality=92 --log=error; fi
@@ -61,7 +61,7 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-      PRIVACY: ${{ vars.PRIVACY || 'private' }}
+      PRIVACY: ${{ vars.PRIVACY || 'public' }} # the owner chose public on 26 December 2026
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}

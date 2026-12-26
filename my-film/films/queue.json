@@ -3,10 +3,10 @@
   "slug": "emus-short",
   "comp": "Emu-short",
   "kind": "short",
-  "frames": 1185,
+  "frames": 1620,
   "audio": "emu",
   "title": "Australia lost a war to THIS #shorts",
-  "description": "In November 1932, soldiers with two Lewis machine guns and 10,000 rounds were sent to Western Australia to stop about 20,000 emus from eating the wheat. The emus scattered, a gun jammed, and a truck could not keep up with them. In December the army was called back.\n\nA true story told with paper. The hat, the salute and the parade home are our jokes. Emus did die: the officer in charge reported 986, a number people still argue about.\n\nSources:\nhttps://en.wikipedia.org/wiki/Emu_War\nhttps://www.nationalgeographic.com/history/article/australian-emu-war-history\n\nDrawn, animated and scored in code, with AI help.\n\n#shorts #history #animation",
+  "description": "In November 1932, soldiers with two Lewis machine guns and 10,000 rounds were sent to Western Australia to stop about 20,000 emus from eating the wheat. The emus scattered, a gun jammed, and a truck could not keep up with them. In December the army was called back.\n\nA true story told with paper. The hat, the scoreboard and the parade home are our jokes. Emus did die: the officer in charge reported 986, a number people still argue about.\n\nSources:\nhttps://en.wikipedia.org/wiki/Emu_War\nhttps://www.nationalgeographic.com/history/article/australian-emu-war-history\n\nPaper world drawn, animated and scored in code, with AI help and an AI voice.\n\n#shorts #history #animation",
   "tags": [
    "emu war",
    "great emu war",
@@ -17,17 +17,18 @@
    "australia",
    "weird history",
    "animated short"
-  ]
+  ],
+  "voice": "emu"
  },
  {
   "slug": "emus",
   "comp": "Emu",
   "kind": "film",
-  "frames": 1290,
+  "frames": 1725,
   "audio": "emu",
   "thumb": "Emu-thumb-1",
   "title": "The War Australia Lost to Birds",
-  "description": "In November 1932, soldiers with two Lewis machine guns and 10,000 rounds were sent to Western Australia to stop about 20,000 emus from eating the wheat. The emus scattered, a gun jammed, and a truck could not keep up with them. In December the army was called back.\n\nA true story told with paper. The hat, the salute and the parade home are our jokes. Emus did die: the officer in charge reported 986, a number people still argue about.\n\nSources:\nhttps://en.wikipedia.org/wiki/Emu_War\nhttps://www.nationalgeographic.com/history/article/australian-emu-war-history\n\nDrawn, animated and scored in code, with AI help.",
+  "description": "In November 1932, soldiers with two Lewis machine guns and 10,000 rounds were sent to Western Australia to stop about 20,000 emus from eating the wheat. The emus scattered, a gun jammed, and a truck could not keep up with them. In December the army was called back.\n\nA true story told with paper. The hat, the scoreboard and the parade home are our jokes. Emus did die: the officer in charge reported 986, a number people still argue about.\n\nSources:\nhttps://en.wikipedia.org/wiki/Emu_War\nhttps://www.nationalgeographic.com/history/article/australian-emu-war-history\n\nPaper world drawn, animated and scored in code, with AI help and an AI voice.",
   "tags": [
    "emu war",
    "great emu war",
@@ -38,7 +39,8 @@
    "australia",
    "weird history",
    "animated short"
-  ]
+  ],
+  "voice": "emu"
  },
  {
   "slug": "pig-potato-short",

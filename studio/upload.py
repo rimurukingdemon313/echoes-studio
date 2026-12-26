@@ -116,10 +116,29 @@ def thumbs():
             set_thumb(slug, make.only_thumbnail(slug), auth)
 
 
+def stats():
+    """Views of everything published, kept in stats.json: what works decides which stories come next."""
+    auth, s = {"Authorization": "Bearer " + token()}, q.state()
+    ids = {v["id"]: k for k, v in s.items() if v.get("id")}; path = q.HERE / "stats.json"
+    old = json.loads(path.read_text()) if path.exists() else {}
+    day = time.strftime("%Y-%m-%d", time.gmtime())
+    for i in range(0, len(ids), 50):
+        got = json.loads(call("GET", f"{API}/youtube/v3/videos?part=statistics,status&id={','.join(list(ids)[i:i + 50])}", headers=auth)[2])["items"]
+        for v in got:
+            k, n = ids[v["id"]], v["statistics"]
+            r = old.setdefault(k, {"title": s[k]["title"], "days": {}}); r["privacy"] = v["status"]["privacyStatus"]; r["upload"] = v["status"]["uploadStatus"] + (" " + v["status"]["rejectionReason"] if "rejectionReason" in v["status"] else "")
+            r["days"][day] = [int(n.get("viewCount", 0)), int(n.get("likeCount", 0)), int(n.get("commentCount", 0))]
+            print(f"{r['privacy']:8} {r['upload']:10} views {r['days'][day][0]:>7} likes {r['days'][day][1]:>5}  {k}")
+        for gone in set(list(ids)[i:i + 50]) - {v["id"] for v in got}: print("::warning::no longer on YouTube:", ids[gone])
+    path.write_text(json.dumps(old, ensure_ascii=False, indent=1) + "\n")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "check":
         token()
         print("YouTube connection is alive")
+    elif sys.argv[1] == "stats":
+        stats()
     elif sys.argv[1] == "thumbs":
         thumbs()
     else:

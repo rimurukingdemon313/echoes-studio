@@ -21,7 +21,7 @@ export const Wheat: React.FC<{ y: number; h: number; c: string; f: number; cam?:
 };
 export const Windpump: React.FC<{ x: number; y: number; s: number; f: number; c: string }> = ({ x, y, s, f, c }) => (<Cut t={`translate(${x} ${y}) scale(${s})`}><path d="M-46 20L-7 -260M46 20L7 -260M-36 -50L30 -120M36 -50L-30 -120M-24 -140L18 -200M24 -140L-18 -200" stroke={c} strokeWidth={9} strokeLinecap="round" /><path d="M0 -262L96 -282L96 -238Z" fill={c} />
   <g transform={`translate(0 -262) rotate(${f * 2.2})`}>{Array.from({ length: 10 }, (_, i) => <path key={i} transform={`rotate(${i * 36})`} d="M-5 -14L-16 -78L16 -78L5 -14Z" fill={mix(c, PAPER, 0.12)} />)}</g></Cut>);
-export const Farm: React.FC<{ f: number; pal?: Pal; sun?: P; r?: number; cam?: number; pump?: number; back?: React.ReactNode; mid?: React.ReactNode; front?: React.ReactNode; wheat?: boolean; z?: number; at?: P; d?: P; gap?: P }> = ({ f, pal = DAY, sun = [1240, 440], r = 165, cam = 0, pump = 330, back, mid, front, wheat = true, z = 1, at = [W / 2, 640], d = [0, 0], gap }) => {
+export const Farm: React.FC<{ f: number; pal?: Pal; sun?: P; r?: number; cam?: number; pump?: number; back?: React.ReactNode; mid?: React.ReactNode; front?: React.ReactNode; over?: React.ReactNode; wheat?: boolean; z?: number; at?: P; d?: P; gap?: P }> = ({ f, pal = DAY, sun = [1240, 440], r = 165, cam = 0, pump = 330, back, mid, front, over, wheat = true, z = 1, at = [W / 2, 640], d = [0, 0], gap }) => {
   const { tall } = useContext(View), c = (t: number) => mix(pal.mid, pal.deep, t), dark = mix(pal.deep, "#1C0A12", 0.62);
   return (<g transform={`translate(${at[0] + d[0]} ${at[1] + d[1]}) scale(${z}) translate(${-at[0]} ${-at[1]})`}>
     <Backlight x={sun[0]} y={sun[1]} r={r} c={pal.mid} deep={pal.deep} />
@@ -31,7 +31,7 @@ export const Farm: React.FC<{ f: number; pal?: Pal; sun?: P; r?: number; cam?: n
     <Sheet pts={roll("h2", 716, 40, 160, cam * 0.3)} c={c(0.5)} />{back}
     {wheat && <Wheat y={800} h={120} c="#F2C05A" f={f} cam={cam * 0.6} seed="w1" step={27} gap={gap} />}{mid}
     <Sheet pts={roll("h3", wheat ? 850 : 822, 16, 130, cam)} c={wheat ? "#B5702E" : c(0.86)} />{front}
-    <Wheat y={1030} h={170} c={dark} f={f + 40} cam={cam * 1.5} seed="w3" step={44} near foot={tall ? 210 : 0} /></g>);
+    <Wheat y={1030} h={170} c={dark} f={f + 40} cam={cam * 1.5} seed="w3" step={44} near foot={tall ? 210 : 0} />{over}</g>);
 };
 export const Gun: React.FC<{ x: number; y: number; s?: number; kick?: number; broken?: number; f: number; legs?: boolean }> = ({ x, y, s = 1, kick = 0, broken = 0, f, legs = true }) => (<Cut t={`translate(${x - kick * 14} ${y}) scale(${s}) rotate(${-kick * 3 + broken * 13})`}>
   {legs && <path d="M0 -118L-62 0M0 -118L58 0M0 -118L4 -6" stroke="#4A3B3A" strokeWidth={13} strokeLinecap="round" />}

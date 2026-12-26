@@ -38,7 +38,7 @@ thumbnails, stories or wording.
 - **Shorts** are 1080x1920, 20 to 58 seconds, no bars: the same scenes through `Tall`. Each shot's third
   value is the x the short looks at; keep the face and the joke inside 400 either side of it. The joke
   must be on screen in the first second. Two shorts of one film use different moments.
-- No voiceover. Music and sound effects are made in code (see `sound/`), so they are safe on
+- **Every film has the narrator**, voice "Puck" (see `voice/record.py`), approved by the owner. Music and sound effects are made in code (see `sound/`), so they are safe on
   YouTube. Never use downloaded music or samples.
 - Everything is drawn in code in Remotion. No AI video, no stock footage.
 
@@ -50,7 +50,15 @@ thumbnails, stories or wording.
 - Most of the emotion comes from the eyebrows, then from the angle of the body.
 - Everyone else is made of paper in the same way, in other colours. Animals too.
 
-## Showing the story without a voice
+## The narrator
+- A funny guy in his early twenties who cannot believe this story is true and is having a great time.
+  Pitch climbs when he is amazed, drops for the punchline; he laughs, whispers, speeds up, stops dead.
+- Lines of 5 to 20 words, spoken English: "Okay, so", "Wait, what?", "Of course it does." No lecture words.
+- The first sentence is the hook: the most absurd true fact of the story, said in under 6 seconds.
+- He talks for about two thirds of a film. Leave gaps of 1 to 3 seconds for jokes that are only seen.
+- The picture shows the thing as he says it: the reveal lands on the word, not after it.
+
+## Showing the story
 - One hero, one want, one thing in the way. Someone watching with the sound off must follow it.
 - Whatever stands in the way is something we can see, in the accent colour, and it grows or shrinks
   as the hero loses or wins. It can be an army, a mountain, a clock, a crowd or a fear.
@@ -60,8 +68,9 @@ thumbnails, stories or wording.
   the top left does it. Otherwise there is no counter.
 
 ## Text
-- Font: Comic Neue, white, small, top centre. 8 words maximum, fading in and out.
-- No more than 12 lines in a film. If a picture can say it, delete the line.
+- Font: Comic Neue. The narrator's words appear by themselves, a few at a time (`Captions`). Keep faces
+  and jokes below them: nothing important above y 230.
+- Other text only when it is the joke (a sign, a score, CLICK).
 - Speech or thought appears beside whoever it belongs to, in their colour.
 
 ## True stories

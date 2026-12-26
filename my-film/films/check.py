@@ -9,12 +9,13 @@ for e in json.loads((HERE / "queue.json").read_text()):
     if miss: no(f"missing {sorted(miss)}"); continue
     if not re.fullmatch(r"[a-z0-9-]{3,60}", e["slug"]) or e["slug"] in seen: no("bad or repeated slug")
     seen.add(e["slug"])
-    for f in ("comp", "audio", "thumb"):
+    for f in ("comp", "audio", "thumb", "voice"):
         if f in e and not re.fullmatch(r"[A-Za-z0-9_-]+", e[f]): no(f"bad {f}")
     if e["kind"] not in ("film", "short"): no("kind must be film or short")
     if e["kind"] == "film" and "thumb" not in e: no("a film needs a thumb")
     if e["kind"] == "short" and e["frames"] > 1770: no("a short must be under 59 seconds")
     if not (ROOT / "sound" / f"{e['audio']}.py").exists(): no("its sound file is missing")
+    if "voice" not in e or not (ROOT / "voice" / f"{e['voice']}.times.json").exists(): print(f"{e['slug']}: waits, its narration is not recorded")
     if e["comp"] not in root: no("its composition is not in src/")
     if len(e["title"]) > 95 or "<" in e["title"] + e["description"]: no("title too long, or < in the text")
     if len(e["description"].encode()) > 4900 or "http" not in e["description"]: no("description too long, or without sources")
