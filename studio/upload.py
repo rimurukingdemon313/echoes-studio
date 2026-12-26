@@ -2,6 +2,7 @@
 
     python studio/upload.py check          is the channel connection alive?
     python studio/upload.py <out_dir>      upload video.mp4 + thumb.jpg
+    python studio/upload.py thumbs         set thumbnails that were refused earlier
 
 Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. Setting: PRIVACY.
 """
@@ -79,17 +80,40 @@ def main(out):
                        "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())}
     q.save(s)
     print("UPLOADED https://youtu.be/" + done["id"], "as", done["status"]["privacyStatus"])
+    set_thumb(meta["slug"], (out / "thumb.jpg").read_bytes(), auth)
+
+
+def set_thumb(slug, jpeg, auth):
+    """Needs a phone-verified channel. A refusal is recorded and retried by `thumbs` every day."""
+    s = q.state()
     try:
-        call("POST", f"{API}/upload/youtube/v3/thumbnails/set?videoId={done['id']}", (out / "thumb.jpg").read_bytes(),
-             {**auth, "Content-Type": "image/jpeg"})
+        call("POST", f"{API}/upload/youtube/v3/thumbnails/set?videoId={s[slug]['id']}", jpeg, {**auth, "Content-Type": "image/jpeg"})
+        s[slug]["thumb"] = True
+        print("thumbnail set on", slug)
     except (RuntimeError, OSError) as exc:
-        # Custom thumbnails need a phone-verified channel. The video itself is fine.
-        print("::warning::thumbnail not set:", exc)
+        s[slug]["thumb"] = False
+        print("::warning::thumbnail not set:", " ".join(str(exc).split())[:300])
+    q.save(s)
+
+
+def thumbs():
+    """Report the channel's state and give every uploaded video that lacks one its thumbnail."""
+    auth = {"Authorization": "Bearer " + token()}
+    for c in json.loads(call("GET", f"{API}/youtube/v3/channels?part=snippet,status&mine=true", headers=auth)[2]).get("items", []):
+        print("CHANNEL", c["snippet"]["title"], "| phone verified (long uploads):", c["status"].get("longUploadsStatus"))
+    todo = [k for k, v in q.state().items() if v["status"] == "done" and not v.get("thumb")]
+    print("without a thumbnail:", todo)
+    if todo:
+        import make
+        for slug in todo:
+            set_thumb(slug, make.only_thumbnail(slug), auth)
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "check":
         token()
         print("YouTube connection is alive")
+    elif sys.argv[1] == "thumbs":
+        thumbs()
     else:
         main(sys.argv[1])

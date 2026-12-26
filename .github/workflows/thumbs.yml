@@ -1,0 +1,29 @@
+# Sets thumbnails YouTube refused earlier, for example before the channel was phone verified.
+name: thumbs
+on:
+  schedule:
+    - cron: "47 11 * * *"
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: video, cancel-in-progress: false}
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - if: env.YT_REFRESH_TOKEN != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core >/dev/null
+          pip install -q $(grep -E "numpy|pillow|soundfile" requirements.txt)
+          python studio/upload.py thumbs
+          git config user.name echoes-bot
+          git config user.email echoes-bot@users.noreply.github.com
+          git add studio/published.json
+          git diff --cached --quiet || { git commit -qm "Record thumbnails" && git pull -q --rebase origin main && git push -q; }

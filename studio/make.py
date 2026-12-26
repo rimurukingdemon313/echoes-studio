@@ -150,6 +150,17 @@ def thumbnail(src, text, dest):
     im.save(dest, quality=93)
 
 
+def only_thumbnail(slug):
+    """The thumbnail alone, for a video that is already online."""
+    import tempfile
+    want = json.loads((HERE / "scripts" / f"{slug}.json").read_text())["thumbnail"]
+    pack = json.loads((HERE / "research" / f"{slug}.json").read_text())
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d)
+        thumbnail(fetch(next(i for i in pack["images"] if i["file"] == want["image"]), d), want["text"], d / "t.jpg")
+        return (d / "t.jpg").read_bytes()
+
+
 def stamp(s):
     s = int(s)
     return f"{s // 60}:{s % 60:02d}"

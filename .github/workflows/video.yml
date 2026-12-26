@@ -7,9 +7,6 @@ on:
   workflow_dispatch:
     inputs:
       preview_only: {type: boolean, default: true, description: "Make the video but do not upload it"}
-  push:
-    branches: [main]
-    paths: [studio/make.py, .github/workflows/video.yml]
 permissions: {contents: write, issues: write}
 concurrency: {group: video, cancel-in-progress: false}
 jobs:
