@@ -2,13 +2,14 @@ import React from "react";
 import { Composition, Still, staticFile } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import { FONT, FPS, H, W } from "./kit";
-import { Tall } from "./paper";
+import { Tall, lengthOf } from "./paper";
 import { Badge, Banner } from "./Brand";
 import { EmuFilm, LEN, Thumb } from "./Emu";
 import { AIR_CUT, AIR_LEN, AirFilm, AirThumb } from "./Air";
 import { CAKE_CUT, CAKE_LEN, CakeFilm, CakeThumb } from "./Cake";
 import { SOCKS_AT, SOCKS_LEN, SocksFilm, SocksThumb } from "./Socks";
 import { GENERAL_AT, GENERAL_LEN, GeneralFilm, GeneralThumb } from "./General";
+import { MINIS, Mini } from "./Minis";
 import { PIG_LEN, PigFilm, PigThumb } from "./Pig";
 import { SOUP_CUT, SOUP_LEN, SoupFilm, SoupThumb } from "./Soup";
 
@@ -23,6 +24,7 @@ const SocksShort1: React.FC = () => <Tall start={SOCKS_AT[2]}><SocksFilm /></Tal
 const SocksShort2: React.FC = () => <Tall start={SOCKS_AT[6]}><SocksFilm /></Tall>;
 const GeneralShort1: React.FC = () => <Tall start={GENERAL_AT[2]}><GeneralFilm /></Tall>;
 const GeneralShort2: React.FC = () => <Tall start={GENERAL_AT[9]}><GeneralFilm /></Tall>;
+const Fridge: React.FC = () => <Tall><Mini name="fridge" /></Tall>, Alarm: React.FC = () => <Tall><Mini name="alarm" /></Tall>, Blocks: React.FC = () => <Tall><Mini name="blocks" /></Tall>, Pigeons: React.FC = () => <Tall><Mini name="pigeons" /></Tall>;
 const PigShort1: React.FC = () => <Tall><PigFilm /></Tall>;
 const PigShort2: React.FC = () => <Tall start={1500}><PigFilm /></Tall>;
 const SoupShort1: React.FC = () => <Tall start={SOUP_CUT[0]}><SoupFilm /></Tall>;
@@ -47,6 +49,10 @@ export const Root: React.FC = () => (<>
   <Composition id="General-short-1" component={GeneralShort1} durationInFrames={GENERAL_AT[6] - GENERAL_AT[2]} fps={FPS} width={1080} height={1920} />
   <Composition id="General-short-2" component={GeneralShort2} durationInFrames={GENERAL_LEN - GENERAL_AT[9]} fps={FPS} width={1080} height={1920} />
   <Still id="General-thumb" component={GeneralThumb} width={1280} height={720} />
+  <Composition id="Fridge-short" component={Fridge} durationInFrames={lengthOf(MINIS.fridge.shots)} fps={FPS} width={1080} height={1920} />
+  <Composition id="Alarm-short" component={Alarm} durationInFrames={lengthOf(MINIS.alarm.shots)} fps={FPS} width={1080} height={1920} />
+  <Composition id="Blocks-short" component={Blocks} durationInFrames={lengthOf(MINIS.blocks.shots)} fps={FPS} width={1080} height={1920} />
+  <Composition id="Pigeons-short" component={Pigeons} durationInFrames={lengthOf(MINIS.pigeons.shots)} fps={FPS} width={1080} height={1920} />
   <Composition id="Pig" component={PigFilm} durationInFrames={PIG_LEN} fps={FPS} width={W} height={H} />
   <Composition id="Pig-short-1" component={PigShort1} durationInFrames={1155} fps={FPS} width={1080} height={1920} />
   <Composition id="Pig-short-2" component={PigShort2} durationInFrames={1080} fps={FPS} width={1080} height={1920} />

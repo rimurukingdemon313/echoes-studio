@@ -122,3 +122,22 @@ def save(name):
     with wave.open(str(path), "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype("<i2").tobytes())
     print(path, round(len(out) / SR, 1), "s")
+
+
+# ---------- players shared by the mini stories
+def xylo(note, sec=.35):
+    x = t(sec); return (np.sin(2 * np.pi * hz(note) * x) + .4 * np.sin(2 * np.pi * hz(note) * 3.93 * x) * np.exp(-x * 40)) * np.exp(-x * 13) * .5
+def reedy(note, sec):
+    """A clarinet."""
+    x = t(sec); p = 2 * np.pi * np.cumsum(hz(note) * (1 + .006 * np.sin(2 * np.pi * 5 * x))) / SR
+    return low(sum(np.sin(h * p) / h ** 1.15 for h in (1, 3, 5, 7, 9)), 2600) * np.minimum(1, x * 45) * np.minimum(1, (sec - x) * 26) * .3
+def square(note, sec, duty=.5):
+    """A toy computer from 1985."""
+    x = t(sec); y = np.where((hz(note) * x) % 1 < duty, 1.0, -1.0); return low(y, 6500) * np.minimum(1, (sec - x) * 60) * np.exp(-x * 2.5) * .16
+def play(at, notes, how, vol, pan=0.0):
+    """Like tune, on any instrument: how(note, seconds). None is a rest."""
+    for n, b in notes:
+        if n: put(at, how(n, max(.08, b * .5 * .88)), vol, pan)
+        at += b * 15
+def crash(sec=.9): return high(rng.normal(size=int(sec * SR)), 3000) * np.exp(-t(sec) * 5) * .3
+def snap(): return high(low(rng.normal(size=int(.05 * SR)), 3800), 1200) * np.exp(-t(.05) * 80)

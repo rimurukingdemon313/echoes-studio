@@ -447,5 +447,89 @@
    "king penguin",
    "shorts"
   ]
+ },
+ {
+  "slug": "fridge-short",
+  "comp": "Fridge-short",
+  "kind": "short",
+  "frames": 960,
+  "start": 0,
+  "audio": "fridge",
+  "voice": "fridge",
+  "title": "Your fridge at 2 AM",
+  "description": "Not a true story. Probably. Vegetables against cake. Somebody always loses.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #food #animation #midnightsnack",
+  "tags": [
+   "fridge",
+   "food animation",
+   "broccoli",
+   "cake",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
+ },
+ {
+  "slug": "alarm-short",
+  "comp": "Alarm-short",
+  "kind": "short",
+  "frames": 795,
+  "start": 0,
+  "audio": "alarm",
+  "voice": "alarm",
+  "title": "You vs your alarm",
+  "description": "Not a true story. Probably. Three rounds. One pillow. One window.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #relatable #funny #morning #animation",
+  "tags": [
+   "alarm clock",
+   "morning",
+   "relatable",
+   "monday",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
+ },
+ {
+  "slug": "blocks-short",
+  "comp": "Blocks-short",
+  "kind": "short",
+  "frames": 900,
+  "start": 0,
+  "audio": "blocks",
+  "voice": "blocks",
+  "title": "Square world. One ball.",
+  "description": "Not a true story. Probably. Everything was square. Then something rolled in.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #football #soccer #funny #animation",
+  "tags": [
+   "blocky",
+   "square world",
+   "football",
+   "soccer",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
+ },
+ {
+  "slug": "pigeons-short",
+  "comp": "Pigeons-short",
+  "kind": "short",
+  "frames": 690,
+  "start": 0,
+  "audio": "pigeons",
+  "voice": "pigeons",
+  "title": "The pigeons want your sandwich",
+  "description": "Not a true story. Probably. The Monday meeting has three points.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #pigeons #funny #animals #animation",
+  "tags": [
+   "pigeons",
+   "birds",
+   "mafia parody",
+   "sandwich",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
  }
 ]
