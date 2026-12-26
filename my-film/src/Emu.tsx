@@ -88,7 +88,7 @@ const Home: React.FC<{ f: number }> = ({ f }) => {
     <Emu x={x + 610} y={872} s={1.0} dir={-1} f={f} run={copy} e={0.42} hat brow={0.2} seed={2} open={f > 78 && f < 96 ? 0.8 : 0} />
     <Emu x={x + 910} y={866} s={0.86} dir={-1} f={f} run={copy + 0.3} e={0.42} brow={0.2} seed={0} /><Emu x={x + 1180} y={860} s={0.74} dir={-1} f={f} run={copy + 0.6} e={0.42} brow={0.2} seed={1} /></g>} />);
 };
-const End: React.FC<{ f: number }> = ({ f }) => { const { tall } = useContext(View), y = k(f, [210, 228], [1900, 1130]); return (<TitleCard f={f} word="EMUS." line="Australia lost a war to birds." last="The birds never even knew." deep="#4A1C22" glow="#F0894A"><Emu x={tall ? 1290 : 1590} y={y + (tall ? 420 : 0)} s={1.25} dir={-1} f={f} hat brow={-0.2} blink={f > 262 && f < 272 ? 1 : 0} tilt={wave(f, 50) * 5} seed={2} /></TitleCard>); };
+const End: React.FC<{ f: number }> = ({ f }) => { const { tall } = useContext(View), y = k(f, [210, 228], [1900, 1130]); return (<TitleCard f={f} word="EMUS." line="Australia lost a war to birds." last="The birds never even knew." deep="#4A1C22" glow="#F0894A"><Emu x={tall ? 1290 : 1660} y={y + (tall ? 420 : 0)} s={1.25} dir={-1} f={f} hat brow={-0.2} blink={f > 262 && f < 272 ? 1 : 0} tilt={wave(f, 50) * 5} seed={2} /></TitleCard>); };
 
 const SHOTS: Shot[] = [[120, Hello, () => 1010], [105, Crowd, (f) => k(f, [0, 105], [760, 1160])], [120, Army, (f) => k(f, [0, 56, 74], [330, 700, 880])], [90, Stare, () => 900], [150, Fire, (f) => k(f, [92, 112], [700, 560])],
   [150, Truck, () => 800], [75, Smug, () => 990], [120, Home, (f) => k(f, [0, 120], [1060, 640]) + 230], [360, End, () => W / 2]];
