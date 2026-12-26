@@ -6,6 +6,7 @@ import { Tall } from "./paper";
 import { Badge, Banner } from "./Brand";
 import { EmuFilm, LEN, Thumb } from "./Emu";
 import { AIR_CUT, AIR_LEN, AirFilm, AirThumb } from "./Air";
+import { CAKE_CUT, CAKE_LEN, CakeFilm, CakeThumb } from "./Cake";
 import { PIG_LEN, PigFilm, PigThumb } from "./Pig";
 import { SOUP_CUT, SOUP_LEN, SoupFilm, SoupThumb } from "./Soup";
 
@@ -14,6 +15,8 @@ const EmuShort: React.FC = () => <Tall><EmuFilm /></Tall>;
 /** The same film as two shorts: frames 0 to 1155, and 1500 to 2580. */
 const AirShort1: React.FC = () => <Tall start={AIR_CUT[0]}><AirFilm /></Tall>;
 const AirShort2: React.FC = () => <Tall start={AIR_CUT[2]}><AirFilm /></Tall>;
+const CakeShort1: React.FC = () => <Tall start={CAKE_CUT[0] + 6}><CakeFilm /></Tall>;
+const CakeShort2: React.FC = () => <Tall start={CAKE_CUT[1]}><CakeFilm /></Tall>;
 const PigShort1: React.FC = () => <Tall><PigFilm /></Tall>;
 const PigShort2: React.FC = () => <Tall start={1500}><PigFilm /></Tall>;
 const SoupShort1: React.FC = () => <Tall start={SOUP_CUT[0]}><SoupFilm /></Tall>;
@@ -26,6 +29,10 @@ export const Root: React.FC = () => (<>
   <Composition id="Air-short-1" component={AirShort1} durationInFrames={AIR_CUT[1] - AIR_CUT[0]} fps={FPS} width={1080} height={1920} />
   <Composition id="Air-short-2" component={AirShort2} durationInFrames={AIR_LEN - AIR_CUT[2]} fps={FPS} width={1080} height={1920} />
   <Still id="Air-thumb" component={AirThumb} width={1280} height={720} />
+  <Composition id="Cake" component={CakeFilm} durationInFrames={CAKE_LEN} fps={FPS} width={W} height={H} />
+  <Composition id="Cake-short-1" component={CakeShort1} durationInFrames={CAKE_CUT[1] - CAKE_CUT[0] - 6} fps={FPS} width={1080} height={1920} />
+  <Composition id="Cake-short-2" component={CakeShort2} durationInFrames={CAKE_CUT[2] - CAKE_CUT[1] + 165} fps={FPS} width={1080} height={1920} />
+  <Still id="Cake-thumb" component={CakeThumb} width={1280} height={720} />
   <Composition id="Pig" component={PigFilm} durationInFrames={PIG_LEN} fps={FPS} width={W} height={H} />
   <Composition id="Pig-short-1" component={PigShort1} durationInFrames={1155} fps={FPS} width={1080} height={1920} />
   <Composition id="Pig-short-2" component={PigShort2} durationInFrames={1080} fps={FPS} width={1080} height={1920} />

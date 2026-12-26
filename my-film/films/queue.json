@@ -246,5 +246,73 @@
    "shorts"
   ],
   "voice": "air"
+ },
+ {
+  "slug": "cake-wreck-short",
+  "comp": "Cake-short-1",
+  "kind": "short",
+  "frames": 1179,
+  "start": 246,
+  "audio": "cake",
+  "title": "Never steal a man's cake.",
+  "description": "One pastry shop. One very angry king. The Pastry War, 1838.\n\nThe cakes were only one item on France's list, but they gave the war its name. People were hurt in the real one.\n\nSources:\nhttps://www.history.com/articles/pastry-war-france-mexico\nhttps://www.mentalfloss.com/history/military/pastries-cost-santa-anna-his-leg\nhttps://en.wikipedia.org/wiki/Pastry_War\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #cake #mexico",
+  "tags": [
+   "pastry war",
+   "funny history",
+   "history animation",
+   "true story",
+   "weird history",
+   "santa anna",
+   "mexico history",
+   "weird wars",
+   "paper animation",
+   "shorts"
+  ],
+  "voice": "cake"
+ },
+ {
+  "slug": "cake",
+  "comp": "Cake",
+  "kind": "film",
+  "frames": 3210,
+  "audio": "cake",
+  "thumb": "Cake-thumb",
+  "title": "The War Over Cake",
+  "description": "He wanted money for his cakes. France sent warships. The Pastry War, 1838.\n\nThe cakes were only one item on France's list, but they gave the war its name. People were hurt in the real one.\n\nSources:\nhttps://www.history.com/articles/pastry-war-france-mexico\nhttps://www.mentalfloss.com/history/military/pastries-cost-santa-anna-his-leg\nhttps://en.wikipedia.org/wiki/Pastry_War\n\nPaper world made in code, with AI help and an AI voice.\n\n#history #funny #animation #cake #mexico",
+  "tags": [
+   "pastry war",
+   "funny history",
+   "history animation",
+   "true story",
+   "weird history",
+   "santa anna",
+   "mexico history",
+   "weird wars",
+   "paper animation"
+  ],
+  "voice": "cake"
+ },
+ {
+  "slug": "cake-leg-short",
+  "comp": "Cake-short-2",
+  "kind": "short",
+  "frames": 1275,
+  "start": 1425,
+  "audio": "cake",
+  "title": "A funeral for a LEG.",
+  "description": "A general lost his leg. Then it got more famous than him. Mexico, 1838 to 1847.\n\nThe cakes were only one item on France's list, but they gave the war its name. People were hurt in the real one.\n\nSources:\nhttps://www.history.com/articles/pastry-war-france-mexico\nhttps://www.mentalfloss.com/history/military/pastries-cost-santa-anna-his-leg\nhttps://en.wikipedia.org/wiki/Pastry_War\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #mexico #weird",
+  "tags": [
+   "pastry war",
+   "funny history",
+   "history animation",
+   "true story",
+   "weird history",
+   "santa anna",
+   "mexico history",
+   "weird wars",
+   "paper animation",
+   "shorts"
+  ],
+  "voice": "cake"
  }
 ]
