@@ -25,7 +25,7 @@ jobs:
         env: {KIND: "${{ inputs.kind || (contains(github.event.schedule, '11 ') && 'film' || 'short') }}", UP: "${{ github.event_name == 'schedule' || inputs.upload }}"}
         run: |
           python3 my-film/films/check.py
-          entry=$(python3 studio/queue_state.py film "$KIND")
+          entry=$(python3 studio/queue_state.py film "$KIND" ${{ github.event_name == 'schedule' && 'spaced' || '' }})
           echo "$KIND: $entry" | cut -c1-300 | tee -a "$GITHUB_STEP_SUMMARY"
           echo "entry=$entry" >> "$GITHUB_OUTPUT"; echo "upload=$UP" >> "$GITHUB_OUTPUT"
           echo "parts=$(python3 -c "import json;print(json.dumps(list(range($PARTS))))")" >> "$GITHUB_OUTPUT"

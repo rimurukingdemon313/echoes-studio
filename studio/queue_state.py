@@ -3,7 +3,7 @@
 A script is claimed (status "uploading") in a pushed commit BEFORE its upload starts,
 so a run that dies halfway can never cause the same video to be posted twice.
 """
-import json, pathlib, sys
+import calendar, json, pathlib, sys, time
 
 HERE = pathlib.Path(__file__).parent
 STATE = HERE / "published.json"
@@ -29,6 +29,16 @@ def voiced(e):
     return not e.get("hold") and (HERE.parent / "my-film/voice" / f"{e.get('voice')}.times.json").exists()
 
 
+GAP = {"film": 4.5, "short": 2.0}  # hours
+
+
+def rested(kind):
+    """Scheduled uploads keep their distance, so that new videos do not take each other's viewers."""
+    kinds = {e["slug"]: e["kind"] for e in json.loads((HERE.parent / "my-film/films/queue.json").read_text())}
+    last = max((calendar.timegm(time.strptime(v["at"], "%Y-%m-%dT%H:%MZ")) for k, v in state().items() if kinds.get(k) == kind and v.get("at")), default=0)
+    return time.time() - last >= GAP[kind] * 3600
+
+
 def film(kind):
     """The next animated film or short, whole entry."""
     done = state()
@@ -37,7 +47,8 @@ def film(kind):
 
 if __name__ == "__main__":
     if sys.argv[1] == "film":
-        print(json.dumps(film(sys.argv[2]) or {}))
+        spaced = len(sys.argv) > 3 and not rested(sys.argv[2])
+        print(json.dumps({} if spaced else film(sys.argv[2]) or {}))
     elif sys.argv[1] == "next":
         print(next(iter(pending()), ""))
     elif sys.argv[1] == "count":
