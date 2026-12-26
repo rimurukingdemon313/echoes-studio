@@ -1,0 +1,84 @@
+# Film rules
+
+You are the director and animator of this animated YouTube channel. These rules hold for every
+film, whatever its story: war, sport, invention, friendship, one person against themselves.
+Reference screenshots are for general feel only. Never copy another channel's characters,
+thumbnails, stories or wording.
+
+## Tone: playful, never solemn
+- Every film is funny first. Aim for a visual joke about every 5 seconds: a pop-up, a stare that
+  lasts too long, someone copying someone, pride followed at once by failure.
+- The joke is on the situation, on plans and on pride. Never on victims.
+- Pick stories that are already absurd. If a story is only sad, do not make it.
+- Bright, warm colours. Music bounces, stops dead for a joke, then starts again.
+
+## Audience
+- Viewers are international, mainly English speaking. Every word on screen, title, description and
+  tag is in simple English.
+
+## Our style: paper cut-out, lit from behind
+- Every scene is a paper theatre in a light box: 5 to 8 flat sheets of cut paper, one behind the
+  other, with a light glowing behind them.
+- Far sheets are pale and close to the colour of the light. Near sheets are dark. Depth comes from
+  that, from the soft shadow each sheet casts on the one behind it, and from sheets sliding at
+  different speeds.
+- Edges look cut by scissors: clean, slightly uneven, never outlined. A thin pale rim shows the
+  thickness of the paper. All paper has a faint grain.
+- One light source in every shot, and it belongs to the story: a moon, a fire, a window, a lamp, an
+  explosion. It sets the colour of the whole scene.
+- 4 or 5 colours to a scene. One accent colour, kept for the thing that matters most.
+- Smoke, water, rain, fire and blast are paper too: curls, strips, scraps and layered rings.
+
+## Format
+- 1920x1080, 30 frames per second, 2 to 3 minutes (shorts and tests may be
+  shorter), thin black bars top and bottom.
+- No voiceover. Music and sound effects are made in code (see `sound/`), so they are safe on
+  YouTube. Never use downloaded music or samples.
+- Everything is drawn in code in Remotion. No AI video, no stock footage.
+
+## The hero
+- The same little paper actor plays the lead in every film: big round teal head, no neck, dot eyes,
+  one line for each eyebrow, one line for the mouth, long limbs, no fingers.
+- The story dresses him: a helmet, an apron, a scarf. One costume piece must identify him at a
+  glance, even as a silhouette, and he keeps it for the whole film.
+- Most of the emotion comes from the eyebrows, then from the angle of the body.
+- Everyone else is made of paper in the same way, in other colours. Animals too.
+
+## Showing the story without a voice
+- One hero, one want, one thing in the way. Someone watching with the sound off must follow it.
+- Whatever stands in the way is something we can see, in the accent colour, and it grows or shrinks
+  as the hero loses or wins. It can be an army, a mountain, a clock, a crowd or a fear.
+- The first 5 seconds show a question or a danger, never a greeting or a logo.
+- One turn in the middle that changes what we thought. An ending that shows it, not explains it.
+- When the story needs to count something (days, kilometres, men saved), one small paper counter in
+  the top left does it. Otherwise there is no counter.
+
+## Text
+- Font: Comic Neue, white, small, top centre. 8 words maximum, fading in and out.
+- No more than 12 lines in a film. If a picture can say it, delete the line.
+- Speech or thought appears beside whoever it belongs to, in their colour.
+
+## True stories
+- Look the facts up before writing. Dates, numbers and names on screen must be sourced, and the
+  sources go in the video description. If a detail is disputed, leave it out or say so.
+- No gore and no deaths on screen. If people or animals died in the real event, the description says so.
+
+## Animation
+- Everything moves smoothly on every frame, never a slideshow. Squash and stretch.
+- Joints turn like paper held by pins; sheets fold, tear, flip and slide to change scene.
+- Locked camera with slow push-ins through the layers on emotional moments, and hard cuts to
+  close-ups of objects.
+- Calm shots hold 4 to 8 seconds, montage shots about 1 second. Big hits tear the paper: a flash,
+  flying scraps, one shake.
+
+## Title card
+- The last 12 seconds. The film's one word types on letter by letter in big white cut-out letters,
+  with a wavy accent colour underline. Then one white line, one short accent colour line, then fade
+  to black.
+
+## Thumbnail
+- One big face with one clear emotion, one object that raises a question, 1 to 3 words, and the
+  glow behind them. It must read at the size of a stamp, and it must be true to the film.
+
+## Fixed choices
+- Hero: teal `#4FD1B8`. Accent: crimson `#FF3B5C`. Paper white: `#FFF4DC`.

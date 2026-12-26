@@ -1,0 +1,114 @@
+// Paper cut-out kit: sheets of cut paper in a light box, and the paper actors that live between them.
+import React from "react";
+import { random, staticFile } from "remotion";
+import { ACCENT, FLOOR, FONT, Face, Glow, H, P, Pose, W, clamp, mix, pop, wave } from "./kit";
+
+export const PAPER = "#FFF4DC";
+/** Shared filters. Put once inside every <svg>. */
+export const Defs: React.FC = () => (
+  <defs>
+    <filter id="sheet" x="-5%" y="-10%" width="110%" height="125%"><feDropShadow dx="0" dy="-7" stdDeviation="13" floodColor="#000" floodOpacity=".5" /></filter>
+    <filter id="cut" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="7" dy="9" stdDeviation="6" floodColor="#000" floodOpacity=".5" /></filter>
+  </defs>
+);
+export const Grain: React.FC = () => <image href={staticFile("grain.png")} width={W} height={H} style={{ mixBlendMode: "soft-light" }} opacity={0.55} />;
+
+/** The light at the back of the box, with rings of paler paper around it. */
+export const Backlight: React.FC<{ x: number; y: number; r: number; c: string; deep: string; hot?: string }> = ({ x, y, r, c, deep, hot = PAPER }) => (
+  <g><rect x={-300} y={-300} width={W + 600} height={H + 600} fill={deep} />
+    {[4.6, 3.5, 2.6, 1.85, 1.35].map((q, i) => <path key={i} d={ring(x, y, r * q, `rg${i}`)} fill={mix(deep, c, 0.16 + i * 0.17)} filter="url(#cut)" />)}
+    <circle cx={x} cy={y} r={r} fill={hot} /></g>
+);
+const ring = (x: number, y: number, r: number, seed: string) => "M" + Array.from({ length: 40 }, (_, i) => { const a = (i / 40) * Math.PI * 2, q = r * (0.985 + random(seed + i) * 0.03); return `${(x + Math.cos(a) * q).toFixed(1)} ${(y + Math.sin(a) * q).toFixed(1)}`; }).join("L") + "Z";
+
+/** A hand-cut horizon: `pts` across the top edge, everything below is paper. */
+export const Sheet: React.FC<{ pts: P[]; c: string; dx?: number; rim?: number }> = ({ pts, c, dx = 0, rim = 0.3 }) => {
+  const top = pts.map((p, i) => (i ? "L" : "M") + p.join(" ")).join("");
+  return (<g transform={`translate(${dx} 0)`} filter="url(#sheet)"><path d={`${top}L${pts[pts.length - 1][0]} ${H + 200}L${pts[0][0]} ${H + 200}Z`} fill={c} /><path d={top} fill="none" stroke={mix(c, PAPER, rim)} strokeWidth={3} strokeLinejoin="round" /></g>);
+};
+/** Rolling ground with scissor-cut facets. */
+export const ridge = (seed: string, y: number, amp: number, step = 90, from = -200, to = W + 200): P[] => {
+  const n = Math.ceil((to - from) / step);
+  return Array.from({ length: n + 1 }, (_, i) => [from + i * step + (random(seed + "x" + i) - 0.5) * step * 0.35, y + Math.sin(i * 0.7 + random(seed) * 9) * amp * 0.6 + (random(seed + "y" + i) - 0.5) * amp]);
+};
+export const Cut: React.FC<{ children: React.ReactNode; t?: string }> = ({ children, t }) => <g transform={t} filter="url(#cut)">{children}</g>;
+
+// ---------- paper actors
+const R = 84, TORSO = 104, ARM = 170, LEG = 146;
+const bend = (a: P, b: P, L: number, s: number) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, o = Math.sqrt(Math.max(0, L * L - d * d)) * 0.5 * s;
+  return [(a[0] + b[0]) / 2 + (-dy / d) * o, (a[1] + b[1]) / 2 + (dx / d) * o] as P;
+};
+/** Two paper strips joined by a pin. */
+export const Limb: React.FC<{ a: P; b: P; L: number; s: number; c: string; w?: number; end?: React.ReactNode }> = ({ a, b, L, s, c, w = 27, end }) => {
+  const m = bend(a, b, L, s), e = mix(c, PAPER, 0.35);
+  return (<Cut><path d={`M${a}L${m}L${b}`} fill="none" stroke={e} strokeWidth={w + 4} strokeLinecap="round" strokeLinejoin="round" /><path d={`M${a}L${m}L${b}`} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />{end}<circle cx={m[0]} cy={m[1]} r={4.5} fill={mix(c, "#000000", 0.45)} /></Cut>);
+};
+export const Actor: React.FC<{ x: number; y?: number; s?: number; p: Pose; f: number; c: string; coat?: string; light?: string; lit?: number; from?: P; hat?: React.ReactNode; held?: React.ReactNode; over?: React.ReactNode; armOver?: boolean }> = ({ x, y = FLOOR, s = 1, p, f, c, coat, light = PAPER, lit = 0.5, from = [0.6, -0.4], hat, held, over, armOver }) => {
+  const dir = p.dir ?? 1, lean = p.lean ?? 0, hip = p.hip ?? [0, -140], dark = (q: string, k = 0) => mix(mix(q, "#0A0D18", 0.52 - lit * 0.4 + k), light, lit * 0.12);
+  const at = (t: number): P => [hip[0] + Math.sin(lean) * TORSO * t, hip[1] - Math.cos(lean) * TORSO * t];
+  const sh = at(0.8), hd: P = [at(1.46)[0] + (p.neck?.[0] ?? 0), at(1.46)[1] + (p.neck?.[1] ?? 0)], hl = p.hl ?? [-46, -84], hr = p.hr ?? [46, -84], fl = p.fl ?? [-28, 0], fr = p.fr ?? [28, 0], body = coat ?? c, sq = p.sq ?? 1;
+  const foot = (q: P, k: number) => <path d={`M${q[0] - 17 * dir} ${q[1]}Q${q[0] - 17 * dir} ${q[1] - 28} ${q[0] + 8 * dir} ${q[1] - 24}Q${q[0] + 37 * dir} ${q[1] - 18} ${q[0] + 36 * dir} ${q[1]}Z`} fill={dark(coat ? "#3A3030" : c, k)} />;
+  const w = 41, near = (<>{held && <g transform={`translate(${hr[0]} ${hr[1]})`}>{held}</g>}<Limb a={sh} b={hr} L={ARM} s={p.ar ?? dir} c={dark(body, -0.04)} end={<circle cx={hr[0]} cy={hr[1]} r={18} fill={mix(c, light, 0.2 * lit)} />} /></>);
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * sq} ${s / sq})`}>
+      <Limb a={sh} b={hl} L={ARM} s={p.al ?? dir} c={dark(body, 0.14)} end={<circle cx={hl[0]} cy={hl[1]} r={17} fill={dark(c, 0.14)} />} />
+      <Limb a={hip} b={[fl[0], fl[1] - 14]} L={LEG} s={p.ll ?? -dir} c={dark(body, 0.18)} end={foot(fl, 0.18)} />
+      <Limb a={hip} b={[fr[0], fr[1] - 14]} L={LEG} s={p.lr ?? -dir} c={dark(body, 0.04)} end={foot(fr, 0.04)} />
+      <Cut t={`translate(${hip[0]} ${hip[1]}) rotate(${(lean * 180) / Math.PI})`}>
+        <path d={`M${-w} 22L${-w + 9} ${-TORSO - 4}Q0 ${-TORSO - 34} ${w - 9} ${-TORSO - 4}L${w} 22Q0 36 ${-w} 22Z`} fill={dark(body)} stroke={mix(dark(body), PAPER, 0.35)} strokeWidth={2.5} />{over}
+      </Cut>
+      {!armOver && near}
+      <Cut t={`translate(${hd[0]} ${hd[1]}) rotate(${(p.tilt ?? 0) + (lean * 180) / Math.PI * 0.4})`}>
+        <circle r={R + 2} fill={mix(dark(c), PAPER, 0.4)} /><circle r={R} fill={dark(c)} />
+        {/* a second, lighter disc: the side that faces the light */}
+        <clipPath id={`hc${Math.round(x)}`}><circle r={R} /></clipPath><circle clipPath={`url(#hc${Math.round(x)})`} cx={from[0] * 34} cy={from[1] * 34} r={R * 0.95} fill={mix(c, light, 0.22 * lit)} opacity={clamp(lit * 1.25)} />
+        <Face p={{ ...p, blink: p.blink ?? (f % 97 < 5 ? 1 : 0) }} r={R} />{hat}
+      </Cut>
+      {armOver && near}
+    </g>
+  );
+};
+/** Soft caps: steel helmets were not issued until 1915 and later. */
+export const Cap: React.FC<{ c: string; peak?: boolean; dir?: number }> = ({ c, peak, dir = 1 }) => (<Cut t={`scale(${dir} 1)`}>
+  {peak && <path d="M8 -50Q70 -62 104 -34Q66 -38 10 -34Z" fill={mix(c, "#000000", 0.4)} />}
+  <path d={peak ? "M-80 -40Q-104 -92 -58 -108Q8 -128 78 -104Q104 -88 78 -44Q0 -62 -80 -40Z" : "M-82 -40Q-86 -112 0 -116Q86 -112 82 -40Q0 -60 -82 -40Z"} fill={c} stroke={mix(c, PAPER, 0.35)} strokeWidth={3} />
+  <path d="M-80 -40Q0 -62 79 -43L78 -60Q0 -80 -83 -58Z" fill={mix(c, "#000000", 0.28)} /></Cut>);
+export const Scarf: React.FC<{ f: number; c?: string; dir?: number }> = ({ f, c = "#FFC857", dir = 1 }) => (<Cut t={`scale(${dir} 1)`}>
+  <path d={`M-22 -118Q-66 ${-92 + wave(f, 46) * 7} -88 ${-46 + wave(f, 46, 0.2) * 12}L-62 ${-36 + wave(f, 46, 0.2) * 12}Q-44 -80 -6 -100Z`} fill={mix(c, "#000000", 0.18)} /><path d="M-46 -128Q0 -104 46 -128L48 -102Q0 -76 -48 -102Z" fill={c} stroke={mix(c, PAPER, 0.4)} strokeWidth={2.5} /></Cut>);
+export const Flame: React.FC<{ f: number; s?: number }> = ({ f, s = 1 }) => { const w = wave(f, 11) * 4; return (<g transform={`scale(${s})`}><path d={`M-15 0Q-19 -24 ${w} -52Q19 -24 15 0Q0 11 -15 0Z`} fill="#FF9A3D" /><path d={`M-8 0Q-9 -15 ${w * 0.6} -31Q9 -15 8 0Q0 6 -8 0Z`} fill={PAPER} /></g>); };
+/** The Australian slouch hat, one side pinned up. */
+export const Slouch: React.FC<{ c?: string }> = ({ c = "#A98A52" }) => (<g>
+  <path d="M-64 -46Q-60 -122 -22 -120Q0 -106 22 -120Q60 -122 64 -46Z" fill={c} stroke={mix(c, PAPER, 0.45)} strokeWidth={3} /><path d="M-65 -44Q0 -62 65 -44L64 -66Q0 -84 -64 -66Z" fill={mix(c, "#000000", 0.5)} />
+  <path d="M-62 -40Q-104 -58 -98 -112Q-84 -118 -70 -66Q0 -70 64 -52Q104 -44 126 -22Q60 -30 0 -40Q-40 -44 -62 -40Z" fill={mix(c, "#000000", 0.14)} stroke={mix(c, PAPER, 0.45)} strokeWidth={3} strokeLinejoin="round" /></g>);
+/** Layered paper blast. */
+export const Blast: React.FC<{ f: number; at: number; x: number; y: number; s?: number }> = ({ f, at, x, y, s = 1 }) => {
+  if (f < at || f > at + 46) return null;
+  const t = (f - at) / 46, g = pop(f, at) * (1 + t * 0.35) * s, o = 1 - clamp((t - 0.55) / 0.45);
+  const star = (r: number, n: number, sd: string) => "M" + Array.from({ length: n * 2 }, (_, i) => { const a = (i / (n * 2)) * Math.PI * 2, q = r * (i % 2 ? 0.62 : 0.9 + random(sd + i) * 0.35); return `${Math.cos(a) * q} ${Math.sin(a) * q}`; }).join("L") + "Z";
+  return (<g opacity={o}><Glow x={x} y={y} r={620 * s} c="#FF7A3D" o={(1 - t) * 0.9} />
+    {([[190, ACCENT], [140, "#FF7A3D"], [92, "#FFC857"], [48, PAPER]] as [number, string][]).map(([r, c], i) => <Cut key={i} t={`translate(${x} ${y}) scale(${g * (1 - t * 0.12 * i)}) rotate(${i * 13 + t * 14})`}><path d={star(r, 10 + i, `st${at}${i}`)} fill={c} /></Cut>)}
+    {Array.from({ length: 14 }, (_, i) => { const a = -Math.PI * random(`d${at}${i}`), v = (260 + random(`e${at}${i}`) * 420) * s; return <path key={i} transform={`translate(${x + Math.cos(a) * v * t} ${y + Math.sin(a) * v * t + 620 * t * t * s}) rotate(${t * 700 + i * 30})`} d="M-13 -9L12 -11L9 10L-10 8Z" fill={i % 3 ? "#1A1020" : ACCENT} />; })}
+  </g>);
+};
+
+export const walk = (t: number, dir: number, e = 1): Pose => {
+  const a = t * Math.PI * 2, foot = (h: number): P => [dir * Math.cos(h) * 46 * e, -Math.max(0, Math.sin(h)) * 24 * e];
+  return { dir, hip: [0, -138 - Math.abs(Math.sin(a)) * 6 * e], lean: 0.05 * dir * e, fl: foot(a + Math.PI), fr: foot(a), hl: [dir * (-8 + Math.cos(a) * 40 * e) - 26 * dir, -86], tilt: wave(t, 1) * 1.6 * e };
+};
+/** Narrator line: small, white, top centre. */
+export const Line: React.FC<{ f: number; a: number; b: number; children: string }> = ({ f, a, b, children }) => {
+  const o = Math.min(clamp((f - a) / 10), clamp((b - f) / 10));
+  return o <= 0 ? null : <text x={W / 2} y={178} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={56} fill="#fff" stroke="#2A0F0C" strokeWidth={12} strokeOpacity={0.6} strokeLinejoin="round" paintOrder="stroke" opacity={o}>{children}</text>;
+};
+/** The closing card, 12 seconds: one word, a wavy line, one white line, one accent line, black. */
+export const TitleCard: React.FC<{ f: number; word: string; line: string; last: string; deep: string; glow: string; children?: React.ReactNode }> = ({ f, word, line, last, deep, glow, children }) => {
+  const wide = (c: string) => (/[MW]/.test(c) ? 1.32 : /[I.!']/.test(c) ? 0.55 : 1), total = [...word].reduce((a, c) => a + wide(c), 0) * 150, x0 = W / 2 - total / 2;
+  const u = clamp((f - 78) / 26), n = 60, pts = Array.from({ length: n + 1 }, (_, i) => [x0 + (i / n) * total, 640 + Math.sin(i * 0.62 + f * 0.09) * 11]).slice(0, Math.max(2, Math.round(u * n) + 1));
+  const txt = (y: number, a: number, s: string, c: string, z: number) => { const q = pop(f, a); return q > 0 && <text transform={`translate(${W / 2} ${y}) scale(${0.8 + 0.2 * q})`} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={z} fill={c} opacity={clamp((f - a) / 10)}>{s}</text>; };
+  let x = x0;
+  return (<g opacity={1 - clamp((f - 318) / 36)}><rect width={W} height={H} fill={deep} /><Glow x={W / 2} y={540} r={950} c={glow} o={0.8} />{children}
+    {[...word].map((ch, i) => { const cx = x + wide(ch) * 75, q = pop(f, 15 + i * 9); x += wide(ch) * 150; return q > 0 && <Cut key={i} t={`translate(${cx} 580) scale(${q}) rotate(${(random(`tl${i}`) - 0.5) * 9 + wave(f, 70, i * 0.2) * 1.5})`}><text textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={240} fill="#fff">{ch}</text></Cut>; })}
+    {u > 0 && <Cut><path d={"M" + pts.map((q) => q.join(" ")).join("L")} fill="none" stroke={ACCENT} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" /></Cut>}
+    {txt(770, 120, line, "#fff", 54)}{txt(864, 180, last, "#FF6B84", 62)}</g>);
+};
