@@ -3,7 +3,8 @@ import { Composition, Still, staticFile } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import { FONT, FPS, H, W } from "./kit";
 import { Tall } from "./paper";
-import { Badge, EmuFilm, LEN, Thumb } from "./Emu";
+import { Badge, Banner } from "./Brand";
+import { EmuFilm, LEN, Thumb } from "./Emu";
 import { PIG_LEN, PigFilm, PigThumb } from "./Pig";
 import { SOUP_CUT, SOUP_LEN, SoupFilm, SoupThumb } from "./Soup";
 
@@ -26,6 +27,6 @@ export const Root: React.FC = () => (<>
   <Composition id="Soup-short-1" component={SoupShort1} durationInFrames={SOUP_CUT[1] - SOUP_CUT[0]} fps={FPS} width={1080} height={1920} />
   <Composition id="Soup-short-2" component={SoupShort2} durationInFrames={SOUP_LEN - SOUP_CUT[1]} fps={FPS} width={1080} height={1920} />
   <Still id="Soup-thumb" component={SoupThumb} width={1280} height={720} />
-  <Still id="Picture" component={Badge} width={1920} height={1080} defaultProps={{}} />
-  <Still id="Banner" component={Badge} width={2560} height={1440} defaultProps={{ wide: true }} />
+  <Still id="Picture" component={Badge} width={1920} height={1080} />
+  <Still id="Banner" component={Banner} width={2560} height={1440} />
 </>);

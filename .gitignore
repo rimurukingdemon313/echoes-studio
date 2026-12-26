@@ -3,3 +3,4 @@ out/
 .env
 node_modules/
 my-film/public/*.wav
+my-film/voice/*.stub.json

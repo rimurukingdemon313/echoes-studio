@@ -124,6 +124,38 @@ def thumbs():
             set_thumb(slug, make.only_thumbnail(slug), auth)
 
 
+def sync():
+    """Bring the titles and descriptions of published films in line with queue.json."""
+    auth, s = {"Authorization": "Bearer " + token(), "Content-Type": "application/json"}, q.state()
+    want = {s[e["slug"]]["id"]: e for e in json.loads((q.HERE.parent / "my-film/films/queue.json").read_text()) if s.get(e["slug"], {}).get("id")}
+    if not want: return
+    for v in json.loads(call("GET", f"{API}/youtube/v3/videos?part=snippet&id={','.join(list(want)[-50:])}", headers=auth)[2])["items"]:
+        e, n = want[v["id"]], v["snippet"]
+        # links to other films are only added at upload time, so they are kept as they are
+        links = n["description"].partition("\n\nMore tiny paper wars:")
+        text = e["description"] + links[1] + links[2]
+        if (n["title"], n["description"]) == (e["title"], text): continue
+        new = {"title": e["title"], "description": text, "tags": e["tags"], "categoryId": n["categoryId"], "defaultLanguage": "en", "defaultAudioLanguage": "en"}
+        call("PUT", f"{API}/youtube/v3/videos?part=snippet", json.dumps({"id": v["id"], "snippet": new}).encode(), auth)
+        s[e["slug"]]["title"] = e["title"]; print("renamed:", e["title"])
+    q.save(s)
+
+
+def brand():
+    """Channel banner, description, keywords and the film new visitors see. The round picture and the name can only be changed by hand."""
+    here, auth, s = q.HERE.parent / "my-film/brand", {"Authorization": "Bearer " + token()}, q.state()
+    c = json.loads(call("GET", f"{API}/youtube/v3/channels?part=brandingSettings&mine=true", headers=auth)[2])["items"][0]
+    print("before:", json.dumps(c["brandingSettings"], ensure_ascii=False)[:1500])
+    want = json.loads((here / "channel.json").read_text())
+    url = json.loads(call("POST", f"{API}/upload/youtube/v3/channelBanners/insert?uploadType=media", (here / "banner.jpg").read_bytes(), {**auth, "Content-Type": "image/jpeg"})[2])["url"]
+    ch = {**c["brandingSettings"].get("channel", {}), "description": want["description"], "keywords": want["keywords"], "defaultLanguage": "en"}
+    if s.get(want["trailer"], {}).get("privacy") == "public": ch["unsubscribedTrailer"] = s[want["trailer"]]["id"]
+    body = {"id": c["id"], "brandingSettings": {"channel": ch, "image": {"bannerExternalUrl": url}}}
+    call("PUT", f"{API}/youtube/v3/channels?part=brandingSettings", json.dumps(body).encode(), {**auth, "Content-Type": "application/json"})
+    now = json.loads(call("GET", f"{API}/youtube/v3/channels?part=brandingSettings&mine=true", headers=auth)[2])["items"][0]["brandingSettings"]
+    print("after:", json.dumps(now, ensure_ascii=False)[:1500])
+
+
 def stats():
     """Views of everything published, kept in stats.json: what works decides which stories come next."""
     auth, s = {"Authorization": "Bearer " + token()}, q.state()
@@ -145,6 +177,10 @@ if __name__ == "__main__":
     if sys.argv[1] == "check":
         token()
         print("YouTube connection is alive")
+    elif sys.argv[1] == "sync":
+        sync()
+    elif sys.argv[1] == "brand":
+        brand()
     elif sys.argv[1] == "stats":
         stats()
     elif sys.argv[1] == "thumbs":

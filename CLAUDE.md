@@ -51,8 +51,10 @@ second film that is not good yet waits for tomorrow; an empty slot costs less th
    covered, things cut off, text over busy paper, a joke that does not read: fix and look again.
 8. Add the film and shorts to `queue.json` (with `"voice": "<name>"`), run `python3 my-film/films/check.py`, commit, push to `main`.
 
-Titles are short, true and make people curious. Descriptions tell the real story in a few lines, say
-which parts are jokes, say so if people or animals died, and list sources.
+Titles are 2 to 6 words, true, and make people curious without explaining the story ("The War Over One Pig").
+The description starts with one or two short, funny sentences, nothing longer; then one line if part of it is
+legend, the source links, the line about AI help and the AI voice, and last five hashtags: `#shorts #history #funny`
+(films: `#history #funny #animation`) and two about the story. Changing a title in `queue.json` renames it on YouTube too.
 
 Commit as `-c user.name=Claude -c user.email=noreply@anthropic.com`. The repository is public: no
 secrets, nothing about the owner. Uploads are public:

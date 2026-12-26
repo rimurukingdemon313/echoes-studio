@@ -115,13 +115,6 @@ const SHOTS: Shot[] = [[195, Hello, () => 1010], [165, Measure, () => 905], [135
 export const LEN = lengthOf(SHOTS);
 export const EmuFilm: React.FC = () => (<Film shots={SHOTS} audio="emu" voice={voice(script, times)} over={(f) => <Bang f={f} at={902} to={956} x={880} tx={690} y={450}>CLICK.</Bang>} />);
 
-/** Channel picture and banner. */
-export const Badge: React.FC<{ wide?: boolean }> = ({ wide }) => { const { deep, mid } = DAY; return (<Stage bars={false}>
-  <Backlight x={960} y={540} r={wide ? 150 : 330} c={mid} deep={deep} />
-  {wide ? <><Farm f={20} sun={[960, 700]} r={150} pump={-900} wheat={false} d={[0, -185]} front={<g><Major x={440} y={866} s={0.6} f={30} p={{ dir: 1, brow: 0.7, mouth: -0.2, hr: [60, -200] }} /><Gunner x={548} y={870} s={0.64} f={30} p={{ dir: 1, brow: 0.8, mouth: 0.4 }} /><Emu x={1455} y={872} s={0.6} dir={-1} f={30} hat brow={-0.2} blink={0.35} seed={2} /></g>} />
-    <text x={985} y={545} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={98} fill="#fff" stroke="#2A0F0C" strokeWidth={21} strokeLinejoin="round" paintOrder="stroke">Tiny Paper Wars</text><text x={985} y={608} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={36} fill="#FFE08A" stroke="#2A0F0C" strokeWidth={10} strokeLinejoin="round" paintOrder="stroke">The dumbest wars in history. Mostly true.</text></>
-    : <Gunner x={930} y={1640} s={3.6} f={20} p={{ dir: 1, brow: 1.1, mouth: -0.5, look: [0.3, 0] }} />}</Stage>); };
-
 /** Three thumbnails. */
 export const Thumb: React.FC<{ n: number }> = ({ n }) => {
   const f = 20, big = (x: number, y: number, t: string, z: number, c = "#fff") => <text x={x} y={y} fontFamily={FONT} fontWeight={700} fontSize={z} fill={c} stroke="#2A0F0C" strokeWidth={z * 0.17} strokeLinejoin="round" paintOrder="stroke">{t}</text>;
