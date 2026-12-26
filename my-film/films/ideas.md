@@ -27,3 +27,5 @@ country's or person's name, and its title does not claim it happened. True stori
 When fewer than 6 are left, find 10 more: strange, visual, understood without a voice.
 
 - [x] ALARM (mini, made): you against the alarm clock. Invented
+
+Mini stories of 27 December (being made, do not start them): DINO, CATCOURT, PARROT, SNAIL, PENCIL, GHOST, WIFI, PIZZA (invented); MARS (Curiosity hums, NASA 2013), CATSPY (Acoustic Kitty; how the cat ended is disputed, so do not tell it), RABBITS (Napoleon 1807; from one memoir, say so); MARATHON (a film: St Louis 1904).
