@@ -69,7 +69,7 @@ jobs:
         if: steps.plan.outputs.upload != 'true' && steps.plan.outputs.slug != ''
         run: |
           mkdir p && cp out/thumb.jpg out/meta.json p/
-          ffmpeg -v error -i out/video.mp4 -vf "fps=1/12,scale=480:-1,tile=6x10" -frames:v 1 p/frames.jpg
+          ffmpeg -v error -i out/video.mp4 -vf "fps=1/12,scale=320:-1,tile=8x9" -frames:v 1 p/frames.jpg
           ffmpeg -v error -i out/video.mp4 -vf scale=-2:480 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 96k -movflags +faststart p/preview.mp4
           cd p && git init -q -b preview && git add . && git -c user.name=echoes-bot -c user.email=echoes-bot@users.noreply.github.com commit -qm "Preview"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview

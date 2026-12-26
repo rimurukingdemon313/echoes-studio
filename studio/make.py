@@ -54,10 +54,10 @@ def plate(src, dest, credit):
         im = im.convert("RGBA")
         im = Image.alpha_composite(Image.new("RGBA", im.size, (236, 231, 220, 255)), im)
     im = ImageOps.exif_transpose(im).convert("RGB")
-    if 1.45 < im.width / im.height < 2.1:
+    if 1.3 < im.width / im.height < 2.2:
         out = ImageOps.fit(im, big, Image.LANCZOS)
     else:
-        out = ImageOps.fit(im, (240, 135)).filter(ImageFilter.GaussianBlur(9)).resize(big, Image.BICUBIC)
+        out = ImageOps.fit(im, (960, 540)).filter(ImageFilter.GaussianBlur(38)).resize(big, Image.BICUBIC)
         out = ImageEnhance.Brightness(out).enhance(0.38)
         fg = ImageOps.contain(im, (int(big[0] * .86), int(big[1] * .86)), Image.LANCZOS)
         out.paste(fg, ((big[0] - fg.width) // 2, (big[1] - fg.height) // 2))
@@ -91,7 +91,7 @@ def clip(job):
     p = f"on/{max(frames - 1, 1)}"
     z = [f"1+0.09*{p}", f"1.09-0.09*{p}", "1.08", "1.08"][n % 4]
     x = ["(iw-iw/zoom)/2"] * 2 + [f"(iw-iw/zoom)*{p}", f"(iw-iw/zoom)*(1-{p})"]
-    fade = f"fade=t=in:d=0.4,fade=t=out:st={frames / FPS - 0.4:.2f}:d=0.4"
+    fade = f"fade=t=in:d=0.2,fade=t=out:st={frames / FPS - 0.2:.2f}:d=0.2"
     run("ffmpeg", "-y", "-v", "error", "-i", src, "-i", src.with_suffix(".png"), "-filter_complex",
         f"[0:v]zoompan=z='{z}':x='{x[n % 4]}':y='(ih-ih/zoom)/2':d={frames}:s={W}x{H}:fps={FPS}[a];"
         f"[a][1:v]overlay=0:0:eof_action=repeat,{fade},format=yuv420p[v]",
@@ -119,27 +119,35 @@ def pad_music(total):
 
 
 def thumbnail(src, text, dest):
-    im = ImageOps.fit(Image.open(src).convert("RGB"), (1280, 720), Image.LANCZOS, centering=(.5, .45))
-    im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.15)).enhance(1.15)
-    shade = Image.linear_gradient("L").rotate(90, expand=True).resize((1280, 720)).point(lambda v: int(min(255, v * 1.15) * .92))
-    im = Image.composite(Image.new("RGB", im.size, (8, 7, 6)), im, ImageOps.mirror(shade) if shade.getpixel((5, 5)) < 128 else shade)
+    """The subject on the right, three lines of text at most on the left."""
+    pic = Image.open(src).convert("RGB")
+    pic = ImageOps.fit(pic, (1280 if pic.width / pic.height > 1.3 else 820, 720), Image.LANCZOS, centering=(.5, .45))
+    pic = ImageOps.autocontrast(ImageEnhance.Color(pic).enhance(1.2), cutoff=1)
+    pic = ImageEnhance.Brightness(pic).enhance(1.12)
+    im = Image.new("RGB", (1280, 720), (10, 9, 8))
+    left = 1280 - pic.width
+    im.paste(pic, (left, 0))
+    # Solid dark up to `start`, clear from `end` on, so the text always reads.
+    start, end = (left, left + 330) if left else (180, 860)
+    ramp = np.clip((end - np.arange(1280)) / (end - start), 0, 1) ** 1.3 * (255 if left else 225)
+    im.paste((10, 9, 8), (0, 0), Image.fromarray(np.tile(ramp.astype("uint8"), (720, 1))))
     d = ImageDraw.Draw(im)
-    size = 118
+    size = 132
     while True:
         f, lines = ImageFont.truetype(FONT, size), [""]
         for w in text.upper().split():
-            if lines[-1] and d.textlength(lines[-1] + " " + w, font=f) > 700:
+            if lines[-1] and d.textlength(lines[-1] + " " + w, font=f) > 660:
                 lines.append(w)
             else:
                 lines[-1] = (lines[-1] + " " + w).strip()
-        if len(lines) <= 4 and max(d.textlength(x, font=f) for x in lines) <= 720:
+        if len(lines) <= 3 and max(d.textlength(x, font=f) for x in lines) <= 660:
             break
-        size -= 4
-    y = 360 - len(lines) * size * .58
+        size -= 3
+    y = 360 - len(lines) * size * .6
     for i, line in enumerate(lines):
-        d.text((56, y), line, font=f, fill=GOLD if i == len(lines) - 1 else INK, stroke_width=5, stroke_fill=(0, 0, 0))
-        y += size * 1.16
-    im.save(dest, quality=92)
+        d.text((48, y), line, font=f, fill=(255, 196, 77) if i == len(lines) - 1 else (255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0))
+        y += size * 1.2
+    im.save(dest, quality=93)
 
 
 def stamp(s):
