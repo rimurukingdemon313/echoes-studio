@@ -67,7 +67,7 @@ def main(out):
         sys.exit("PRIVACY must be private, unlisted or public")
     auth = {"Authorization": "Bearer " + token()}
     body = json.dumps({
-        "snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"], "categoryId": "27",
+        "snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"], "categoryId": meta.get("category", "27"),
                     "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "license": "youtube"}}).encode()
     video = out / "video.mp4"
@@ -80,7 +80,11 @@ def main(out):
                        "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())}
     q.save(s)
     print("UPLOADED https://youtu.be/" + done["id"], "as", done["status"]["privacyStatus"])
-    set_thumb(meta["slug"], (out / "thumb.jpg").read_bytes(), auth)
+    if (out / "thumb.jpg").exists():
+        set_thumb(meta["slug"], (out / "thumb.jpg").read_bytes(), auth)
+    else:  # shorts have no custom thumbnail
+        s[meta["slug"]]["thumb"] = None
+        q.save(s)
 
 
 def set_thumb(slug, jpeg, auth):
@@ -101,11 +105,14 @@ def thumbs():
     auth = {"Authorization": "Bearer " + token()}
     for c in json.loads(call("GET", f"{API}/youtube/v3/channels?part=snippet,status&mine=true", headers=auth)[2]).get("items", []):
         print("CHANNEL", c["snippet"]["title"], "| phone verified (long uploads):", c["status"].get("longUploadsStatus"))
-    todo = [k for k, v in q.state().items() if v["status"] == "done" and not v.get("thumb")]
+    todo = [k for k, v in q.state().items() if v["status"] == "done" and v.get("thumb", False) is False]
     print("without a thumbnail:", todo)
     if todo:
         import make
         for slug in todo:
+            if not (make.HERE / "scripts" / f"{slug}.json").exists():
+                print("::warning::set this one by hand in YouTube Studio:", slug)
+                continue
             set_thumb(slug, make.only_thumbnail(slug), auth)
 
 

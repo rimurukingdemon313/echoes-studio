@@ -1,30 +1,53 @@
 // Paper cut-out kit: sheets of cut paper in a light box, and the paper actors that live between them.
-import React from "react";
-import { random, staticFile } from "remotion";
-import { ACCENT, FLOOR, FONT, Face, Glow, H, P, Pose, W, clamp, mix, pop, wave } from "./kit";
+import React, { createContext, useContext } from "react";
+import { AbsoluteFill, Img, random, staticFile } from "remotion";
+import { ACCENT, BAR, FLOOR, FONT, Face, Glow, H, P, Pose, W, clamp, mix, pop, wave } from "./kit";
 
 export const PAPER = "#FFF4DC";
-/** Shared filters. Put once inside every <svg>. */
+/** Real paper: a photographed-looking surface, a cut edge that catches the light, a contact shadow and a soft one. */
+const Paper: React.FC<{ id: string; x: string; y: string; w: string; h: string; at: [number, number, number]; rim: number; near: [number, number, number, number]; far: [number, number, number, number]; blur?: number }> = ({ id, x, y, w, h, at, rim, near, far, blur }) => (
+  <filter id={id} x={x} y={y} width={w} height={h} colorInterpolationFilters="sRGB">
+    <feImage href={staticFile("paper.jpg")} x={at[0]} y={at[1]} width={at[2]} height={at[2] * 0.5625} preserveAspectRatio="none" result="tile" />
+    <feBlend in="SourceGraphic" in2="tile" mode="multiply" result="m" /><feComposite in="m" in2="SourceAlpha" operator="in" result="body" />
+    <feOffset in="SourceAlpha" dx={rim} dy={rim * 1.2} result="o1" /><feComposite in="SourceAlpha" in2="o1" operator="out" result="e1" /><feFlood floodColor="#FFF6E4" floodOpacity=".48" /><feComposite in2="e1" operator="in" result="hi" />
+    <feOffset in="SourceAlpha" dx={-rim} dy={-rim * 1.2} result="o2" /><feComposite in="SourceAlpha" in2="o2" operator="out" result="e2" /><feFlood floodColor="#1A0805" floodOpacity=".34" /><feComposite in2="e2" operator="in" result="lo" />
+    <feMerge result="piece"><feMergeNode in="body" /><feMergeNode in="lo" /><feMergeNode in="hi" /></feMerge>{blur ? <feGaussianBlur in="piece" stdDeviation={blur} result="piece" /> : null}
+    {[near, far].map(([dx, dy, s, o], i) => (<React.Fragment key={i}><feGaussianBlur in="SourceAlpha" stdDeviation={s} /><feOffset dx={dx} dy={dy} /><feComponentTransfer result={`s${i}`}><feFuncR type="linear" slope="0" intercept=".07" /><feFuncG type="linear" slope="0" intercept=".02" /><feFuncB type="linear" slope="0" intercept=".03" /><feFuncA type="linear" slope={o} /></feComponentTransfer></React.Fragment>))}
+    <feMerge><feMergeNode in="s1" /><feMergeNode in="s0" /><feMergeNode in="piece" /></feMerge>
+  </filter>);
+/** Shared filters. Stage puts them in for you. */
 export const Defs: React.FC = () => (
   <defs>
-    <filter id="sheet" x="-5%" y="-10%" width="110%" height="125%"><feDropShadow dx="0" dy="-7" stdDeviation="13" floodColor="#000" floodOpacity=".5" /></filter>
-    <filter id="cut" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="7" dy="9" stdDeviation="6" floodColor="#000" floodOpacity=".5" /></filter>
+    <Paper id="sheet" x="-3%" y="-12%" w="106%" h="124%" at={[-320, -260, 2700]} rim={2.4} near={[0, -3, 3, 0.55]} far={[0, -14, 22, 0.5]} />
+    <Paper id="near" x="-3%" y="-12%" w="106%" h="124%" at={[-320, 200, 2700]} rim={3} near={[0, -4, 5, 0.5]} far={[0, -18, 28, 0.5]} blur={3.2} />
+    <Paper id="disc" x="-4%" y="-4%" w="108%" h="110%" at={[-320, -260, 2700]} rim={2.2} near={[3, 4, 3, 0.5]} far={[12, 18, 18, 0.42]} />
+    <Paper id="cut" x="-35%" y="-35%" w="190%" h="210%" at={[-900, -560, 1800]} rim={2} near={[3, 4, 2.4, 0.55]} far={[13, 17, 13, 0.42]} />
   </defs>
 );
-export const Grain: React.FC = () => <image href={staticFile("grain.png")} width={W} height={H} style={{ mixBlendMode: "soft-light" }} opacity={0.55} />;
+/** `tall` is a 1080x1920 short: the same paper stage, seen through a taller window that follows the action. */
+export const View = createContext({ tall: false });
+/** The box every film is played in: textures loaded first, a lens on top, black bars. `cx` is what a short looks at. */
+export const Stage: React.FC<{ children: React.ReactNode; bars?: boolean; words?: React.ReactNode; cx?: number }> = ({ children, bars = true, words, cx = W / 2 }) => {
+  const { tall } = useContext(View), full: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%" };
+  return (<AbsoluteFill style={{ background: "#000" }}><Img src={staticFile("paper.jpg")} style={{ position: "absolute", width: 8, height: 8 }} />
+    <svg viewBox={tall ? `${cx - 400} -230 800 1422` : `0 0 ${W} ${H}`} style={full}><Defs />{children}</svg>
+    <div style={{ ...full, background: "radial-gradient(ellipse 74% 74% at 50% 46%, rgba(26,5,8,0) 52%, rgba(26,5,8,.6) 100%)" }} />
+    <Img src={staticFile("grain.png")} style={{ ...full, objectFit: "cover", mixBlendMode: "soft-light", opacity: 0.32 }} />
+    <svg viewBox={tall ? "0 0 1080 1920" : `0 0 ${W} ${H}`} style={full}>{words}{bars && !tall && <><rect width={W} height={BAR} /><rect y={H - BAR} width={W} height={BAR} /></>}</svg></AbsoluteFill>);
+};
 
 /** The light at the back of the box, with rings of paler paper around it. */
 export const Backlight: React.FC<{ x: number; y: number; r: number; c: string; deep: string; hot?: string }> = ({ x, y, r, c, deep, hot = PAPER }) => (
-  <g><rect x={-300} y={-300} width={W + 600} height={H + 600} fill={deep} />
-    {[4.6, 3.5, 2.6, 1.85, 1.35].map((q, i) => <path key={i} d={ring(x, y, r * q, `rg${i}`)} fill={mix(deep, c, 0.16 + i * 0.17)} filter="url(#cut)" />)}
-    <circle cx={x} cy={y} r={r} fill={hot} /></g>
+  <g><rect x={-300} y={-300} width={W + 600} height={H + 600} fill={deep} filter="url(#disc)" />
+    {[4.6, 3.5, 2.6, 1.85, 1.35].map((q, i) => <path key={i} d={ring(x, y, r * q, `rg${i}`)} fill={mix(deep, c, 0.16 + i * 0.17)} filter="url(#disc)" />)}
+    <circle cx={x} cy={y} r={r} fill={hot} filter="url(#disc)" /></g>
 );
 const ring = (x: number, y: number, r: number, seed: string) => "M" + Array.from({ length: 40 }, (_, i) => { const a = (i / 40) * Math.PI * 2, q = r * (0.985 + random(seed + i) * 0.03); return `${(x + Math.cos(a) * q).toFixed(1)} ${(y + Math.sin(a) * q).toFixed(1)}`; }).join("L") + "Z";
 
 /** A hand-cut horizon: `pts` across the top edge, everything below is paper. */
 export const Sheet: React.FC<{ pts: P[]; c: string; dx?: number; rim?: number }> = ({ pts, c, dx = 0, rim = 0.3 }) => {
   const top = pts.map((p, i) => (i ? "L" : "M") + p.join(" ")).join("");
-  return (<g transform={`translate(${dx} 0)`} filter="url(#sheet)"><path d={`${top}L${pts[pts.length - 1][0]} ${H + 200}L${pts[0][0]} ${H + 200}Z`} fill={c} /><path d={top} fill="none" stroke={mix(c, PAPER, rim)} strokeWidth={3} strokeLinejoin="round" /></g>);
+  return (<g transform={`translate(${dx} 0)`} filter="url(#sheet)"><path d={`${top}L${pts[pts.length - 1][0]} ${H + 200}L${pts[0][0]} ${H + 200}Z`} fill={c} /><path d={top} fill="none" stroke={mix(c, PAPER, rim * 0.4)} strokeWidth={2} strokeLinejoin="round" /></g>);
 };
 /** Rolling ground with scissor-cut facets. */
 export const ridge = (seed: string, y: number, amp: number, step = 90, from = -200, to = W + 200): P[] => {
@@ -41,7 +64,7 @@ const bend = (a: P, b: P, L: number, s: number) => {
 };
 /** Two paper strips joined by a pin. */
 export const Limb: React.FC<{ a: P; b: P; L: number; s: number; c: string; w?: number; end?: React.ReactNode }> = ({ a, b, L, s, c, w = 27, end }) => {
-  const m = bend(a, b, L, s), e = mix(c, PAPER, 0.35);
+  const m = bend(a, b, L, s), e = mix(c, PAPER, 0.1);
   return (<Cut><path d={`M${a}L${m}L${b}`} fill="none" stroke={e} strokeWidth={w + 4} strokeLinecap="round" strokeLinejoin="round" /><path d={`M${a}L${m}L${b}`} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />{end}<circle cx={m[0]} cy={m[1]} r={4.5} fill={mix(c, "#000000", 0.45)} /></Cut>);
 };
 export const Actor: React.FC<{ x: number; y?: number; s?: number; p: Pose; f: number; c: string; coat?: string; light?: string; lit?: number; from?: P; hat?: React.ReactNode; held?: React.ReactNode; over?: React.ReactNode; armOver?: boolean }> = ({ x, y = FLOOR, s = 1, p, f, c, coat, light = PAPER, lit = 0.5, from = [0.6, -0.4], hat, held, over, armOver }) => {
@@ -56,11 +79,11 @@ export const Actor: React.FC<{ x: number; y?: number; s?: number; p: Pose; f: nu
       <Limb a={hip} b={[fl[0], fl[1] - 14]} L={LEG} s={p.ll ?? -dir} c={dark(body, 0.18)} end={foot(fl, 0.18)} />
       <Limb a={hip} b={[fr[0], fr[1] - 14]} L={LEG} s={p.lr ?? -dir} c={dark(body, 0.04)} end={foot(fr, 0.04)} />
       <Cut t={`translate(${hip[0]} ${hip[1]}) rotate(${(lean * 180) / Math.PI})`}>
-        <path d={`M${-w} 22L${-w + 9} ${-TORSO - 4}Q0 ${-TORSO - 34} ${w - 9} ${-TORSO - 4}L${w} 22Q0 36 ${-w} 22Z`} fill={dark(body)} stroke={mix(dark(body), PAPER, 0.35)} strokeWidth={2.5} />{over}
+        <path d={`M${-w} 22L${-w + 9} ${-TORSO - 4}Q0 ${-TORSO - 34} ${w - 9} ${-TORSO - 4}L${w} 22Q0 36 ${-w} 22Z`} fill={dark(body)} stroke={mix(dark(body), PAPER, 0.1)} strokeWidth={2.5} />{over}
       </Cut>
       {!armOver && near}
       <Cut t={`translate(${hd[0]} ${hd[1]}) rotate(${(p.tilt ?? 0) + (lean * 180) / Math.PI * 0.4})`}>
-        <circle r={R + 2} fill={mix(dark(c), PAPER, 0.4)} /><circle r={R} fill={dark(c)} />
+        <circle r={R + 2} fill={mix(dark(c), PAPER, 0.1)} /><circle r={R} fill={dark(c)} />
         {/* a second, lighter disc: the side that faces the light */}
         <clipPath id={`hc${Math.round(x)}`}><circle r={R} /></clipPath><circle clipPath={`url(#hc${Math.round(x)})`} cx={from[0] * 34} cy={from[1] * 34} r={R * 0.95} fill={mix(c, light, 0.22 * lit)} opacity={clamp(lit * 1.25)} />
         <Face p={{ ...p, blink: p.blink ?? (f % 97 < 5 ? 1 : 0) }} r={R} />{hat}
@@ -72,15 +95,15 @@ export const Actor: React.FC<{ x: number; y?: number; s?: number; p: Pose; f: nu
 /** Soft caps: steel helmets were not issued until 1915 and later. */
 export const Cap: React.FC<{ c: string; peak?: boolean; dir?: number }> = ({ c, peak, dir = 1 }) => (<Cut t={`scale(${dir} 1)`}>
   {peak && <path d="M8 -50Q70 -62 104 -34Q66 -38 10 -34Z" fill={mix(c, "#000000", 0.4)} />}
-  <path d={peak ? "M-80 -40Q-104 -92 -58 -108Q8 -128 78 -104Q104 -88 78 -44Q0 -62 -80 -40Z" : "M-82 -40Q-86 -112 0 -116Q86 -112 82 -40Q0 -60 -82 -40Z"} fill={c} stroke={mix(c, PAPER, 0.35)} strokeWidth={3} />
+  <path d={peak ? "M-80 -40Q-104 -92 -58 -108Q8 -128 78 -104Q104 -88 78 -44Q0 -62 -80 -40Z" : "M-82 -40Q-86 -112 0 -116Q86 -112 82 -40Q0 -60 -82 -40Z"} fill={c} stroke={mix(c, PAPER, 0.1)} strokeWidth={3} />
   <path d="M-80 -40Q0 -62 79 -43L78 -60Q0 -80 -83 -58Z" fill={mix(c, "#000000", 0.28)} /></Cut>);
 export const Scarf: React.FC<{ f: number; c?: string; dir?: number }> = ({ f, c = "#FFC857", dir = 1 }) => (<Cut t={`scale(${dir} 1)`}>
-  <path d={`M-22 -118Q-66 ${-92 + wave(f, 46) * 7} -88 ${-46 + wave(f, 46, 0.2) * 12}L-62 ${-36 + wave(f, 46, 0.2) * 12}Q-44 -80 -6 -100Z`} fill={mix(c, "#000000", 0.18)} /><path d="M-46 -128Q0 -104 46 -128L48 -102Q0 -76 -48 -102Z" fill={c} stroke={mix(c, PAPER, 0.4)} strokeWidth={2.5} /></Cut>);
+  <path d={`M-22 -118Q-66 ${-92 + wave(f, 46) * 7} -88 ${-46 + wave(f, 46, 0.2) * 12}L-62 ${-36 + wave(f, 46, 0.2) * 12}Q-44 -80 -6 -100Z`} fill={mix(c, "#000000", 0.18)} /><path d="M-46 -128Q0 -104 46 -128L48 -102Q0 -76 -48 -102Z" fill={c} stroke={mix(c, PAPER, 0.1)} strokeWidth={2.5} /></Cut>);
 export const Flame: React.FC<{ f: number; s?: number }> = ({ f, s = 1 }) => { const w = wave(f, 11) * 4; return (<g transform={`scale(${s})`}><path d={`M-15 0Q-19 -24 ${w} -52Q19 -24 15 0Q0 11 -15 0Z`} fill="#FF9A3D" /><path d={`M-8 0Q-9 -15 ${w * 0.6} -31Q9 -15 8 0Q0 6 -8 0Z`} fill={PAPER} /></g>); };
 /** The Australian slouch hat, one side pinned up. */
 export const Slouch: React.FC<{ c?: string }> = ({ c = "#A98A52" }) => (<g>
-  <path d="M-64 -46Q-60 -122 -22 -120Q0 -106 22 -120Q60 -122 64 -46Z" fill={c} stroke={mix(c, PAPER, 0.45)} strokeWidth={3} /><path d="M-65 -44Q0 -62 65 -44L64 -66Q0 -84 -64 -66Z" fill={mix(c, "#000000", 0.5)} />
-  <path d="M-62 -40Q-104 -58 -98 -112Q-84 -118 -70 -66Q0 -70 64 -52Q104 -44 126 -22Q60 -30 0 -40Q-40 -44 -62 -40Z" fill={mix(c, "#000000", 0.14)} stroke={mix(c, PAPER, 0.45)} strokeWidth={3} strokeLinejoin="round" /></g>);
+  <path d="M-64 -46Q-60 -122 -22 -120Q0 -106 22 -120Q60 -122 64 -46Z" fill={c} stroke={mix(c, PAPER, 0.1)} strokeWidth={3} /><path d="M-65 -44Q0 -62 65 -44L64 -66Q0 -84 -64 -66Z" fill={mix(c, "#000000", 0.5)} />
+  <path d="M-62 -40Q-104 -58 -98 -112Q-84 -118 -70 -66Q0 -70 64 -52Q104 -44 126 -22Q60 -30 0 -40Q-40 -44 -62 -40Z" fill={mix(c, "#000000", 0.14)} stroke={mix(c, PAPER, 0.1)} strokeWidth={3} strokeLinejoin="round" /></g>);
 /** Layered paper blast. */
 export const Blast: React.FC<{ f: number; at: number; x: number; y: number; s?: number }> = ({ f, at, x, y, s = 1 }) => {
   if (f < at || f > at + 46) return null;
@@ -99,16 +122,21 @@ export const walk = (t: number, dir: number, e = 1): Pose => {
 /** Narrator line: small, white, top centre. */
 export const Line: React.FC<{ f: number; a: number; b: number; children: string }> = ({ f, a, b, children }) => {
   const o = Math.min(clamp((f - a) / 10), clamp((b - f) / 10));
-  return o <= 0 ? null : <text x={W / 2} y={178} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={56} fill="#fff" stroke="#2A0F0C" strokeWidth={12} strokeOpacity={0.6} strokeLinejoin="round" paintOrder="stroke" opacity={o}>{children}</text>;
+  const { tall } = useContext(View);
+  if (o <= 0) return null;
+  const rows = [""], z = tall ? 82 : 56;
+  for (const w of children.split(" ")) { const i = rows.length - 1; if (tall && rows[i] && (rows[i] + " " + w).length > 19) rows.push(w); else rows[i] = (rows[i] + " " + w).trim(); }
+  return (<g opacity={o}>{rows.map((t, i) => <text key={i} x={tall ? 540 : W / 2} y={(tall ? 340 : 178) + i * z * 1.14} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={z} fill="#fff" stroke="#2A0F0C" strokeWidth={z * 0.21} strokeOpacity={0.6} strokeLinejoin="round" paintOrder="stroke">{t}</text>)}</g>);
 };
 /** The closing card, 12 seconds: one word, a wavy line, one white line, one accent line, black. */
 export const TitleCard: React.FC<{ f: number; word: string; line: string; last: string; deep: string; glow: string; children?: React.ReactNode }> = ({ f, word, line, last, deep, glow, children }) => {
   const wide = (c: string) => (/[MW]/.test(c) ? 1.32 : /[I.!']/.test(c) ? 0.55 : 1), total = [...word].reduce((a, c) => a + wide(c), 0) * 150, x0 = W / 2 - total / 2;
   const u = clamp((f - 78) / 26), n = 60, pts = Array.from({ length: n + 1 }, (_, i) => [x0 + (i / n) * total, 640 + Math.sin(i * 0.62 + f * 0.09) * 11]).slice(0, Math.max(2, Math.round(u * n) + 1));
   const txt = (y: number, a: number, s: string, c: string, z: number) => { const q = pop(f, a); return q > 0 && <text transform={`translate(${W / 2} ${y}) scale(${0.8 + 0.2 * q})`} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={z} fill={c} opacity={clamp((f - a) / 10)}>{s}</text>; };
+  const { tall } = useContext(View), fit = tall ? Math.min(1, 730 / Math.max(total, line.length * 26, last.length * 29)) : 1;
   let x = x0;
-  return (<g opacity={1 - clamp((f - 318) / 36)}><rect width={W} height={H} fill={deep} /><Glow x={W / 2} y={540} r={950} c={glow} o={0.8} />{children}
+  return (<g opacity={1 - clamp((f - 318) / 36)}><rect x={-300} y={-300} width={W + 600} height={H + 600} fill={deep} filter="url(#disc)" /><Glow x={W / 2} y={540} r={950} c={glow} o={0.8} />{children}<g transform={`translate(${W / 2} 600) scale(${fit}) translate(${-W / 2} -600)`}>
     {[...word].map((ch, i) => { const cx = x + wide(ch) * 75, q = pop(f, 15 + i * 9); x += wide(ch) * 150; return q > 0 && <Cut key={i} t={`translate(${cx} 580) scale(${q}) rotate(${(random(`tl${i}`) - 0.5) * 9 + wave(f, 70, i * 0.2) * 1.5})`}><text textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={240} fill="#fff">{ch}</text></Cut>; })}
     {u > 0 && <Cut><path d={"M" + pts.map((q) => q.join(" ")).join("L")} fill="none" stroke={ACCENT} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" /></Cut>}
-    {txt(770, 120, line, "#fff", 54)}{txt(864, 180, last, "#FF6B84", 62)}</g>);
+    {txt(770, 120, line, "#fff", 54)}{txt(864, 180, last, "#FF6B84", 62)}</g></g>);
 };

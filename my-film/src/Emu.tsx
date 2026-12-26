@@ -1,12 +1,12 @@
 // EMUS. The Great Emu War of 1932, played for laughs. Facts and sources: films/emu.md
 // Every shot length is a multiple of 15 frames, one beat of the music in sound/emu.py.
-import React from "react";
-import { AbsoluteFill, Audio, random, staticFile, useCurrentFrame } from "remotion";
-import { ACCENT, BAR, FONT, H, P, Pose, TEAL, W, clamp, hit, k, mix, pop, shake, wave } from "./kit";
-import { Actor, Backlight, Cap, Cut, Defs, Grain, Limb, Line, PAPER, Sheet, Slouch, TitleCard, walk } from "./paper";
+import React, { useContext } from "react";
+import { Audio, random, staticFile, useCurrentFrame } from "remotion";
+import { FONT, H, P, Pose, TEAL, W, clamp, hit, k, mix, pop, shake, wave } from "./kit";
+import { Bang, DAY, DUSK, Dust, Farm, Gun } from "./props";
+import { Actor, Backlight, Cap, Cut, Limb, Line, PAPER, Sheet, Slouch, Stage, TitleCard, View, walk } from "./paper";
 
-const KHAKI = "#8C7A4E", DAY = { deep: "#A8432B", mid: "#F6B04E" }, DUSK = { deep: "#4A1E48", mid: "#F07A55" };
-type Pal = typeof DAY;
+const KHAKI = "#8C7A4E";
 
 // ---------- the enemy
 export const Emu: React.FC<{ x: number; y?: number; s?: number; dir?: number; f: number; run?: number; e?: number; up?: number; brow?: number; blink?: number; open?: number; tilt?: number; hat?: boolean; snack?: boolean; sq?: number; sh?: number; seed?: number }> = ({ x, y = 830, s = 1, dir = 1, f, run, e = 1, up = 0, brow = 0.4, blink, open = 0, tilt = 0, hat, snack, sq = 1, sh = 0, seed = 0 }) => {
@@ -20,11 +20,11 @@ export const Emu: React.FC<{ x: number; y?: number; s?: number; dir?: number; f:
   return (<g transform={`translate(${x} ${y}) scale(${s * dir * sq} ${s / sq})`}>
     <Limb a={hip} b={[f1[0], f1[1] - 12]} L={196} s={1} c={mix(leg, "#120A0A", 0.35)} w={19} end={toe(f1)} />
     <Limb a={[hip[0] + 14, hip[1]]} b={[f2[0], f2[1] - 12]} L={196} s={1} c={leg} w={20} end={toe(f2)} />
-    <Cut><path d={`M76 ${-236 + by}Q${150 + go * 16} ${-262 + by} ${hx - 6} ${hy + 26}`} fill="none" stroke={mix(neck, PAPER, 0.4)} strokeWidth={41} strokeLinecap="round" /><path d={`M76 ${-236 + by}Q${150 + go * 16} ${-262 + by} ${hx - 6} ${hy + 26}`} fill="none" stroke={neck} strokeWidth={36} strokeLinecap="round" /></Cut>
-    <Cut t={`translate(0 ${by})`}><path d="M104 -250Q70 -334 -40 -322Q-152 -304 -184 -176Q-150 -172 -128 -156Q-20 -122 74 -158Q130 -190 104 -250Z" fill={c} stroke={mix(c, PAPER, 0.4)} strokeWidth={3} />{fringe(34, 118, mix(c, PAPER, 0.16))}{fringe(76, 142, mix(c, "#000000", 0.22))}{fringe(116, 128, mix(c, PAPER, 0.1))}</Cut>
+    <Cut><path d={`M76 ${-236 + by}Q${150 + go * 16} ${-262 + by} ${hx - 6} ${hy + 26}`} fill="none" stroke={mix(neck, PAPER, 0.1)} strokeWidth={41} strokeLinecap="round" /><path d={`M76 ${-236 + by}Q${150 + go * 16} ${-262 + by} ${hx - 6} ${hy + 26}`} fill="none" stroke={neck} strokeWidth={36} strokeLinecap="round" /></Cut>
+    <Cut t={`translate(0 ${by})`}><path d="M104 -250Q70 -334 -40 -322Q-152 -304 -184 -176Q-150 -172 -128 -156Q-20 -122 74 -158Q130 -190 104 -250Z" fill={c} stroke={mix(c, PAPER, 0.1)} strokeWidth={3} />{fringe(34, 118, mix(c, PAPER, 0.16))}{fringe(76, 142, mix(c, "#000000", 0.22))}{fringe(116, 128, mix(c, PAPER, 0.1))}</Cut>
     <Cut t={`translate(${hx} ${hy}) rotate(${tilt + (go ? Math.sin(a * 2) * 5 : 0)})`}>
       {!hat && [-34, -14, 6, 24].map((q, i) => <path key={q} d={`M${q * 0.5} -28Q${q * 0.8 - 6} -56 ${q - 14 + wave(f, 21, i * 0.2) * 4} -72`} stroke={mix(c, "#000000", 0.35)} strokeWidth={7} strokeLinecap="round" fill="none" />)}
-      <g transform={`rotate(${open * 26} 20 6)`}><path d="M18 6L84 12L20 24Z" fill="#33262B" /></g><circle r={39} fill={mix(neck, PAPER, 0.4)} /><circle r={36} fill={mix(neck, c, 0.35)} /><path d={`M20 -16Q62 -14 90 ${10 - open * 5}L22 13Z`} fill="#46343A" stroke="#8A7378" strokeWidth={2} transform={`rotate(${-open * 9} 20 6)`} />
+      <g transform={`rotate(${open * 26} 20 6)`}><path d="M18 6L84 12L20 24Z" fill="#33262B" /></g><circle r={39} fill={mix(neck, PAPER, 0.1)} /><circle r={36} fill={mix(neck, c, 0.35)} /><path d={`M20 -16Q62 -14 90 ${10 - open * 5}L22 13Z`} fill="#46343A" stroke="#8A7378" strokeWidth={2} transform={`rotate(${-open * 9} 20 6)`} />
       {snack && <g transform={`translate(66 14) rotate(${14 + wave(f, 15) * 7})`}><path d="M0 0L78 -26" stroke="#E2B457" strokeWidth={6} strokeLinecap="round" /><path d="M66 -34Q92 -54 122 -44Q104 -14 74 -14Z" fill="#FFD36B" /></g>}
       <circle cx={5} cy={-6} r={15} fill="#FFB03A" /><ellipse cx={9} cy={-5} rx={7.5} ry={8.5} fill="#1A0F12" />
       {lid > 0.02 && <path d={`M${5 - half} ${-22 + 32 * lid}A16 16 0 ${lid > 0.5 ? 1 : 0} 1 ${5 + half} ${-22 + 32 * lid}Z`} fill={mix(neck, c, lid > 0.9 ? 0.45 : 0.62)} />}
@@ -34,44 +34,12 @@ export const Emu: React.FC<{ x: number; y?: number; s?: number; dir?: number; f:
     </Cut></g>);
 };
 
-// ---------- places and props
-/** Endless ground: the same seed gives the same hills however far the camera has gone. */
-const roll = (seed: string, y: number, amp: number, step: number, cam = 0): P[] => { const i0 = Math.floor((cam - 300) / step); return Array.from({ length: Math.ceil(2600 / step) }, (_, j) => { const i = i0 + j; return [i * step - cam + (random(`${seed}x${i}`) - 0.5) * step * 0.4, y + (random(`${seed}y${i}`) - 0.5) * amp]; }); };
-const Wheat: React.FC<{ y: number; h: number; c: string; f: number; cam?: number; seed: string; step?: number; gap?: P }> = ({ y, h, c, f, cam = 0, seed, step = 30, gap }) => {
-  const i0 = Math.floor((cam - 80) / step), ears: string[] = [], stalks: string[] = [];
-  for (let j = 0; j < 2100 / step; j++) {
-    const i = i0 + j, x = i * step - cam + random(`${seed}${i}`) * step * 0.7; if (gap && x > gap[0] && x < gap[1]) continue;
-    const t = h * (0.75 + random(`${seed}h${i}`) * 0.4), sw = wave(f, 96, i * 0.043) * 13 + 5, X = x + sw, Y = y - t, r = h * 0.085;
-    stalks.push(`M${x.toFixed(0)} ${y + 40}Q${x.toFixed(0)} ${(y - t * 0.6).toFixed(0)} ${X.toFixed(1)} ${Y.toFixed(0)}`); ears.push(`M${X.toFixed(1)} ${Y.toFixed(0)}q${-r} ${-r * 1.7} ${sw * 0.25} ${-r * 4.4}q${r * 1.1} ${r * 2.4} ${-sw * 0.25} ${r * 4.4}Z`);
-  }
-  return (<g filter="url(#sheet)"><path d={stalks.join("")} stroke={mix(c, "#5A2A10", 0.25)} strokeWidth={step * 0.24} fill="none" /><path d={ears.join("")} fill={c} stroke={mix(c, PAPER, 0.5)} strokeWidth={1.5} /><rect x={-200} y={y} width={W + 400} height={500} fill={mix(c, "#5A2A10", 0.45)} /></g>);
-};
-const Windpump: React.FC<{ x: number; y: number; s: number; f: number; c: string }> = ({ x, y, s, f, c }) => (<Cut t={`translate(${x} ${y}) scale(${s})`}><path d="M-46 20L-7 -260M46 20L7 -260M-36 -50L30 -120M36 -50L-30 -120M-24 -140L18 -200M24 -140L-18 -200" stroke={c} strokeWidth={9} strokeLinecap="round" /><path d="M0 -262L96 -282L96 -238Z" fill={c} />
-  <g transform={`translate(0 -262) rotate(${f * 2.2})`}>{Array.from({ length: 10 }, (_, i) => <path key={i} transform={`rotate(${i * 36})`} d="M-5 -14L-16 -78L16 -78L5 -14Z" fill={mix(c, PAPER, 0.12)} />)}</g></Cut>);
-const Farm: React.FC<{ f: number; pal?: Pal; sun?: P; r?: number; cam?: number; pump?: number; back?: React.ReactNode; mid?: React.ReactNode; front?: React.ReactNode; wheat?: boolean; z?: number; at?: P; d?: P; gap?: P }> = ({ f, pal = DAY, sun = [1240, 440], r = 165, cam = 0, pump = 330, back, mid, front, wheat = true, z = 1, at = [W / 2, 640], d = [0, 0], gap }) => {
-  const c = (t: number) => mix(pal.mid, pal.deep, t), dark = mix(pal.deep, "#1C0A12", 0.62);
-  return (<g transform={`translate(${at[0] + d[0]} ${at[1] + d[1]}) scale(${z}) translate(${-at[0]} ${-at[1]})`}>
-    <Backlight x={sun[0]} y={sun[1]} r={r} c={pal.mid} deep={pal.deep} />
-    {[[260, 330, 1], [900, 318, 0.7], [1720, 350, 1.1]].map(([x, y, s], i) => <Cut key={i} t={`translate(${((x - cam * 0.05 + f * 0.25 + 9000) % 2300) - 180} ${y}) scale(${s})`}><path d="M-120 0Q-116 -44 -66 -40Q-40 -84 14 -58Q60 -70 72 -30Q122 -30 124 0Z" fill={mix(pal.mid, PAPER, 0.55)} /></Cut>)}
-    <Sheet pts={roll("h1", 640, 70, 210, cam * 0.12)} c={c(0.28)} />
-    <Windpump x={((pump - cam * 0.3 + 60000) % 2400) - 200} y={705} s={0.95} f={f} c={c(0.72)} />
-    <Sheet pts={roll("h2", 716, 40, 160, cam * 0.3)} c={c(0.5)} />{back}
-    {wheat && <Wheat y={800} h={120} c="#F2C05A" f={f} cam={cam * 0.6} seed="w1" step={27} gap={gap} />}{mid}
-    <Sheet pts={roll("h3", wheat ? 850 : 822, 16, 130, cam)} c={wheat ? "#B5702E" : c(0.86)} />{front}
-    <Wheat y={1030} h={170} c={dark} f={f + 40} cam={cam * 1.5} seed="w3" step={44} /></g>);
-};
-const Gun: React.FC<{ x: number; y: number; s?: number; kick?: number; broken?: number; f: number; legs?: boolean }> = ({ x, y, s = 1, kick = 0, broken = 0, f, legs = true }) => (<Cut t={`translate(${x - kick * 14} ${y}) scale(${s}) rotate(${-kick * 3 + broken * 13})`}>
-  {legs && <path d="M0 -118L-62 0M0 -118L58 0M0 -118L4 -6" stroke="#4A3B3A" strokeWidth={13} strokeLinecap="round" />}
-  <path d="M-150 -118L-60 -146L-60 -122L-138 -88Z" fill="#7B4E2E" /><rect x={-66} y={-150} width={112} height={34} rx={6} fill="#4B5560" /><rect x={40} y={-158} width={190} height={44} rx={20} fill="#5F6C78" stroke="#A9B4BC" strokeWidth={2.5} /><rect x={226} y={-146} width={32} height={20} rx={4} fill="#2C333B" />
-  <ellipse cx={-4} cy={-160} rx={62} ry={15} fill="#2C333B" stroke="#A9B4BC" strokeWidth={2.5} transform={`translate(0 ${-broken * 6}) rotate(${broken * -14})`} />
-  {broken > 0 && <path d={"M-4 -170" + Array.from({ length: 9 }, (_, i) => `q${i % 2 ? -30 : 30} ${-7 * broken} 0 ${-15 * broken}`).join("")} transform={`rotate(${wave(f, 9) * 9 * broken} -4 -170)`} stroke="#D8DEE2" strokeWidth={6} fill="none" strokeLinecap="round" />}</Cut>);
-const Dust: React.FC<{ f: number; x: number; y: number; at?: number; n?: number; c?: string }> = ({ f, x, y, at, n = 9, c = "#F7D79A" }) => (<g>{Array.from({ length: n }, (_, i) => { const life = 24, t = at === undefined ? ((f + i * 2.7) % life) / life : (f - at) / life; if (t < 0 || t >= 1) return null; const a = random(`du${i}`); return <circle key={i} cx={x + (at === undefined ? -t * 190 - a * 40 : (a - 0.5) * 420 * Math.sqrt(t) * 1.3)} cy={y - t * (40 + 70 * random(`dv${i}`))} r={(14 + 22 * a) * (0.5 + t)} fill={c} opacity={(1 - t) * 0.85} />; })}</g>);
-const Bang: React.FC<{ f: number; at: number; to: number; x: number; y: number; s?: number; children: string }> = ({ f, at, to, x, y, s = 1, children }) => (f < at || f > to ? null : <Cut t={`translate(${x} ${y}) scale(${pop(f, at) * s}) rotate(${-8 + wave(f, 12) * 3})`}><text textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={120} fill={ACCENT} stroke={PAPER} strokeWidth={20} strokeLinejoin="round" paintOrder="stroke">{children}</text></Cut>);
+// ---------- the cast
 const Gunner: React.FC<{ x: number; y?: number; s?: number; f: number; p: Pose; hat?: boolean; held?: React.ReactNode; lit?: number; armOver?: boolean }> = ({ hat = true, lit = 0.85, ...r }) => <Actor c={TEAL} coat={KHAKI} lit={lit} light="#FFE9B8" from={[0.5 * (r.p.dir ?? 1), -0.25]} hat={hat ? <Slouch /> : undefined} over={<path d="M-37 -98L36 4" stroke="#5E4526" strokeWidth={13} />} {...r} />;
 const Major: React.FC<{ x: number; y?: number; s?: number; f: number; p: Pose }> = (r) => <Actor c="#F0A878" coat="#7C6A40" lit={0.85} light="#FFE9B8" from={[0.4, -0.25]} hat={<g><Cap c="#7C6A40" peak dir={r.p.dir ?? 1} /><path d={`M${19 * (r.p.dir ?? 1) - 36} 24q18 -17 36 0q18 -17 36 0q-18 15 -36 5q-18 10 -36 -5Z`} fill="#5A3420" /></g>} {...r} />;
 
 // ---------- shots
-const Hello: React.FC<{ f: number }> = ({ f }) => { const q = f < 62 ? 0 : pop(f, 62); return (<Farm f={f} z={k(f, [0, 120], [1, 1.06])} back={<Emu x={905} y={k(q, [0, 1], [1420, 905]) + (q > 1 ? (1 - q) * 300 : 0)} s={0.95} f={f} up={0.2} brow={f > 88 ? 0.1 : -0.6} tilt={k(f, [84, 92], [0, -12])} blink={f > 78 && f < 84 ? 1 : 0} sq={1 - hit(f, 62, 12) * 0.08} />} />); };
+const Hello: React.FC<{ f: number }> = ({ f }) => { const q = f < 7 ? 0 : pop(f, 7), up = 1420 - 515 * Math.min(q, 1) + (q > 1 ? (1 - q) * 300 : 0); return (<Farm f={f} sun={[1090, 460]} r={190} z={k(f, [10, 120], [1.45, 1.85])} at={[1035, 540]} back={<Emu x={905} y={up} s={0.95} f={f} up={0.2} brow={f > 80 ? 0.15 : -0.6} tilt={k(f, [72, 80], [0, -15])} blink={(f > 46 && f < 51) || (f > 56 && f < 61) ? 1 : 0} open={f > 96 && f < 108 ? 0.6 : 0} sq={1 - hit(f, 7, 12) * 0.1} />} />); };
 const Crowd: React.FC<{ f: number }> = ({ f }) => (<Farm f={f + 120} z={k(f, [0, 105], [1.06, 1])} back={<g>
   {Array.from({ length: 15 }, (_, i) => { const at = i === 7 ? -40 : 4 + ((i * 7) % 15) * 4.6, q = f < at ? 0 : pop(f, at), far = i % 2; return q > 0 && <Emu key={i} seed={i} x={90 + i * 124} y={(far ? 850 : 905) + (1 - q) * 480} s={far ? 0.66 : 0.92} dir={i % 3 === 1 ? -1 : 1} f={f} up={0.2 * random(`up${i}`)} brow={0.5} open={i === 7 && f > 80 ? 0.9 : 0} tilt={wave(f, 40, i * 0.17) * 5} />; })}</g>} />);
 const Army: React.FC<{ f: number }> = ({ f }) => {
@@ -84,11 +52,11 @@ const Army: React.FC<{ f: number }> = ({ f }) => {
 };
 const Stare: React.FC<{ f: number }> = ({ f }) => {
   const a = k(f, [0, 9], [-1920, 0]), b = k(f, [18, 27], [1920, 0]), sq = k(f, [44, 56], [0, 0.55]), z = 1 + f * 0.0016;
-  return (<g><rect width={W} height={H} fill="#2A0F0C" /><defs><clipPath id="up"><path d={`M0 0H${W}V500L0 560Z`} /></clipPath><clipPath id="lo"><path d={`M0 584L${W} 524V${H}H0Z`} /></clipPath></defs>
+  return (<g><rect x={-300} y={-300} width={W + 600} height={H + 600} fill="#2A0F0C" /><defs><clipPath id="up"><path d={`M-300 -300H2300V492L-300 569Z`} /></clipPath><clipPath id="lo"><path d={`M-300 593L2300 512V1500H-300Z`} /></clipPath></defs>
     <g clipPath="url(#up)"><g transform={`translate(${a} 0)`}><Backlight x={1500} y={300} r={210} c={DAY.mid} deep={DAY.deep} /><g transform={`translate(960 330) scale(${z}) translate(-960 -330)`}><Gunner x={900} y={1420} s={3.6} f={f} p={{ dir: 1, brow: 1.15, mouth: -0.3, look: [0.5, 0.1], blink: sq }} /></g>
       {f > 40 && <ellipse cx={645} cy={210 + (f - 40) * 4.2} rx={13} ry={21} fill="#C9F4FF" />}</g></g>
     <g clipPath="url(#lo)"><g transform={`translate(${b} 0)`}><Backlight x={420} y={780} r={210} c={DUSK.mid} deep={DUSK.deep} /><g transform={`translate(960 790) scale(${z}) translate(-960 -790)`}><Emu x={1780} y={3530} s={6.2} dir={-1} f={5} brow={1} blink={f > 60 ? 0.5 : 0} /></g></g></g>
-    <path d={`M0 572L${W} 512`} stroke={PAPER} strokeWidth={24} strokeDasharray={W * 1.1} strokeDashoffset={k(f, [9, 18], [W * 1.1, 0])} /></g>);
+    <path d={`M-60 574L${W + 60} 510`} stroke={PAPER} strokeWidth={24} strokeDasharray={W * 1.1} strokeDashoffset={k(f, [9, 18], [W * 1.1, 0])} /></g>);
 };
 const Fire: React.FC<{ f: number }> = ({ f }) => {
   const on = f > 6 && f < 92, kick = on ? (f % 4 < 2 ? 1 : 0.2) : 0, br = f < 98 ? 0 : pop(f, 98), peek = k(f, [112, 128], [0, 1]);
@@ -120,27 +88,35 @@ const Home: React.FC<{ f: number }> = ({ f }) => {
     <Emu x={x + 610} y={872} s={1.0} dir={-1} f={f} run={copy} e={0.42} hat brow={0.2} seed={2} open={f > 78 && f < 96 ? 0.8 : 0} />
     <Emu x={x + 910} y={866} s={0.86} dir={-1} f={f} run={copy + 0.3} e={0.42} brow={0.2} seed={0} /><Emu x={x + 1180} y={860} s={0.74} dir={-1} f={f} run={copy + 0.6} e={0.42} brow={0.2} seed={1} /></g>} />);
 };
-const End: React.FC<{ f: number }> = ({ f }) => (<TitleCard f={f} word="EMUS." line="Australia lost a war to birds." last="The birds never even knew." deep="#4A1C22" glow="#F0894A"><Emu x={1590} y={k(f, [210, 228], [1900, 1130])} s={1.25} dir={-1} f={f} hat brow={-0.2} blink={f > 262 && f < 272 ? 1 : 0} tilt={wave(f, 50) * 5} seed={2} /></TitleCard>);
+const End: React.FC<{ f: number }> = ({ f }) => { const { tall } = useContext(View), y = k(f, [210, 228], [1900, 1130]); return (<TitleCard f={f} word="EMUS." line="Australia lost a war to birds." last="The birds never even knew." deep="#4A1C22" glow="#F0894A"><Emu x={tall ? 1290 : 1590} y={y + (tall ? 420 : 0)} s={1.25} dir={-1} f={f} hat brow={-0.2} blink={f > 262 && f < 272 ? 1 : 0} tilt={wave(f, 50) * 5} seed={2} /></TitleCard>); };
 
-const SHOTS: [number, React.FC<{ f: number }>][] = [[120, Hello], [105, Crowd], [120, Army], [90, Stare], [150, Fire], [150, Truck], [75, Smug], [120, Home], [360, End]];
+/** Each shot: length, picture, and where a short looks. */
+const SHOTS: [number, React.FC<{ f: number }>, (f: number) => number][] = [[120, Hello, () => 1010], [105, Crowd, (f) => k(f, [0, 105], [760, 1160])], [120, Army, (f) => k(f, [0, 56, 74], [330, 700, 880])], [90, Stare, () => 900], [150, Fire, (f) => k(f, [92, 112], [700, 560])],
+  [150, Truck, () => 800], [75, Smug, () => 990], [120, Home, (f) => k(f, [0, 120], [1060, 640]) + 230], [360, End, () => W / 2]];
 export const LEN = SHOTS.reduce((a, s) => a + s[0], 0);
 export const EmuFilm: React.FC = () => {
   const f = useCurrentFrame(); let at = 0, i = 0;
   while (i < SHOTS.length - 1 && f >= at + SHOTS[i][0]) at += SHOTS[i++][0];
   const Shot = SHOTS[i][1];
-  return (<AbsoluteFill style={{ background: "#000" }}><Audio src={staticFile("emu.wav")} /><svg viewBox={`0 0 ${W} ${H}`} width={W} height={H}><Defs /><Shot f={f - at} />
-    <Bang f={f} at={532} to={582} x={880} y={470}>CLICK.</Bang><Grain />
-    <Line f={f} a={8} b={58}>Australia, 1932. A quiet farm.</Line><Line f={f} a={136} b={222}>Then 20,000 emus came for lunch.</Line><Line f={f} a={238} b={342}>So the army sent machine guns.</Line>
-    <Line f={f} a={442} b={524}>The emus had a plan: run.</Line><Line f={f} a={594} b={722}>The army tried a truck. Too slow.</Line><Line f={f} a={822} b={925}>In December, the army went home.</Line>
-    <rect width={W} height={BAR} /><rect y={H - BAR} width={W} height={BAR} /></svg></AbsoluteFill>);
+  return (<><Audio src={staticFile("emu.wav")} /><Stage words={<>
+    <Line f={f} a={6} b={114}>In 1932, Australia went to war with this.</Line><Line f={f} a={136} b={222}>20,000 of them came for the wheat.</Line><Line f={f} a={238} b={342}>So the army sent machine guns.</Line>
+    <Line f={f} a={442} b={524}>The emus had a plan: run.</Line><Line f={f} a={594} b={722}>The army tried a truck. Too slow.</Line><Line f={f} a={822} b={925}>In December, the army went home.</Line></>} cx={SHOTS[i][2](f - at)}>
+    <Shot f={f - at} /><Bang f={f} at={532} to={582} x={880} tx={690} y={450}>CLICK.</Bang></Stage></>);
 };
+
+/** Channel picture and banner. */
+export const Badge: React.FC<{ wide?: boolean }> = ({ wide }) => { const { deep, mid } = DAY; return (<Stage bars={false}>
+  <Backlight x={960} y={540} r={wide ? 150 : 330} c={mid} deep={deep} />
+  {wide ? <><Farm f={20} sun={[960, 700]} r={150} pump={-900} wheat={false} d={[0, -185]} front={<g><Major x={440} y={866} s={0.6} f={30} p={{ dir: 1, brow: 0.7, mouth: -0.2, hr: [60, -200] }} /><Gunner x={548} y={870} s={0.64} f={30} p={{ dir: 1, brow: 0.8, mouth: 0.4 }} /><Emu x={1455} y={872} s={0.6} dir={-1} f={30} hat brow={-0.2} blink={0.35} seed={2} /></g>} />
+    <text x={985} y={545} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={98} fill="#fff" stroke="#2A0F0C" strokeWidth={21} strokeLinejoin="round" paintOrder="stroke">Tiny Paper Wars</text><text x={985} y={608} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={36} fill="#FFE08A" stroke="#2A0F0C" strokeWidth={10} strokeLinejoin="round" paintOrder="stroke">The dumbest wars in history. Mostly true.</text></>
+    : <Gunner x={930} y={1640} s={3.6} f={20} p={{ dir: 1, brow: 1.1, mouth: -0.5, look: [0.3, 0] }} />}</Stage>); };
 
 /** Three thumbnails. */
 export const Thumb: React.FC<{ n: number }> = ({ n }) => {
   const f = 20, big = (x: number, y: number, t: string, z: number, c = "#fff") => <text x={x} y={y} fontFamily={FONT} fontWeight={700} fontSize={z} fill={c} stroke="#2A0F0C" strokeWidth={z * 0.17} strokeLinejoin="round" paintOrder="stroke">{t}</text>;
-  return (<AbsoluteFill><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%"><Defs />
+  return (<Stage bars={false}>
     {n === 1 && <><Farm f={f} sun={[1330, 520]} r={330} pump={-900} back={<Emu x={690} y={2330} s={4.3} f={f} hat snack brow={-0.3} blink={0.36} seed={2} />} />{big(90, 400, "THE", 230)}{big(90, 640, "BIRDS", 230, "#FFE08A")}{big(90, 880, "WON", 230)}</>}
     {n === 2 && <><Stare f={52} />{big(1190, 480, "WHO WINS?", 122)}</>}
     {n === 3 && <><Farm f={f} pal={DUSK} sun={[1180, 470]} r={290} wheat={false} pump={-900} front={<g><Emu x={1010} y={1180} s={1.95} f={f} hat brow={-0.3} blink={0.3} up={0.3} seed={2} /><Gunner x={560} y={1500} s={2.7} f={f} hat={false} p={{ dir: 1, brow: -1.1, mouth: -1, look: [0.5, -0.3] }} /></g>} />{big(1290, 930, "WE LOST", 135)}</>}
-  </svg></AbsoluteFill>);
+  </Stage>);
 };

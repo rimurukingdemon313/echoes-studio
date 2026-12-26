@@ -1,0 +1,103 @@
+# Renders the next animated film or short and uploads it: two films and four shorts a day.
+# To stop: Actions > films > ... > Disable workflow.
+name: films
+on:
+  schedule:
+    - cron: "11 15 * * *" # film, morning in New York
+    - cron: "11 21 * * *" # film, evening in Europe
+    - cron: "41 12 * * *" # shorts
+    - cron: "41 17 * * *"
+    - cron: "41 20 * * *"
+    - cron: "41 23 * * *"
+  workflow_dispatch:
+    inputs:
+      kind: {type: choice, options: [short, film], default: short}
+      upload: {type: boolean, default: false, description: "Upload it. Off: leave it as a download on this run"}
+permissions: {contents: write, issues: write}
+env: {PARTS: 8}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {entry: "${{ steps.p.outputs.entry }}", parts: "${{ steps.p.outputs.parts }}", upload: "${{ steps.p.outputs.upload }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env: {KIND: "${{ inputs.kind || (contains(github.event.schedule, '11 ') && 'film' || 'short') }}", UP: "${{ github.event_name == 'schedule' || inputs.upload }}"}
+        run: |
+          python3 my-film/films/check.py
+          entry=$(python3 studio/queue_state.py film "$KIND")
+          echo "$KIND: $entry" | cut -c1-300 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "entry=$entry" >> "$GITHUB_OUTPUT"; echo "upload=$UP" >> "$GITHUB_OUTPUT"
+          echo "parts=$(python3 -c "import json;print(json.dumps(list(range($PARTS))))")" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    if: needs.plan.outputs.entry != '{}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {matrix: {part: "${{ fromJSON(needs.plan.outputs.parts) }}"}}
+    env: {COMP: "${{ fromJSON(needs.plan.outputs.entry).comp }}", N: "${{ fromJSON(needs.plan.outputs.entry).frames }}", THUMB: "${{ fromJSON(needs.plan.outputs.entry).thumb }}", AUDIO: "${{ fromJSON(needs.plan.outputs.entry).audio }}", I: "${{ matrix.part }}"}
+    defaults: {run: {working-directory: my-film}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: my-film/package-lock.json}
+      - run: npm ci --no-audit --no-fund && npx remotion browser ensure && pip install -q numpy
+      - run: python3 "sound/$AUDIO.py" && mkdir -p out
+      - run: npx remotion render src/index.ts "$COMP" "out/part-$I.mp4" --frames=$((N * I / PARTS))-$((N * (I + 1) / PARTS - 1)) --muted --crf=17 --concurrency=4 --log=error
+      - if: matrix.part == 0
+        run: cp "public/$AUDIO.wav" out/audio.wav; if [ -n "$THUMB" ]; then npx remotion still src/index.ts "$THUMB" out/thumb.jpg --image-format=jpeg --jpeg-quality=92 --log=error; fi
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.part }}", path: my-film/out, retention-days: 2}
+  publish:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    concurrency: {group: video, cancel-in-progress: false}
+    env:
+      ENTRY: ${{ needs.plan.outputs.entry }}
+      SLUG: ${{ fromJSON(needs.plan.outputs.entry).slug }}
+      N: ${{ fromJSON(needs.plan.outputs.entry).frames }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      PRIVACY: ${{ vars.PRIVACY || 'private' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        with: {path: out, merge-multiple: true}
+      - name: Put it together and check it
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          cd out && for i in $(seq 0 $((PARTS - 1))); do echo "file part-$i.mp4"; done > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -i audio.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5 -ar 48000 -c:a aac -b:a 192k -t "$(python3 -c "print($N/30)")" -movflags +faststart video.mp4
+          python3 - <<'P'
+          import json, os, subprocess
+          e = json.loads(os.environ["ENTRY"]); e["category"] = "24"; json.dump(e, open("meta.json", "w"))
+          p = json.loads(subprocess.check_output("ffprobe -v error -count_packets -show_entries stream=codec_type,width,height,nb_read_packets -of json video.mp4", shell=True))["streams"]
+          v = next(s for s in p if s["codec_type"] == "video"); assert any(s["codec_type"] == "audio" for s in p), "no sound"
+          assert abs(int(v["nb_read_packets"]) - e["frames"]) <= 2, v
+          assert (v["width"], v["height"]) == ((1080, 1920) if e["kind"] == "short" else (1920, 1080)), v
+          print("checked", v)
+          P
+          rm part-*.mp4 audio.wav list.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: finished, path: out, retention-days: 7}
+      - name: Upload
+        if: needs.plan.outputs.upload == 'true' && env.YT_REFRESH_TOKEN != ''
+        run: |
+          git config user.name echoes-bot; git config user.email echoes-bot@users.noreply.github.com
+          publish() { git add studio/published.json && git commit -qm "$1" && git pull -q --rebase origin main && git push -q; }
+          python3 studio/upload.py check
+          python3 studio/queue_state.py claim "$SLUG"; publish "Claim $SLUG"
+          python3 studio/upload.py out; publish "Published $SLUG"
+  tell:
+    needs: [plan, render, publish]
+    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || needs.plan.outputs.entry == '{}')
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+    steps:
+      - run: |
+          title="A film did not go out"; body="Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. If nothing failed there, the queue is empty."
+          n=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

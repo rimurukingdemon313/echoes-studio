@@ -24,8 +24,16 @@ def pending():
     return [s for s in order if s not in done and (HERE / "scripts" / f"{s}.json").exists()]
 
 
+def film(kind):
+    """The next animated film or short, whole entry."""
+    done = state()
+    return next((e for e in json.loads((HERE.parent / "my-film/films/queue.json").read_text()) if e["kind"] == kind and e["slug"] not in done), None)
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "next":
+    if sys.argv[1] == "film":
+        print(json.dumps(film(sys.argv[2]) or {}))
+    elif sys.argv[1] == "next":
         print(next(iter(pending()), ""))
     elif sys.argv[1] == "count":
         print(len(pending()))
