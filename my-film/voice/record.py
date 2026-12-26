@@ -70,13 +70,21 @@ ear = WhisperModel("small.en", compute_type="int8")
 
 
 def listen():
+    """Listen without a hint first. Whisper can take a hint for words already said and skip them, so it is only the second try."""
+    a = hear(None)
+    if a[0]: return a
+    b = hear(" ".join(w for w, _ in shown)[:600]); return b if b[0] else a
+
+
+def hear(hint):
     x = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", SOUND, "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
-    said = [(plain(q), w.start, w.end) for s in ear.transcribe(x, word_timestamps=True, initial_prompt=" ".join(w for w, _ in shown)[:600])[0] for w in s.words for q in w.word.split()]
-    said = [z for w in said for z in ([("twenty", w[1], (w[1] + w[2]) / 2), ("thousand", (w[1] + w[2]) / 2, w[2])] if w[0] == "20000" else [w]) if z[0]]
+    said = [(plain(q), w.start, w.end) for s in ear.transcribe(x, word_timestamps=True, initial_prompt=hint, condition_on_previous_text=False)[0] for w in s.words for q in w.word.split()]
+    said = [z for w in said for z in ([("twenty", w[1], (w[1] + w[2]) / 2), ("thousand", (w[1] + w[2]) / 2, w[2])] if w[0] == "20000" else [("1100", w[1], w[2])] if w[0] == "elevenhundred" else [w]) if z[0]]
     want = [plain(w) for w, _ in shown]; m = difflib.SequenceMatcher(None, want, [w for w, _, _ in said], autojunk=False)
     at = [None] * len(want)
     for a, b, k in m.get_matching_blocks():
         for i in range(k): at[a + i] = said[b + i][1:]
+    print("missed:", [w for w, t in zip(want, at) if t is None])
     print(f"{len(x) / 16000:.1f}s, {sum(t is not None for t in at)}/{len(want)} words matched, {len(said)} heard:", " ".join(w for w, _, _ in said))
     ok = sum(t is not None for t in at) / len(want) > .9 and len(said) - len(want) <= max(3, len(want) * .04)
     for i, t in enumerate(at):  # a word it missed sits between its neighbours
