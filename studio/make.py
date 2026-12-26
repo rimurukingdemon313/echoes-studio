@@ -46,7 +46,7 @@ def fetch(image, cache):
     raise RuntimeError("could not download " + image["file"])
 
 
-def plate(src, dest, credit):
+def plate(src, dest, credit, whole=False):
     """A 1.5x frame. Tall or odd-shaped pictures sit whole on a blurred copy of themselves."""
     big = (W * 3 // 2, H * 3 // 2)
     im = Image.open(src)
@@ -54,7 +54,7 @@ def plate(src, dest, credit):
         im = im.convert("RGBA")
         im = Image.alpha_composite(Image.new("RGBA", im.size, (236, 231, 220, 255)), im)
     im = ImageOps.exif_transpose(im).convert("RGB")
-    if 1.3 < im.width / im.height < 2.2:
+    if not whole and 1.3 < im.width / im.height < 2.2:
         out = ImageOps.fit(im, big, Image.LANCZOS)
     else:
         out = ImageOps.fit(im, (960, 540)).filter(ImageFilter.GaussianBlur(38)).resize(big, Image.BICUBIC)
@@ -170,7 +170,8 @@ def main(slug, out):
     for name in used:
         files[name] = fetch(info[name], cache)
         who = re.sub(r"\s+", " ", info[name]["author"])[:50] or "Unknown author"
-        plate(files[name], work / f"{files[name].stem}.jpg", f"{who} / {info[name]['licence']}")
+        plate(files[name], work / f"{files[name].stem}.jpg", f"{who} / {info[name]['licence']}",
+              whole=name.lower().endswith((".png", ".tif")))  # diagrams and scans must not lose their edges
 
     from kokoro_onnx import Kokoro
     k = pathlib.Path(os.environ["KOKORO_DIR"])
