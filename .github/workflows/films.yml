@@ -5,10 +5,12 @@ on:
   schedule:
     - cron: "11 15 * * *" # film, morning in New York
     - cron: "11 21 * * *" # film, evening in Europe
-    - cron: "41 12 * * *" # shorts
-    - cron: "41 17 * * *"
-    - cron: "41 20 * * *"
-    - cron: "41 23 * * *"
+    - cron: "41 0 * * *" # shorts, one every three hours of the American and European day
+    - cron: "41 3 * * *"
+    - cron: "41 12 * * *"
+    - cron: "41 15 * * *"
+    - cron: "41 18 * * *"
+    - cron: "41 21 * * *"
   workflow_dispatch:
     inputs:
       kind: {type: choice, options: [short, film], default: short}

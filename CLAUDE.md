@@ -12,14 +12,14 @@ Iraqi Arabic. They work from a phone and are not technical.
 | `my-film/src/Emu.tsx`, `sound/emu.py` | The model film and its score |
 | `my-film/films/ideas.md` | Stories waiting to be made |
 | `my-film/films/queue.json` | Finished films and shorts, in publishing order. `films/check.py` validates it |
-| `.github/workflows/films.yml` | Publishes 2 films and 4 shorts a day from the queue. State: `studio/published.json` |
+| `.github/workflows/films.yml` | Publishes 2 films and 6 shorts a day from the queue. State: `studio/published.json` |
 
 `studio/make.py`, `scripts/`, `research/`, and the `video` workflow are the old narrated documentaries.
 They are switched off. Leave them alone.
 
 ## The daily film job
 
-The target is **two films and four shorts a day**: two stories, each giving one film (2 to 3 minutes)
+The target is **two films and six shorts a day**: two stories and two mini stories (shorts of their own, 20 to 40 seconds, no film). Each story gives one film (2 to 3 minutes)
 and two shorts (20 to 58 seconds, different moments, each starting on a joke). Quality comes first. A
 second film that is not good yet waits for tomorrow; an empty slot costs less than a bad film.
 
