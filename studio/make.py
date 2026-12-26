@@ -10,6 +10,8 @@ import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
+from check import check
+
 HERE = pathlib.Path(__file__).parent
 W, H, FPS = 1920, 1080, 25
 RATE = 24000
@@ -28,30 +30,6 @@ def run(*args):
 
 def seconds(path):
     return float(run("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path))
-
-
-def check(script, pack):
-    """Refuse a script that is too thin or that names images we cannot credit."""
-    known = {i["file"] for i in pack["images"]}
-    paras = [p for c in script["chapters"] for p in c["paragraphs"]]
-    words = sum(len(p["text"].split()) for p in paras)
-    bad = sorted({i for p in paras for i in p["images"]} - known)
-    errors = []
-    if script["thumbnail"]["image"] not in known:
-        bad.append(script["thumbnail"]["image"])
-    if bad:
-        errors.append(f"images not in the research pack: {bad}")
-    if any(not p["images"] for p in paras):
-        errors.append("a paragraph has no image")
-    if words < 1000:
-        errors.append(f"only {words} words")
-    if len(script["chapters"]) < 3:
-        errors.append("fewer than 3 chapters")
-    if len(script["title"]) > 95 or re.search("[<>]", script["title"] + script["summary"]):
-        errors.append("title too long, or < > in the text")
-    if errors:
-        sys.exit("SCRIPT REJECTED: " + "; ".join(errors))
-    return words
 
 
 def fetch(image, cache):
