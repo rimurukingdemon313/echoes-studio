@@ -18,7 +18,7 @@ for e in json.loads((HERE / "queue.json").read_text()):
     if "voice" not in e or not (ROOT / "voice" / f"{e['voice']}.times.json").exists(): print(f"{e['slug']}: waits, its narration is not recorded")
     if e["comp"] not in root: no("its composition is not in src/")
     if len(e["title"]) > 95 or "<" in e["title"] + e["description"]: no("title too long, or < in the text")
-    if len(e["description"].encode()) > 4900 or "http" not in e["description"]: no("description too long, or without sources")
+    if len(e["description"].encode()) > 4900 or not ("http" in e["description"] or e["description"].startswith("Not a true story.")): no("description too long, or neither sourced nor marked as invented")
     if re.search(r"[\u0600-\u06ff]", e["title"] + e["description"] + "".join(e["tags"])): no("public text must be English")
     if sum(len(t) + 3 for t in e["tags"]) > 480: no("too many tags")
 print("\n".join(bad) or f"{len(seen)} entries OK"); sys.exit(bool(bad))

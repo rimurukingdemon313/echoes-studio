@@ -314,5 +314,70 @@
    "shorts"
   ],
   "voice": "cake"
+ },
+ {
+  "slug": "socks-drawer-short",
+  "comp": "Socks-short-1",
+  "kind": "short",
+  "frames": 705,
+  "start": 360,
+  "title": "The underwear stays neutral.",
+  "description": "Not a true story. Probably. Left sock against right sock, one dresser, no mercy.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #socks #animation #comedy",
+  "audio": "socks",
+  "voice": "socks",
+  "tags": [
+   "funny animation",
+   "socks",
+   "missing socks",
+   "paper animation",
+   "stop motion style",
+   "comedy short film",
+   "weird wars",
+   "cartoon",
+   "shorts"
+  ]
+ },
+ {
+  "slug": "socks",
+  "comp": "Socks",
+  "kind": "film",
+  "frames": 2595,
+  "thumb": "Socks-thumb",
+  "title": "Where Lost Socks Go",
+  "description": "Not a true story. Probably. The Great Sock War, from the top drawer to the washing machine.\n\nPaper world made in code, with AI help and an AI voice.\n\n#funny #animation #socks #comedy #shortfilm",
+  "audio": "socks",
+  "voice": "socks",
+  "tags": [
+   "funny animation",
+   "socks",
+   "missing socks",
+   "paper animation",
+   "stop motion style",
+   "comedy short film",
+   "weird wars",
+   "cartoon"
+  ]
+ },
+ {
+  "slug": "socks-tunnel-short",
+  "comp": "Socks-short-2",
+  "kind": "short",
+  "frames": 1530,
+  "start": 1065,
+  "title": "That's NOT a tunnel.",
+  "description": "Not a true story. Probably. Four brave socks, one very bad idea.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #socks #laundry #animation",
+  "audio": "socks",
+  "voice": "socks",
+  "tags": [
+   "funny animation",
+   "socks",
+   "missing socks",
+   "paper animation",
+   "stop motion style",
+   "comedy short film",
+   "weird wars",
+   "cartoon",
+   "shorts"
+  ]
  }
 ]

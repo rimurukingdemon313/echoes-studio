@@ -11,7 +11,7 @@
 - [ ] PLUS ONE: 80 men leave, 81 come home (Liechtenstein, 1866). A popular legend, say so
 - [ ] OOPS: a war everyone forgot to end for 335 years. Historians doubt it was ever a war, say so
 
-- [x] SOCKS (being made, do not start it): missing socks have joined the army. Invented
+- [x] SOCKS: missing socks have joined the army. Invented
 
 Invented stories (the owner allowed them on 26 December 2026; mix them in, about one in three):
 
