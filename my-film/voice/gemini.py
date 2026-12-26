@@ -15,24 +15,44 @@ def call(path, body=None):
         print("HTTP", e.code, path.split("?")[0], e.read()[:700].decode(errors="replace")); return None
 
 
-models = [m["name"] for m in (call("models?pageSize=200") or {"models": []})["models"] if "tts" in m["name"]]
-print("speech models:", models)
-order = sorted(models, key=lambda m: ("lite" in m, "pro" in m, [-float(x) for x in re.findall(r"\d+\.\d+", m)]))
-PROMPT = """Read this out loud as a funny young man in his early twenties telling his best friend an unbelievable true story. He is having a great time: his pitch jumps up when he is amazed, drops low for the punchline, he speeds up when it gets exciting, slows down before a joke, and laughs for real. Never an announcer, never flat, no two sentences with the same melody.
+# what is said, and how. The "how" goes in its own field, or it gets read out loud.
+LINES = [("Okay, so, in 1932, Australia went to war... with birds.", "young guy telling his best friend a secret, amused, slowing down before the last word"),
+         ("Yeah. BIRDS! <laugh> Big, angry, six foot tall birds!", "cracking up, delighted, pitch jumping up"),
+         ("Twenty thousand emus walked in, and started eating all the wheat.", "casual, quick, playful"),
+         ("So what does the army do? They bring MACHINE GUNS! For birds!", "amazed, voice climbing higher and higher"),
+         ("And the emus? Oh, they just ran! In every direction!", "laughing while talking, excited, fast"),
+         ("Then the gun jams. <sigh> Of course it does.", "deadpan, low and slow"),
+         ("So they stick it on a truck, and guess what? The birds are faster than the truck!", "speeding up with excitement, thrilled at the end"),
+         ("So in December, the army just... went home.", "mock serious, quiet"),
+         ("Final score? Emus: one. Australia... zero!", "sports announcer joke, big happy finish")]
+WHOLE = "funny man in his early twenties telling his best friend an unbelievable true story, having a great time, lively changing melody, laughs for real, never an announcer"
+SAID = " ".join(re.sub(r"<.*?>", "", t) for t, _ in LINES)
+words = lambda t: re.findall(r"[a-z0-9]+", t.lower().replace("20,000", "twenty thousand").replace("6 foot", "six foot").replace("6-foot", "six foot"))
 
-(leaning in, like a secret) Okay, so, in 1932, Australia went to war... with birds.
-(cracking up) Yeah. BIRDS! Big, angry, six foot tall birds!
-(casual, quick) Twenty thousand emus walked in, and started eating all the wheat.
-(amazed, voice climbing) So what does the army do? They bring MACHINE GUNS! For birds!
-(laughing) And the emus? Oh, they just ran! In every direction!
-(deadpan, slow) Then the gun jams. Of course it does. (speeding up) So they stick it on a truck, and guess what? (delighted) The birds are faster than the truck!
-(mock serious) So in December, the army just... went home. (big finish) Final score? Emus: one. Australia... zero!"""
+
+def shapes():
+    yield "a style for every line", [{"text": t, "speechMetadata": {"style": st}} for t, st in LINES]
+    yield "one style", [{"text": " ".join(t for t, _ in LINES), "speechMetadata": {"style": WHOLE}}]
+
+
+from faster_whisper import WhisperModel
+import numpy as np
+ear = WhisperModel("small.en", compute_type="int8")
+good = None
 for voice in ("Puck", "Fenrir", "Sadachbia"):
-    for model in order[:4]:
-        a = call(f"{model}:generateContent", {"contents": [{"parts": [{"text": PROMPT}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}})
-        try: part = next(p["inlineData"] for p in a["candidates"][0]["content"]["parts"] if "inlineData" in p)
-        except (TypeError, KeyError, IndexError, StopIteration): print(voice, model, "gave no audio:", str(a)[:300]); continue
-        rate = (re.search(r"rate=(\d+)", part["mimeType"]) or [0, "24000"])[1]; raw = base64.b64decode(part["data"])
-        src = ["-i", "-"] if raw[:4] == b"RIFF" else ["-f", "s16le", "-ar", rate, "-ac", "1", "-i", "-"]
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *src, "-af", "highpass=f=70,loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "160k", out / f"g-{voice}.m4a"], input=raw, check=True)
-        print("OK", voice, model, part["mimeType"], len(raw)); break
+    for name, parts in shapes():
+        if good and name != good: continue
+        a = call("models/gemini-3.8-flash-tts:generateContent", {"contents": [{"role": "user", "parts": parts}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}})
+        try: got = [p["inlineData"] for p in a["candidates"][0]["content"]["parts"] if "inlineData" in p]; got[0]
+        except (TypeError, KeyError, IndexError): print(voice, name, "gave no audio:", str(a)[:300]); continue
+        pcm = b""
+        for g in got:
+            raw = base64.b64decode(g["data"]); src = ["-i", "-"] if raw[:4] == b"RIFF" else ["-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-"]
+            pcm += subprocess.run(["ffmpeg", "-loglevel", "error", *src, "-ar", "48000", "-ac", "1", "-f", "s16le", "-"], input=raw, capture_output=True, check=True).stdout
+        x = np.frombuffer(pcm, np.int16).astype(np.float32)[::3] / 32768
+        heard = " ".join(z.text.strip() for z in ear.transcribe(x)[0]); extra = len(words(heard)) - len(words(SAID))
+        print(f"{voice}, {name}: {len(pcm) / 96000:.1f}s, {extra:+d} words. HEARD: {heard}")
+        if abs(extra) > 8: continue
+        good = name
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "48000", "-ac", "1", "-i", "-", "-af", "highpass=f=70,loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "160k", out / f"g-{voice}.m4a"], input=pcm, check=True)
+        break
