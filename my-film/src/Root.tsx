@@ -18,7 +18,7 @@ import { SOUP_CUT, SOUP_LEN, SoupFilm, SoupThumb } from "./Soup";
 for (const weight of ["400", "700"]) loadFont({ family: FONT, url: staticFile(`comic-neue-latin-${weight}-normal.woff2`), weight });
 const EmuShort: React.FC = () => <Tall><EmuFilm /></Tall>;
 /** The same film as two shorts: frames 0 to 1155, and 1500 to 2580. */
-const AirShort1: React.FC = () => <Tall start={AIR_CUT[0]}><AirFilm /></Tall>;
+const AirShort1: React.FC = () => <Tall start={AIR_CUT[0] + 9}><AirFilm /></Tall>;
 const AirShort2: React.FC = () => <Tall start={AIR_CUT[2]}><AirFilm /></Tall>;
 const CakeShort1: React.FC = () => <Tall start={CAKE_CUT[0] + 6}><CakeFilm /></Tall>;
 const CakeShort2: React.FC = () => <Tall start={CAKE_CUT[1]}><CakeFilm /></Tall>;
@@ -39,7 +39,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Emu-short" component={EmuShort} durationInFrames={LEN - 105} fps={FPS} width={1080} height={1920} />
   {[1, 2, 3].map((n) => <Still key={n} id={`Emu-thumb-${n}`} component={Thumb} width={1280} height={720} defaultProps={{ n }} />)}
   <Composition id="Air" component={AirFilm} durationInFrames={AIR_LEN} fps={FPS} width={W} height={H} />
-  <Composition id="Air-short-1" component={AirShort1} durationInFrames={AIR_CUT[1] - AIR_CUT[0]} fps={FPS} width={1080} height={1920} />
+  <Composition id="Air-short-1" component={AirShort1} durationInFrames={AIR_CUT[1] - AIR_CUT[0] - 9} fps={FPS} width={1080} height={1920} />
   <Composition id="Air-short-2" component={AirShort2} durationInFrames={AIR_LEN - AIR_CUT[2]} fps={FPS} width={1080} height={1920} />
   <Still id="Air-thumb" component={AirThumb} width={1280} height={720} />
   <Composition id="Cake" component={CakeFilm} durationInFrames={CAKE_LEN} fps={FPS} width={W} height={H} />
