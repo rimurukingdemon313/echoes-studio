@@ -1,26 +1,5 @@
 [
  {
-  "slug": "emus-short",
-  "comp": "Emu-short",
-  "kind": "short",
-  "frames": 1620,
-  "audio": "emu",
-  "title": "Army vs Birds. Guess who won.",
-  "description": "In 1932 Australia sent soldiers with machine guns after 20,000 emus. The emus won. True story.\n\nSources:\nhttps://en.wikipedia.org/wiki/Emu_War\nhttps://www.nationalgeographic.com/history/article/australian-emu-war-history\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #australia #birds",
-  "tags": [
-   "emu war",
-   "great emu war",
-   "history",
-   "funny history",
-   "animation",
-   "paper animation",
-   "australia",
-   "weird history",
-   "animated short"
-  ],
-  "voice": "emu"
- },
- {
   "slug": "emus",
   "comp": "Emu",
   "kind": "film",
@@ -43,28 +22,6 @@
   "voice": "emu"
  },
  {
-  "slug": "pig-potato-short",
-  "comp": "Pig-short-1",
-  "kind": "short",
-  "frames": 1155,
-  "audio": "pig",
-  "title": "He shot one pig. BIG mistake.",
-  "description": "A pig ate his potatoes. Then two empires sent their armies. True story, 1859.\n\nSources:\nhttps://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm\nhttps://en.wikipedia.org/wiki/Pig_War_(1859)\nhttps://www.thecanadianencyclopedia.ca/en/article/pig-war\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #pig #america",
-  "tags": [
-   "pig war",
-   "pig war 1859",
-   "san juan island",
-   "history",
-   "funny history",
-   "animation",
-   "paper animation",
-   "weird history",
-   "strange wars",
-   "animated short"
-  ],
-  "voice": "pig"
- },
- {
   "slug": "pig",
   "comp": "Pig",
   "kind": "film",
@@ -73,29 +30,6 @@
   "thumb": "Pig-thumb",
   "title": "The War Over One Pig",
   "description": "One hungry pig. Two angry empires. Twelve very awkward years. True story, 1859.\n\nThe pig is real. The argument about the potatoes is probably a later joke.\n\nSources:\nhttps://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm\nhttps://en.wikipedia.org/wiki/Pig_War_(1859)\nhttps://www.thecanadianencyclopedia.ca/en/article/pig-war\n\nPaper world made in code, with AI help and an AI voice.\n\n#history #funny #animation #pig #america",
-  "tags": [
-   "pig war",
-   "pig war 1859",
-   "san juan island",
-   "history",
-   "funny history",
-   "animation",
-   "paper animation",
-   "weird history",
-   "strange wars",
-   "animated short"
-  ],
-  "voice": "pig"
- },
- {
-  "slug": "pig-admiral-short",
-  "comp": "Pig-short-2",
-  "kind": "short",
-  "frames": 1080,
-  "start": 1500,
-  "audio": "pig",
-  "title": "2,000 soldiers. 1 dead pig.",
-  "description": "Britain and America nearly went to war over a pig. True story, 1859.\n\nSources:\nhttps://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm\nhttps://en.wikipedia.org/wiki/Pig_War_(1859)\nhttps://www.thecanadianencyclopedia.ca/en/article/pig-war\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #pig #america",
   "tags": [
    "pig war",
    "pig war 1859",
@@ -242,6 +176,72 @@
   "thumb": "Moon-thumb"
  },
  {
+  "slug": "emus-short",
+  "comp": "Emu-short",
+  "kind": "short",
+  "frames": 1620,
+  "audio": "emu",
+  "title": "Army vs Birds. Guess who won.",
+  "description": "In 1932 Australia sent soldiers with machine guns after 20,000 emus. The emus won. True story.\n\nSources:\nhttps://en.wikipedia.org/wiki/Emu_War\nhttps://www.nationalgeographic.com/history/article/australian-emu-war-history\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #australia #birds",
+  "tags": [
+   "emu war",
+   "great emu war",
+   "history",
+   "funny history",
+   "animation",
+   "paper animation",
+   "australia",
+   "weird history",
+   "animated short"
+  ],
+  "voice": "emu"
+ },
+ {
+  "slug": "pig-potato-short",
+  "comp": "Pig-short-1",
+  "kind": "short",
+  "frames": 1155,
+  "audio": "pig",
+  "title": "He shot one pig. BIG mistake.",
+  "description": "A pig ate his potatoes. Then two empires sent their armies. True story, 1859.\n\nSources:\nhttps://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm\nhttps://en.wikipedia.org/wiki/Pig_War_(1859)\nhttps://www.thecanadianencyclopedia.ca/en/article/pig-war\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #pig #america",
+  "tags": [
+   "pig war",
+   "pig war 1859",
+   "san juan island",
+   "history",
+   "funny history",
+   "animation",
+   "paper animation",
+   "weird history",
+   "strange wars",
+   "animated short"
+  ],
+  "voice": "pig"
+ },
+ {
+  "slug": "pig-admiral-short",
+  "comp": "Pig-short-2",
+  "kind": "short",
+  "frames": 1080,
+  "start": 1500,
+  "audio": "pig",
+  "title": "2,000 soldiers. 1 dead pig.",
+  "description": "Britain and America nearly went to war over a pig. True story, 1859.\n\nSources:\nhttps://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm\nhttps://en.wikipedia.org/wiki/Pig_War_(1859)\nhttps://www.thecanadianencyclopedia.ca/en/article/pig-war\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #pig #america",
+  "tags": [
+   "pig war",
+   "pig war 1859",
+   "san juan island",
+   "history",
+   "funny history",
+   "animation",
+   "paper animation",
+   "weird history",
+   "strange wars",
+   "animated short"
+  ],
+  "voice": "pig"
+ },
+ {
   "slug": "soup-stop-short",
   "comp": "Soup-short-1",
   "kind": "short",
@@ -265,6 +265,27 @@
   "voice": "soup"
  },
  {
+  "slug": "catcourt-short",
+  "comp": "Catcourt-short",
+  "kind": "short",
+  "frames": 825,
+  "start": 0,
+  "audio": "catcourt",
+  "voice": "catcourt",
+  "title": "The cat did it.",
+  "description": "Not a true story. Probably. One cup, one judge, and a cat with no regrets.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #cat #funnycats #cats #animation",
+  "tags": [
+   "cat",
+   "funny cat",
+   "cats",
+   "court",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
+ },
+ {
   "slug": "blocks-short",
   "comp": "Blocks-short",
   "kind": "short",
@@ -286,10 +307,32 @@
   ]
  },
  {
+  "slug": "mars-short",
+  "comp": "Mars-short",
+  "kind": "short",
+  "frames": 1170,
+  "start": 0,
+  "audio": "mars",
+  "voice": "mars",
+  "title": "Happy birthday, robot.",
+  "description": "A true story. In August 2013 the Curiosity rover hummed Happy Birthday on Mars, with a machine made for shaking soil samples.\n\nSources:\nhttps://svs.gsfc.nasa.gov/11331\nhttps://science.nasa.gov/resource/happy-birthday-curiosity/\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #mars #nasa #space #wholesome",
+  "tags": [
+   "mars",
+   "curiosity rover",
+   "nasa",
+   "space",
+   "robot",
+   "true story",
+   "wholesome",
+   "paper animation",
+   "shorts"
+  ]
+ },
+ {
   "slug": "soup-war-short",
   "comp": "Soup-short-2",
   "kind": "short",
-  "frames": 1365,
+  "frames": 1260,
   "start": 2760,
   "audio": "soup",
   "title": "\"You shot my SOUP?!\"",
@@ -309,6 +352,27 @@
   "voice": "soup"
  },
  {
+  "slug": "pizza-short",
+  "comp": "Pizza-short",
+  "kind": "short",
+  "frames": 1065,
+  "start": 0,
+  "audio": "pizza",
+  "voice": "pizza",
+  "title": "Pineapple at the border.",
+  "description": "Not a true story. Probably. Everybody can enter Pizza Country. Almost everybody.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #pizza #pineapplepizza #food #funny",
+  "tags": [
+   "pizza",
+   "pineapple pizza",
+   "food",
+   "grandma",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
+ },
+ {
   "slug": "fridge-short",
   "comp": "Fridge-short",
   "kind": "short",
@@ -324,6 +388,28 @@
    "broccoli",
    "cake",
    "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
+ },
+ {
+  "slug": "rabbits-short",
+  "comp": "Rabbits-short",
+  "kind": "short",
+  "frames": 1080,
+  "start": 0,
+  "audio": "rabbits",
+  "voice": "rabbits",
+  "title": "Napoleon vs. rabbits",
+  "description": "The story comes from the memoirs of General Thiebault, who did not like the man who planned the hunt. So enjoy it with a little salt.\n\nSources:\nhttps://www.mentalfloss.com/article/51364/time-napoleon-was-attacked-rabbits\nhttps://curiousrambler.com/when-napoleon-met-his-bunnyloo/\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #napoleon #rabbit #history #funny",
+  "tags": [
+   "napoleon",
+   "rabbits",
+   "funny history",
+   "weird history",
+   "history",
+   "bunny",
    "paper animation",
    "comedy",
    "shorts"
@@ -351,6 +437,27 @@
   ]
  },
  {
+  "slug": "ghost-short",
+  "comp": "Ghost-short",
+  "kind": "short",
+  "frames": 1080,
+  "start": 0,
+  "audio": "ghost",
+  "voice": "ghost",
+  "title": "The ghost can't sleep.",
+  "description": "Not a true story. Probably. He lived alone for 300 years. Then the baby came.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #ghost #baby #funny #animation",
+  "tags": [
+   "ghost",
+   "baby",
+   "babysitter",
+   "funny ghost",
+   "funny animation",
+   "paper animation",
+   "wholesome",
+   "shorts"
+  ]
+ },
+ {
   "slug": "air-strong-short",
   "comp": "Air-short-1",
   "kind": "short",
@@ -372,6 +479,28 @@
    "shorts"
   ],
   "voice": "air"
+ },
+ {
+  "slug": "catspy-short",
+  "comp": "Catspy-short",
+  "kind": "short",
+  "frames": 1170,
+  "start": 0,
+  "audio": "catspy",
+  "voice": "catspy",
+  "title": "The CIA's worst spy.",
+  "description": "A true story. In the 1960s the CIA really tried to turn a cat into a listening device. The cost is an estimate from later writers, and the jokes are ours.\n\nSources:\nhttps://www.smithsonianmag.com/smart-news/cia-experimented-animals-1960s-too-just-ask-acoustic-kitty-180964313/\nhttps://en.wikipedia.org/wiki/Acoustic_Kitty\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #cat #spy #cia #history",
+  "tags": [
+   "cat",
+   "cia",
+   "spy",
+   "acoustic kitty",
+   "true story",
+   "funny history",
+   "weird history",
+   "paper animation",
+   "shorts"
+  ]
  },
  {
   "slug": "oops-short",
@@ -396,10 +525,31 @@
   ]
  },
  {
+  "slug": "wifi-short",
+  "comp": "Wifi-short",
+  "kind": "short",
+  "frames": 1020,
+  "start": 0,
+  "audio": "wifi",
+  "voice": "wifi",
+  "title": "The Wi-Fi died.",
+  "description": "Not a true story. Probably. And strange people came out of the rooms.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #wifi #family #funny #relatable",
+  "tags": [
+   "wifi",
+   "family",
+   "grandpa",
+   "relatable",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
+ },
+ {
   "slug": "air-hole-short",
   "comp": "Air-short-2",
   "kind": "short",
-  "frames": 1530,
+  "frames": 1455,
   "start": 1590,
   "audio": "air",
   "title": "Do NOT pop the tank.",
@@ -419,6 +569,27 @@
   "voice": "air"
  },
  {
+  "slug": "dino-short",
+  "comp": "Dino-short",
+  "kind": "short",
+  "frames": 1275,
+  "start": 0,
+  "audio": "dino",
+  "voice": "dino",
+  "title": "T. rex has a secret.",
+  "description": "Not a true story. Probably. The scariest animal in history can't reach his own back.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #dinosaur #trex #funny #animation",
+  "tags": [
+   "dinosaur",
+   "t rex",
+   "funny dinosaur",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "cartoon",
+   "shorts"
+  ]
+ },
+ {
   "slug": "alarm-short",
   "comp": "Alarm-short",
   "kind": "short",
@@ -433,6 +604,27 @@
    "morning",
    "relatable",
    "monday",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ]
+ },
+ {
+  "slug": "pencil-short",
+  "comp": "Pencil-short",
+  "kind": "short",
+  "frames": 1110,
+  "start": 0,
+  "audio": "pencil",
+  "voice": "pencil",
+  "title": "Eraser vs. PEN",
+  "description": "Not a true story. Probably. There is a war in your pencil case.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #school #homework #funny #animation",
+  "tags": [
+   "school",
+   "pencil",
+   "eraser",
+   "homework",
    "funny animation",
    "paper animation",
    "comedy",
@@ -463,6 +655,27 @@
   "voice": "cake"
  },
  {
+  "slug": "parrot-short",
+  "comp": "Parrot-short",
+  "kind": "short",
+  "frames": 1050,
+  "start": 0,
+  "audio": "parrot",
+  "voice": "parrot",
+  "title": "Shhh! Don't tell the parrot.",
+  "description": "Not a true story. Probably. A pirate, a secret, and a very loud bird.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #pirate #parrot #funny #animation",
+  "tags": [
+   "pirate",
+   "parrot",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "cartoon",
+   "sea story",
+   "shorts"
+  ]
+ },
+ {
   "slug": "chair-short",
   "comp": "Chair-short",
   "kind": "short",
@@ -480,6 +693,27 @@
    "funny animation",
    "paper animation",
    "comedy",
+   "shorts"
+  ]
+ },
+ {
+  "slug": "snail-short",
+  "comp": "Snail-short",
+  "kind": "short",
+  "frames": 1080,
+  "start": 0,
+  "audio": "snail",
+  "voice": "snail",
+  "title": "The slowest race ever.",
+  "description": "Not a true story. Probably. Three snails. One meter. Twenty days.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #snail #race #funny #animation",
+  "tags": [
+   "snail",
+   "race",
+   "sports parody",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "cartoon",
    "shorts"
   ]
  },
@@ -596,7 +830,7 @@
   "slug": "socks-tunnel-short",
   "comp": "Socks-short-2",
   "kind": "short",
-  "frames": 1530,
+  "frames": 1410,
   "start": 1065,
   "title": "That's NOT a tunnel.",
   "description": "Not a true story. Probably. Four brave socks, one very bad idea.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #socks #laundry #animation",
@@ -618,7 +852,7 @@
   "slug": "general-line-short",
   "comp": "General-short-2",
   "kind": "short",
-  "frames": 1065,
+  "frames": 975,
   "start": 1800,
   "title": "Do NOT laugh at the general.",
   "description": "Real soldiers. Real inspection. Real penguin. Sir Nils Olav, 21 August 2023.\n\nSources:\nhttps://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands\nhttps://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192\nhttps://en.wikipedia.org/wiki/Nils_Olav\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #penguin #funny #army #norway",
@@ -641,7 +875,7 @@
   "slug": "moon-dark-short",
   "comp": "Moon-short-2",
   "kind": "short",
-  "frames": 1260,
+  "frames": 1170,
   "start": 1035,
   "audio": "moon",
   "voice": "moon",

@@ -1,4 +1,5 @@
-{"at": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+{"at": [3, 215, 365, 470, 560, 635, 695, 830, 965],
+ "len": [210, 150, 105, 90, 75, 60, 135, 135, 90],
  "hide": [],
  "lines": [
   ["A pirate captain has one big problem. His parrot repeats everything.", "sly storyteller, grinning"],

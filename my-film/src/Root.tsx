@@ -11,6 +11,9 @@ import { MOON_AT, MOON_LEN, MoonFilm, MoonThumb } from "./Moon";
 import { SOCKS_AT, SOCKS_LEN, SocksFilm, SocksThumb } from "./Socks";
 import { GENERAL_AT, GENERAL_LEN, GeneralFilm, GeneralThumb } from "./General";
 import { MINIS, Mini } from "./Minis";
+import { COURT_, DINO_, PARROT_, SNAIL_ } from "./Minis3";
+import { GHOST_, PENCIL_, PIZZA_, WIFI_ } from "./Minis4";
+import { MARS_, RABBITS_, SPY_ } from "./Minis5";
 import { MINIS2, Mini2 } from "./Minis2";
 import { PIG_LEN, PigFilm, PigThumb } from "./Pig";
 import { SOUP_CUT, SOUP_LEN, SoupFilm, SoupThumb } from "./Soup";
@@ -62,6 +65,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Alarm-short" component={Alarm} durationInFrames={lengthOf(MINIS.alarm.shots)} fps={FPS} width={1080} height={1920} />
   <Composition id="Blocks-short" component={Blocks} durationInFrames={lengthOf(MINIS.blocks.shots)} fps={FPS} width={1080} height={1920} />
   <Composition id="Pigeons-short" component={Pigeons} durationInFrames={lengthOf(MINIS.pigeons.shots)} fps={FPS} width={1080} height={1920} />
+  {[["Dino-short", DINO_], ["Catcourt-short", COURT_], ["Parrot-short", PARROT_], ["Snail-short", SNAIL_], ["Pencil-short", PENCIL_], ["Ghost-short", GHOST_], ["Wifi-short", WIFI_], ["Pizza-short", PIZZA_], ["Mars-short", MARS_], ["Catspy-short", SPY_], ["Rabbits-short", RABBITS_]].map(([id, m]) => { const q = m as typeof DINO_; return <Composition key={q.name} id={id as string} component={() => <Tall>{q.el}</Tall>} durationInFrames={q.frames} fps={FPS} width={1080} height={1920} />; })}
   <Composition id="Chair-short" component={Chair} durationInFrames={lengthOf(MINIS2.chair.shots)} fps={FPS} width={1080} height={1920} />
   <Composition id="Oops-short" component={Oops} durationInFrames={lengthOf(MINIS2.oops.shots)} fps={FPS} width={1080} height={1920} />
   <Composition id="PlusOne-short" component={PlusOne} durationInFrames={lengthOf(MINIS2.plusone.shots)} fps={FPS} width={1080} height={1920} />

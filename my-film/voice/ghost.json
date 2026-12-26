@@ -1,4 +1,5 @@
-{"at": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+{"at": [3, 170, 245, 380, 425, 590, 650, 830, 950],
+ "len": [165, 75, 135, 45, 165, 60, 180, 120, 135],
  "hide": [],
  "lines": [
   ["This ghost has lived alone for 300 years. It's perfect.", "calm, cozy, satisfied"],

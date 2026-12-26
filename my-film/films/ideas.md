@@ -28,4 +28,7 @@ When fewer than 6 are left, find 10 more: strange, visual, understood without a 
 
 - [x] ALARM (mini, made): you against the alarm clock. Invented
 
-Mini stories of 27 December (being made, do not start them): DINO, CATCOURT, PARROT, SNAIL, PENCIL, GHOST, WIFI, PIZZA (invented); MARS (Curiosity hums, NASA 2013), CATSPY (Acoustic Kitty; how the cat ended is disputed, so do not tell it), RABBITS (Napoleon 1807; from one memoir, say so); MARATHON (a film: St Louis 1904).
+Mini stories of 27 December (made, do not repeat them): DINO, CATCOURT, PARROT, SNAIL, PENCIL, GHOST, WIFI, PIZZA (invented); MARS (Curiosity hums, NASA 2013), CATSPY (Acoustic Kitty; how the cat ended is disputed, so do not tell it), RABBITS (Napoleon 1807; from one memoir, say so).
+Being made, do not start it: MARATHON (a film: St Louis 1904).
+
+How a mini is made: write voice/<name>.json, let the voice workflow record it, run `python3 films/layout.py <name>` (one picture per spoken line), draw the pictures with `build` from src/mini.tsx, score it with `Story` from sound/mini.py, look at it, queue it.

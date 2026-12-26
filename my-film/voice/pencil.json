@@ -1,4 +1,5 @@
-{"at": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+{"at": [3, 125, 260, 455, 545, 590, 755, 890, 950],
+ "len": [120, 135, 195, 90, 45, 165, 135, 60, 165],
  "hide": [],
  "lines": [
   ["In this pencil case, there is a war.", "dark, dramatic whisper"],

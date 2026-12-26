@@ -1,4 +1,5 @@
-{"at": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+{"at": [3, 185, 335, 470, 515, 680, 830, 905, 1025],
+ "len": [180, 150, 135, 45, 165, 150, 75, 120, 60],
  "hide": [],
  "lines": [
   ["1807. Napoleon has beaten everybody. So he wants to relax.", "grand history voice, then casual"],
