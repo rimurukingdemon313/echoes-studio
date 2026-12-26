@@ -1,0 +1,95 @@
+"""Upload a finished video to YouTube.
+
+    python studio/upload.py check          is the channel connection alive?
+    python studio/upload.py <out_dir>      upload video.mp4 + thumb.jpg
+
+Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. Setting: PRIVACY.
+"""
+import json, os, pathlib, sys, time, urllib.error, urllib.parse, urllib.request
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import queue_state as q
+
+API = "https://www.googleapis.com"
+CHUNK = 16 * 1024 * 1024
+
+
+def call(method, url, body=None, headers=None, ok=(200, 201)):
+    req = urllib.request.Request(url, data=body, method=method, headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return r.status, dict(r.headers), r.read()
+    except urllib.error.HTTPError as e:
+        text = e.read()
+        if e.code in ok:
+            return e.code, dict(e.headers), text
+        raise RuntimeError(f"HTTP {e.code} from {urllib.parse.urlsplit(url).path}: {text[:600].decode(errors='replace')}") from None
+
+
+def token():
+    form = {"client_id": os.environ["YT_CLIENT_ID"].strip(), "client_secret": os.environ["YT_CLIENT_SECRET"].strip(),
+            "refresh_token": os.environ["YT_REFRESH_TOKEN"].strip(), "grant_type": "refresh_token"}
+    return json.loads(call("POST", "https://oauth2.googleapis.com/token", urllib.parse.urlencode(form).encode())[2])["access_token"]
+
+
+def send(session, path, auth):
+    """Resumable upload. After any failure, ask YouTube what it holds and continue from there."""
+    size, sent, failures = path.stat().st_size, 0, 0
+    with path.open("rb") as f:
+        while True:
+            f.seek(sent)
+            data = f.read(CHUNK)
+            try:
+                rng = f"bytes {sent}-{sent + len(data) - 1}/{size}" if data else f"bytes */{size}"
+                code, head, body = call("PUT", session, data, {**auth, "Content-Range": rng}, ok=(308,))
+            except (RuntimeError, OSError) as exc:
+                failures += 1
+                if failures > 8:
+                    raise
+                print("upload interrupted, resuming:", exc)
+                time.sleep(min(5 * 2 ** failures, 120))
+                try:
+                    code, head, body = call("PUT", session, b"", {**auth, "Content-Range": f"bytes */{size}"}, ok=(308,))
+                except (RuntimeError, OSError):
+                    continue
+            if code != 308:
+                return json.loads(body)
+            head = {k.lower(): v for k, v in head.items()}
+            sent = int(head["range"].split("-")[1]) + 1 if "range" in head else 0
+
+
+def main(out):
+    out = pathlib.Path(out)
+    meta = json.loads((out / "meta.json").read_text())
+    privacy = os.environ.get("PRIVACY") or "private"
+    if privacy not in ("private", "unlisted", "public"):
+        sys.exit("PRIVACY must be private, unlisted or public")
+    auth = {"Authorization": "Bearer " + token()}
+    body = json.dumps({
+        "snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"], "categoryId": "27",
+                    "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "license": "youtube"}}).encode()
+    video = out / "video.mp4"
+    head = call("POST", f"{API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", body,
+                {**auth, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4",
+                 "X-Upload-Content-Length": str(video.stat().st_size)})[1]
+    done = send({k.lower(): v for k, v in head.items()}["location"], video, auth)
+    s = q.state()
+    s[meta["slug"]] = {"status": "done", "id": done["id"], "privacy": done["status"]["privacyStatus"], "title": meta["title"],
+                       "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())}
+    q.save(s)
+    print("UPLOADED https://youtu.be/" + done["id"], "as", done["status"]["privacyStatus"])
+    try:
+        call("POST", f"{API}/upload/youtube/v3/thumbnails/set?videoId={done['id']}", (out / "thumb.jpg").read_bytes(),
+             {**auth, "Content-Type": "image/jpeg"})
+    except (RuntimeError, OSError) as exc:
+        # Custom thumbnails need a phone-verified channel. The video itself is fine.
+        print("::warning::thumbnail not set:", exc)
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "check":
+        token()
+        print("YouTube connection is alive")
+    else:
+        main(sys.argv[1])

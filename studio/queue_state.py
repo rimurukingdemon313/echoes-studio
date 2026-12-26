@@ -1,0 +1,37 @@
+"""Which script is next. State lives in studio/published.json, committed by the workflow.
+
+A script is claimed (status "uploading") in a pushed commit BEFORE its upload starts,
+so a run that dies halfway can never cause the same video to be posted twice.
+"""
+import json, pathlib, sys
+
+HERE = pathlib.Path(__file__).parent
+STATE = HERE / "published.json"
+
+
+def state():
+    return json.loads(STATE.read_text()) if STATE.exists() else {}
+
+
+def save(s):
+    STATE.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n")
+
+
+def pending():
+    """Scripts not yet claimed, in topics.json order."""
+    done = state()
+    order = [t["slug"] for t in json.loads((HERE / "topics.json").read_text())]
+    return [s for s in order if s not in done and (HERE / "scripts" / f"{s}.json").exists()]
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "next":
+        print(next(iter(pending()), ""))
+    elif sys.argv[1] == "count":
+        print(len(pending()))
+    elif sys.argv[1] == "claim":
+        s = state()
+        if sys.argv[2] in s:
+            sys.exit(f"{sys.argv[2]} was already claimed: {s[sys.argv[2]]}")
+        s[sys.argv[2]] = {"status": "uploading"}
+        save(s)

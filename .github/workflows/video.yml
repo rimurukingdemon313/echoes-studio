@@ -1,0 +1,84 @@
+# Makes the next video every day and uploads it. Runs until the workflow is disabled
+# (Actions > video > ... > Disable workflow).
+name: video
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+    inputs:
+      preview_only: {type: boolean, default: true, description: "Make the video but do not upload it"}
+  push:
+    branches: [main]
+    paths: [studio/make.py, .github/workflows/video.yml]
+permissions: {contents: write, issues: write}
+concurrency: {group: video, cancel-in-progress: false}
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      PRIVACY: ${{ vars.PRIVACY || 'private' }}
+      KOKORO_DIR: ${{ github.workspace }}/../kokoro
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - id: plan
+        run: |
+          slug=$(python studio/queue_state.py next)
+          upload=false
+          if [ -n "$YT_REFRESH_TOKEN" ] && { [ "$GITHUB_EVENT_NAME" = schedule ] || [ "${{ inputs.preview_only }}" = false ]; }; then upload=true; fi
+          # Before the channel is connected there is nothing to do on schedule.
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ $upload = false ]; then slug=""; fi
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"; echo "upload=$upload" >> "$GITHUB_OUTPUT"
+          echo "next: '$slug' upload: $upload, scripts waiting: $(python studio/queue_state.py count)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: steps.plan.outputs.upload == 'true' && steps.plan.outputs.slug != ''
+        run: python studio/upload.py check
+      - id: models
+        if: steps.plan.outputs.slug != ''
+        uses: actions/cache@v4
+        with: {path: ../kokoro, key: kokoro-v1.0}
+      - if: steps.plan.outputs.slug != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-dejavu-extra >/dev/null
+          pip install -q -r requirements.txt
+          mkdir -p "$KOKORO_DIR" && cd "$KOKORO_DIR"
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -fsSL --retry 5 -o $f $base/$f; done
+          sha256sum -c <<'S'
+          7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  kokoro-v1.0.onnx
+          bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin
+          S
+      - name: Make the video
+        if: steps.plan.outputs.slug != ''
+        run: python studio/make.py "${{ steps.plan.outputs.slug }}" out
+      - name: Upload
+        if: steps.plan.outputs.upload == 'true' && steps.plan.outputs.slug != ''
+        run: |
+          git config user.name echoes-bot
+          git config user.email echoes-bot@users.noreply.github.com
+          publish() { git add studio/published.json && git commit -qm "$1" && git pull -q --rebase origin main && git push -q; }
+          python studio/queue_state.py claim "${{ steps.plan.outputs.slug }}"
+          publish "Claim ${{ steps.plan.outputs.slug }}"
+          python studio/upload.py out
+          publish "Published ${{ steps.plan.outputs.slug }}"
+      - name: Preview branch
+        if: steps.plan.outputs.upload != 'true' && steps.plan.outputs.slug != ''
+        run: |
+          mkdir p && cp out/thumb.jpg out/meta.json p/
+          ffmpeg -v error -i out/video.mp4 -vf "fps=1/12,scale=480:-1,tile=6x10" -frames:v 1 p/frames.jpg
+          ffmpeg -v error -i out/video.mp4 -vf scale=-2:480 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 96k -movflags +faststart p/preview.mp4
+          cd p && git init -q -b preview && git add . && git -c user.name=echoes-bot -c user.email=echoes-bot@users.noreply.github.com commit -qm "Preview"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview
+      - name: Tell the owner when something needs them
+        if: failure() || (steps.plan.outputs.slug == '' && github.event_name == 'schedule' && env.YT_REFRESH_TOKEN != '')
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          [ "$GITHUB_EVENT_NAME" = push ] && exit 0
+          title="The daily video did not go out"
+          body="Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID (status: ${{ job.status }}, script: '${{ steps.plan.outputs.slug }}'). An empty script name means no scripts are left."
+          n=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
