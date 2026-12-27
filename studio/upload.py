@@ -79,19 +79,25 @@ def main(out):
                     "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "license": "youtube"}}).encode()
     video = out / "video.mp4"
+    goes = q.slot() if privacy == "public" else None  # YouTube makes it public at that minute
+    if goes:
+        goes = time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(goes))
+        body = json.loads(body); body["status"].update(privacyStatus="private", publishAt=goes.replace("Z", ":00Z")); body = json.dumps(body).encode()
     try:
         head = call("POST", f"{API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", body,
                     {**auth, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4",
                      "X-Upload-Content-Length": str(video.stat().st_size)})[1]
     except RuntimeError as exc:  # refused at the door: nothing was sent, so it can go out later
         q.release(meta["slug"], str(exc))
-        sys.exit(f"YouTube refused {meta['slug']}: {exc}")
+        print(f"YouTube refused {meta['slug']}: {exc}")
+        sys.exit(3 if "xceeded" in str(exc) or "HTTP 429" in str(exc) else 1)  # 3: enough for today, nothing is broken
     done = send({k.lower(): v for k, v in head.items()}["location"], video, auth)
     s = q.state()
-    s[meta["slug"]] = {"status": "done", "id": done["id"], "privacy": done["status"]["privacyStatus"], "title": meta["title"],
+    s[meta["slug"]] = {"status": "done", "id": done["id"], "privacy": "scheduled" if goes else done["status"]["privacyStatus"], "title": meta["title"],
                        "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())}
+    if goes: s[meta["slug"]]["goes"] = goes
     q.save(s)
-    print("UPLOADED https://youtu.be/" + done["id"], "as", done["status"]["privacyStatus"])
+    print("UPLOADED https://youtu.be/" + done["id"], "as", done["status"]["privacyStatus"], "public at", done["status"].get("publishAt"))
     if (out / "thumb.jpg").exists():
         set_thumb(meta["slug"], (out / "thumb.jpg").read_bytes(), auth)
     else:  # shorts have no custom thumbnail
@@ -171,10 +177,11 @@ def stats():
         for v in got:
             k, n = ids[v["id"]], v["statistics"]
             r = old.setdefault(k, {"title": s[k]["title"], "days": {}}); r["privacy"] = v["status"]["privacyStatus"]; r["upload"] = v["status"]["uploadStatus"] + (" " + v["status"]["rejectionReason"] if "rejectionReason" in v["status"] else "")
+            if s[k].get("privacy") == "scheduled" and r["privacy"] == "public": s[k]["privacy"] = "public"
             r["days"][day] = [int(n.get("viewCount", 0)), int(n.get("likeCount", 0)), int(n.get("commentCount", 0))]
             print(f"{r['privacy']:8} {r['upload']:10} views {r['days'][day][0]:>7} likes {r['days'][day][1]:>5}  {k}")
         for gone in set(list(ids)[i:i + 50]) - {v["id"] for v in got}: print("::warning::no longer on YouTube:", ids[gone])
-    path.write_text(json.dumps(old, ensure_ascii=False, indent=1) + "\n")
+    path.write_text(json.dumps(old, ensure_ascii=False, indent=1) + "\n"); q.save(s)
 
 
 if __name__ == "__main__":

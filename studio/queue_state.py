@@ -29,21 +29,44 @@ def voiced(e):
     return bool(e.get("ok")) and not e.get("hold") and bool(e.get("silent") or (HERE.parent / "my-film/voice" / f"{e.get('voice')}.times.json").exists())
 
 
-GAP = {"film": 84.0, "short": 1.25}  # hours
-WINDOW = range(13, 25)  # UTC hours, 24 is midnight: 4 pm to 4 am in Baghdad, morning to evening in America. The owner's wish of 27 December 2026
+FILM_GAP = 84.0  # hours between two films
+# When videos go public, UTC minutes after midnight: ten times from 13:10 to 00:25, 4:10 pm to 3:25 am in Baghdad,
+# morning to evening in America. The owner's wish of 27 December 2026. YouTube itself publishes at that minute,
+# because GitHub starts its timers hours late or not at all.
+SLOTS = [13 * 60 + 10 + 75 * i for i in range(10)]
+AHEAD = 36.0  # hours: how far ahead videos may wait on YouTube
 DAILY = 10  # YouTube refused the eleventh video within 24 hours on 27 December 2026 (uploadLimitExceeded)
 PAUSE = HERE / "pause.json"  # written when YouTube says "enough for today"
 
 
-def rested(kind):
-    """Scheduled uploads keep their distance, so that new videos do not take each other's viewers."""
-    if time.gmtime().tm_hour not in WINDOW and time.gmtime().tm_hour + 24 not in WINDOW: return False
-    if PAUSE.exists() and time.time() < json.loads(PAUSE.read_text())["until"]: return False
+def when(text):
+    return calendar.timegm(time.strptime(text, "%Y-%m-%dT%H:%MZ"))
+
+
+def slot(now=None):
+    """The next free publishing time, or None when everything up to AHEAD is taken."""
+    now = time.time() if now is None else now
+    taken = {when(v["goes"]) for v in state().values() if v.get("goes")}
+    day = int(now // 86400 - 1) * 86400
+    free = (day + d * 86400 + m * 60 for d in range(4) for m in SLOTS)
+    return next((t for t in free if now + 900 <= t <= now + AHEAD * 3600 and t not in taken), None)
+
+
+def rested(now=None):
+    """May another video be uploaded now?"""
+    now = time.time() if now is None else now
+    if PAUSE.exists() and now < json.loads(PAUSE.read_text())["until"]: return False
+    if sum(now - when(v["at"]) < 86400 for v in state().values() if v.get("at")) >= DAILY: return False
+    return slot(now) is not None
+
+
+def auto(now=None):
+    """What goes up next without anybody asking: a film twice a week, otherwise a short."""
+    now = time.time() if now is None else now
+    if not rested(now): return None
     kinds = {e["slug"]: e["kind"] for e in json.loads((HERE.parent / "my-film/films/queue.json").read_text())}
-    times = [(calendar.timegm(time.strptime(v["at"], "%Y-%m-%dT%H:%MZ")), kinds.get(k)) for k, v in state().items() if v.get("at")]
-    if sum(time.time() - t < 86400 for t, _ in times) >= DAILY: return False
-    last = max((t for t, k in times if k == kind), default=0)
-    return time.time() - last >= GAP[kind] * 3600
+    last = max((when(v.get("goes") or v["at"]) for k, v in state().items() if v.get("at") and kinds.get(k) == "film"), default=0)
+    return (film("film") if slot(now) - last >= FILM_GAP * 3600 else None) or film("short")
 
 
 def release(slug, why):
@@ -53,7 +76,7 @@ def release(slug, why):
         del s[slug]
         save(s)
     if "xceeded" in why or "HTTP 429" in why:
-        PAUSE.write_text(json.dumps({"until": int(time.time()) + 6 * 3600, "why": " ".join(why.split())[:300]}) + "\n")
+        PAUSE.write_text(json.dumps({"until": int(time.time()) + 3 * 3600, "why": " ".join(why.split())[:300]}) + "\n")
 
 
 def film(kind):
@@ -64,8 +87,7 @@ def film(kind):
 
 if __name__ == "__main__":
     if sys.argv[1] == "film":
-        spaced = len(sys.argv) > 3 and not rested(sys.argv[2])
-        print(json.dumps({} if spaced else film(sys.argv[2]) or {}))
+        print(json.dumps((auto() if sys.argv[2] == "auto" else film(sys.argv[2])) or {}))
     elif sys.argv[1] == "next":
         print(next(iter(pending()), ""))
     elif sys.argv[1] == "count":

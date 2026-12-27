@@ -53,7 +53,9 @@ second film that is not good yet waits for tomorrow; an empty slot costs less th
 
 No two videos open the same way: a different first picture, first sentence and kind of joke each time, and a short
 never starts with the opening of its film. Do not start two narrations in a row with "In 1932...".
-Scheduled uploads keep a distance (`GAP` in `studio/queue_state.py`); never publish the whole stock at once.
+Every upload carries the minute at which YouTube makes it public (`SLOTS` in `studio/queue_state.py`), because GitHub starts its own timers hours late or
+not at all. One upload starts the next until YouTube's daily limit is reached. If nothing has gone up for a day, start it again by hand:
+`films.yml` with `kind: auto`, `upload: true`. Never make the whole stock public at once.
 
 Stories are true or openly invented, never invented and passed off as true: see `my-film/films/ideas.md`.
 
