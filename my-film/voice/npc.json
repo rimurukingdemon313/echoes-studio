@@ -1,1 +1,15 @@
-{"pad": {"6": [2, 14], "8": [4, 34]}, "lines": [["I'm an NPC! And I can only say ONE thing!", "excited, cheerful, slightly insane"], ["Nice weather!", "super cheerful game character"], ["Hey! Where's the treasure? Nice weather! Hey! Are you OKAY? Nice weather!", "fast back and forth, two voices, more desperate inside"], ["Ten YEARS of this!", "going crazy, shouting"], ["Then the DRAGON comes! Everybody RUNS! I can't even run!", "panicking, breathless"], ["He opens his mouth. I open mine.", "slow, terrified whisper"], ["Nice... weather?", "tiny shaking voice"], ["The dragon looks up. Huh. It IS nice!", "deep surprised dragon, then delighted"], ["And THAT is how I saved the village!", "proud, triumphant, laughing"]]}
+{"at": [3, 125, 170, 335, 410, 530, 617, 665, 769],
+ "len": [120, 45, 165, 75, 120, 90, 45, 105, 105],
+ "pad": {"6": [2, 14], "8": [4, 34]},
+ "hide": [],
+ "lines": [
+  ["I'm an NPC! And I can only say ONE thing!", "excited, cheerful, slightly insane"],
+  ["Nice weather!", "super cheerful game character"],
+  ["Hey! Where's the treasure? Nice weather! Hey! Are you OKAY? Nice weather!", "fast back and forth, two voices, more desperate inside"],
+  ["Ten YEARS of this!", "going crazy, shouting"],
+  ["Then the DRAGON comes! Everybody RUNS! I can't even run!", "panicking, breathless"],
+  ["He opens his mouth. I open mine.", "slow, terrified whisper"],
+  ["Nice... weather?", "tiny shaking voice"],
+  ["The dragon looks up. Huh. It IS nice!", "deep surprised dragon, then delighted"],
+  ["And THAT is how I saved the village!", "proud, triumphant, laughing"]
+]}

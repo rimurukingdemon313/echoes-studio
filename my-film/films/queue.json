@@ -307,6 +307,28 @@
   ]
  },
  {
+  "slug": "swords-short",
+  "comp": "Swords-short",
+  "kind": "short",
+  "frames": 630,
+  "start": 0,
+  "audio": "swords",
+  "silent": true,
+  "title": "He jumped on the dragon. Look at its neck.",
+  "description": "Not a true story. Probably. One runner, two swords, one very long dragon. Did you see what was on its neck?\n\nPaper world made in code, with AI help.\n\n#shorts #dragon #fight #animation #epic",
+  "tags": [
+   "dragon",
+   "sword fight",
+   "epic animation",
+   "dragon fight",
+   "paper animation",
+   "funny animation",
+   "no words",
+   "shorts"
+  ],
+  "speed": 1.0
+ },
+ {
   "slug": "fall-short",
   "comp": "Fall-short",
   "kind": "short",
@@ -327,6 +349,30 @@
    "shorts"
   ],
   "speed": 1.0
+ },
+ {
+  "slug": "boss-short",
+  "comp": "Boss-short",
+  "kind": "short",
+  "frames": 990,
+  "start": 0,
+  "audio": "boss",
+  "voice": "boss",
+  "title": "The final boss has a daughter",
+  "description": "Not a true story. Probably. He loses every single day. Then somebody small came to work with him. Our own cube world.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #gaming #boss #funny #animation",
+  "tags": [
+   "final boss",
+   "boss fight",
+   "gaming",
+   "block game",
+   "dad and daughter",
+   "funny animation",
+   "paper animation",
+   "gamer",
+   "shorts"
+  ],
+  "hook": "He LOSES every day",
+  "speed": 1.2
  },
  {
   "slug": "chip-short",
@@ -350,6 +396,29 @@
   ],
   "speed": 1.075,
   "timer": 20
+ },
+ {
+  "slug": "run-short",
+  "comp": "Run-short",
+  "kind": "short",
+  "frames": 600,
+  "start": 0,
+  "audio": "run",
+  "silent": true,
+  "title": "Why is it chasing him?",
+  "description": "Not a true story. Probably. Watch to the end to see what the chicken wanted. Our own cube world.\n\nPaper world made in code, with AI help.\n\n#shorts #gaming #chicken #funny #animation",
+  "tags": [
+   "chase",
+   "runner game",
+   "giant chicken",
+   "block world",
+   "funny animation",
+   "paper animation",
+   "gaming",
+   "no words",
+   "shorts"
+  ],
+  "speed": 1.0
  },
  {
   "slug": "aura-short",
@@ -376,6 +445,29 @@
   "speed": 1.148
  },
  {
+  "slug": "lava-short",
+  "comp": "Lava-short",
+  "kind": "short",
+  "frames": 600,
+  "start": 0,
+  "audio": "lava",
+  "silent": true,
+  "title": "The lava is NOT the bad guy",
+  "description": "Not a true story. Probably. 190 metres up, and all it wanted was this. Our own cube world.\n\nPaper world made in code, with AI help.\n\n#shorts #lava #parkour #gaming #funny",
+  "tags": [
+   "the floor is lava",
+   "parkour",
+   "block world",
+   "obstacle game",
+   "funny animation",
+   "paper animation",
+   "no words",
+   "loop",
+   "shorts"
+  ],
+  "speed": 1.0
+ },
+ {
   "slug": "battery-short",
   "comp": "Battery-short",
   "kind": "short",
@@ -396,6 +488,30 @@
    "shorts"
   ],
   "hook": "Inside your phone...",
+  "speed": 1.08
+ },
+ {
+  "slug": "npc-short",
+  "comp": "Npc-short",
+  "kind": "short",
+  "frames": 870,
+  "start": 0,
+  "audio": "npc",
+  "voice": "npc",
+  "title": "He can only say TWO words",
+  "description": "Not a true story. Probably. The same line for ten years. Then the dragon came. Our own cube world.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #npc #gaming #dragon #funny",
+  "tags": [
+   "npc",
+   "gaming",
+   "dragon",
+   "block game",
+   "video game logic",
+   "funny animation",
+   "paper animation",
+   "gamer",
+   "shorts"
+  ],
+  "hook": "He can say ONE thing",
   "speed": 1.08
  },
  {
@@ -423,6 +539,29 @@
   "speed": 1.13
  },
  {
+  "slug": "duel-short",
+  "comp": "Duel-short",
+  "kind": "short",
+  "frames": 555,
+  "start": 0,
+  "audio": "duel",
+  "silent": true,
+  "title": "Two ninjas. One slice.",
+  "description": "Not a true story. Probably. Nobody blinked, and nobody saw the old lady.\n\nPaper world made in code, with AI help.\n\n#shorts #ninja #pizza #fight #funny",
+  "tags": [
+   "ninja",
+   "ninja fight",
+   "pizza",
+   "sword fight",
+   "epic animation",
+   "funny animation",
+   "paper animation",
+   "no words",
+   "shorts"
+  ],
+  "speed": 1.0
+ },
+ {
   "slug": "plane-short",
   "comp": "Plane-short",
   "kind": "short",
@@ -447,6 +586,30 @@
   "speed": 1.08
  },
  {
+  "slug": "tower-short",
+  "comp": "Tower-short",
+  "kind": "short",
+  "frames": 1155,
+  "start": 0,
+  "audio": "tower",
+  "voice": "tower",
+  "title": "He fell 900 times and WON",
+  "description": "Not a true story. Probably. A hundred levels, one pro, and Tim. Our own cube world.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #gaming #noob #parkour #funny",
+  "tags": [
+   "noob vs pro",
+   "parkour",
+   "tower game",
+   "block game",
+   "gaming",
+   "funny animation",
+   "paper animation",
+   "gamer",
+   "shorts"
+  ],
+  "hook": "100 levels. NOBODY wins",
+  "speed": 1.2
+ },
+ {
   "slug": "horse-short",
   "comp": "Horse-short",
   "kind": "short",
@@ -469,6 +632,29 @@
   ],
   "hook": "Do NOT eat beans",
   "speed": 1.111
+ },
+ {
+  "slug": "dance-short",
+  "comp": "Dance-short",
+  "kind": "short",
+  "frames": 660,
+  "start": 0,
+  "audio": "dance",
+  "silent": true,
+  "title": "Who dances best? Wait for the last one",
+  "description": "Not a true story. Probably. Eight dancers, one winner. Who gets your ten?\n\nPaper world made in code, with AI help.\n\n#shorts #dance #funny #animation #music",
+  "tags": [
+   "dance battle",
+   "dancing",
+   "funny dance",
+   "egg",
+   "granny",
+   "funny animation",
+   "paper animation",
+   "no words",
+   "shorts"
+  ],
+  "speed": 1.0
  },
  {
   "slug": "nobody-short",
