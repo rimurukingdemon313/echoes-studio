@@ -102,6 +102,8 @@ jobs:
           python3 studio/queue_state.py claim "$SLUG"; publish "Claim $SLUG"
           python3 studio/upload.py out || { c=$?; publish "Release $SLUG"; [ $c = 3 ] && exit 0; exit 1; }
           publish "Published $SLUG"; echo "more=yes" >> "$GITHUB_OUTPUT"
+          # fresh views, so that the next choice follows what people watch now; never a reason to fail
+          python3 studio/upload.py stats >/dev/null && git add studio/stats.json && publish "Views after $SLUG" || true
       - name: Start the next one
         if: steps.up.outputs.more == 'yes' && (github.event_name == 'schedule' || inputs.kind == 'auto')
         env: {GH_TOKEN: "${{ github.token }}"}

@@ -104,6 +104,16 @@ It only shows what winners share, not what guarantees a win, so check it against
 - Never copy another channel's story, words or characters. Learn the shape, tell our own.
 - Never buy views, likes or comments, and never use misleading titles: YouTube removes channels for it.
 
+## The channel adapts by itself
+
+`studio/adapt.py` picks the next short before every upload: it compares our own published shorts at the same age, by family
+(`history facts blocks epic loop puzzle love myth comedy`), silent or spoken, and length. What is watched goes up more often,
+at most four of any ten and never two in a row; kinds tried seldom get a small bonus. Every new short needs a `family` in
+`queue.json`; the order there only breaks near ties. **Every working day starts with `python studio/adapt.py`:** it prints
+what people watch, what comes next and every `LEAP`. Of the day's new shorts make about half from the two best families, a
+quarter from families with fewer than three results, a quarter free. A family with three results in the bottom third
+gets no new shorts for a week. The numbers are few and noisy: trust a family only from about four results.
+
 ## When one short takes off
 
 "Takes off" means at least five times the middle views of the shorts that are equally old. Then, the same day:

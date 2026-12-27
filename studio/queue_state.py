@@ -104,9 +104,16 @@ def release(slug, why):
 
 
 def film(kind):
-    """The next animated film or short, whole entry."""
-    done = state()
-    return next((e for e in json.loads((HERE.parent / "my-film/films/queue.json").read_text()) if e["kind"] == kind and e["slug"] not in done and voiced(e)), None)
+    """The next animated film or short, whole entry. Shorts are picked by what people watch: see adapt.py."""
+    done = state(); queue = json.loads((HERE.parent / "my-film/films/queue.json").read_text())
+    ready = [e for e in queue if e["kind"] == kind and e["slug"] not in done and voiced(e)]
+    if kind == "short" and ready:
+        try:
+            import adapt
+            return adapt.order([e for e in queue if e["slug"] in done or e in ready], done, json.loads((HERE / "stats.json").read_text()))[0]
+        except Exception as x: # never stop publishing over a wrong number
+            print("adapt.py failed, using the queue's own order:", repr(x), file=sys.stderr)
+    return ready[0] if ready else None
 
 
 if __name__ == "__main__":

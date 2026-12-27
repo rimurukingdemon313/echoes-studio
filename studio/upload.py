@@ -180,6 +180,7 @@ def stats():
             k, n = ids[v["id"]], v["statistics"]
             r = old.setdefault(k, {"title": s[k]["title"], "days": {}}); r["privacy"] = v["status"]["privacyStatus"]; r["upload"] = v["status"]["uploadStatus"] + (" " + v["status"]["rejectionReason"] if "rejectionReason" in v["status"] else "")
             if s[k].get("privacy") == "scheduled" and r["privacy"] == "public": s[k]["privacy"] = "public"
+            r["seen"] = int(time.time())
             r["days"][day] = [int(n.get("viewCount", 0)), int(n.get("likeCount", 0)), int(n.get("commentCount", 0))]
             print(f"{r['privacy']:8} {r['upload']:10} views {r['days'][day][0]:>7} likes {r['days'][day][1]:>5}  {k}")
         for gone in set(list(ids)[i:i + 50]) - {v["id"] for v in got}: print("::warning::no longer on YouTube:", ids[gone])

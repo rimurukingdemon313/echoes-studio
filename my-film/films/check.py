@@ -2,6 +2,7 @@
 import json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent; ROOT = HERE.parent; bad = []
+sys.path.insert(0, str(ROOT.parent / "studio")); from adapt import FAMILIES
 root = "".join(p.read_text() for p in (ROOT / "src").glob("*.tsx")); seen = set()
 for e in json.loads((HERE / "queue.json").read_text()):
     def no(why): bad.append(f"{e.get('slug')}: {why}")
@@ -13,6 +14,7 @@ for e in json.loads((HERE / "queue.json").read_text()):
         if f in e and not re.fullmatch(r"[A-Za-z0-9_-]+", e[f]): no(f"bad {f}")
     if e["kind"] not in ("film", "short"): no("kind must be film or short")
     if e["kind"] == "film" and "thumb" not in e: no("a film needs a thumb")
+    if e["kind"] == "short" and e.get("family") not in FAMILIES: no(f"family must be one of {FAMILIES}")
     if e["kind"] == "short" and e["frames"] > 1770: no("a short must be under 59 seconds")
     if e["kind"] == "short" and not 1 <= len(e.get("hook", "ok")) <= 24: no("the hook, the words on screen at the start, must be 1 to 24 letters")
     if "timer" in e and abs(e["frames"] / 30 / e.get("speed", 1) - e["timer"]) > 0.35: no("the countdown must match the length")
