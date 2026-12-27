@@ -1,0 +1,18 @@
+# By hand: how long people watch our videos, encrypted for whoever asks (READER: a base64 certificate; see studio/watched.py).
+name: watched
+on: {workflow_dispatch: {inputs: {reader: {required: true}}}}
+permissions: {contents: read}
+jobs:
+  watched:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      READER: ${{ inputs.reader }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q $(grep -E "numpy|pillow|soundfile" requirements.txt) && python studio/watched.py
