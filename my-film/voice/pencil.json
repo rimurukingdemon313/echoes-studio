@@ -1,1 +1,14 @@
-{"at": [3, 125, 260, 455, 545, 590, 755, 890, 950], "len": [120, 135, 195, 90, 45, 165, 135, 60, 165], "hide": [], "lines": [["In this pencil case, there is a war.", "excited dramatic trailer voice"], ["The pencil draws a castle. The eraser eats the castle.", "quick, proud, then mischievous"], ["The pencil draws a dragon! The eraser eats the dragon. And burps.", "thrilled, faster, then giggling at the burp"], ["So the pencil calls his big brother.", "sly, building tension"], ["The PEN.", "gigantic dramatic shout"], ["The eraser tries. And tries. And tries. He gets very small.", "amused, fast, then pity"], ["The pen laughs. Then the pen makes a mistake.", "roaring laugh, then sudden panic"], ["Um... help?", "tiny embarrassed voice"], ["Now they work together. Meet the boss: homework.", "excited team voice, then horror movie scream on homework"]]}
+{"at": [3, 110, 260, 425, 515, 545, 740, 875, 935],
+ "len": [105, 150, 165, 90, 30, 195, 135, 60, 150],
+ "hide": [],
+ "lines": [
+  ["In this pencil case, there is a war.", "excited dramatic trailer voice"],
+  ["The pencil draws a castle. The eraser eats the castle.", "quick, proud, then mischievous"],
+  ["The pencil draws a dragon! The eraser eats the dragon. And burps.", "thrilled, faster, then giggling at the burp"],
+  ["So the pencil calls his big brother.", "sly, building tension"],
+  ["The PEN.", "gigantic dramatic shout"],
+  ["The eraser tries. And tries. And tries. He gets very small.", "amused, fast, then pity"],
+  ["The pen laughs. Then the pen makes a mistake.", "roaring laugh, then sudden panic"],
+  ["Um... help?", "tiny embarrassed voice"],
+  ["Now they work together. Meet the boss: homework.", "excited team voice, then horror movie scream on homework"]
+]}

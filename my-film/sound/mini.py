@@ -12,7 +12,7 @@ class Story:
         self.s = [sum(self.j["len"][:i]) for i in range(len(self.j["len"]) + 1)]; song(self.s[-1]); say(name)
     def w(self, i, word, nth=0):
         q = [z for z in self.t["words"] if z[3] == i and plain(z[0]) == word][nth]; return self.j["at"][i] + (q[1] - self.t["lines"][i][0]) * 30
-    def end(self): save(self.name)
+    def end(self, tail=1.0): save(self.name, tail)
 
 
 def bars(a, b, chords, step, f):

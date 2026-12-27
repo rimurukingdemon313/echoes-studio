@@ -26,7 +26,7 @@ def pending():
 
 def voiced(e):
     """Nothing goes out without its narrator, or while the entry has a "hold" reason."""
-    return not e.get("hold") and (HERE.parent / "my-film/voice" / f"{e.get('voice')}.times.json").exists()
+    return not e.get("hold") and bool(e.get("silent") or (HERE.parent / "my-film/voice" / f"{e.get('voice')}.times.json").exists())
 
 
 GAP = {"film": 22.0, "short": 2.5}  # hours

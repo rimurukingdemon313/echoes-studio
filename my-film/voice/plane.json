@@ -1,1 +1,14 @@
-{"pad": {"6": [2, 16], "7": [4, 36]}, "lines": [["Every plane window has a tiny HOLE! WHY?!", "shocked, excited, straight to a friend"], ["This is Hank. Hank IS the hole.", "amused, proud introduction"], ["Outside it's minus FIFTY! And there's almost no AIR!", "dramatic, scared, fast"], ["The air inside pushes and PUSHES! So Hank lets a little bit through.", "straining, building, then cool relief"], ["Now the strong OUTSIDE window does all the work!", "triumphant, fast"], ["And Hank keeps the fog away, so you can see!", "cheerful, bouncy"], ["Nobody ever says thank you.", "tiny sad voice"], ["THANK YOU, HANK!", "huge happy crowd shout"]]}
+{"at": [3, 125, 230, 335, 470, 560, 647, 724],
+ "len": [120, 105, 105, 135, 90, 90, 75, 75],
+ "pad": {"6": [2, 16], "7": [4, 36]},
+ "hide": [],
+ "lines": [
+  ["Every plane window has a tiny HOLE! WHY?!", "shocked, excited, straight to a friend"],
+  ["This is Hank. Hank IS the hole.", "amused, proud introduction"],
+  ["Outside it's minus FIFTY! And there's almost no AIR!", "dramatic, scared, fast"],
+  ["The air inside pushes and PUSHES! So Hank lets a little bit through.", "straining, building, then cool relief"],
+  ["Now the strong OUTSIDE window does all the work!", "triumphant, fast"],
+  ["And Hank keeps the fog away, so you can see!", "cheerful, bouncy"],
+  ["Nobody ever says thank you.", "tiny sad voice"],
+  ["THANK YOU, HANK!", "huge happy crowd shout"]
+]}

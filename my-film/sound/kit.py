@@ -107,7 +107,7 @@ def say(film):
         y = y[:len(talk) - i]; talk[i:i + len(y)] += y
 
 
-def save(name):
+def save(name, tail=1.0):
     """A small room, an even level, the music under the narrator, then public/<name>.wav."""
     room = np.zeros_like(mix)
     for ms, g in ((23, .16), (37, .13), (61, .09), (89, .06)): n = int(SR * ms / 1000); room[n:] += mix[:-n, ::-1] * g
@@ -117,7 +117,8 @@ def save(name):
         y = talk[:n] / np.percentile(abs(talk[abs(talk) > 1e-3]), 99.5) * .8; w = SR // 4
         near = np.convolve((abs(y) > .03).astype(float)[::21], np.ones(w // 21) / (w // 21), "same"); near = np.interp(np.arange(n), np.arange(len(near)) * 21, np.minimum(1, near * 3))
         out = np.tanh(out * (.62 - .44 * near)[:, None] + y[:, None]) * .93
-    out[-SR:] *= np.linspace(1, 0, SR)[:, None]
+    q = int(SR * tail)  # seconds of fade at the end; short when the last sound is the joke
+    if q: out[-q:] *= np.linspace(1, 0, q)[:, None]
     path = pathlib.Path(__file__).resolve().parents[1] / "public" / f"{name}.wav"
     with wave.open(str(path), "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype("<i2").tobytes())

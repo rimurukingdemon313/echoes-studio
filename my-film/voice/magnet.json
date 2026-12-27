@@ -1,1 +1,14 @@
-{"pad": {"3": [2, 10], "6": [4, 16], "7": [4, 34]}, "lines": [["He LOVES her! But every time he gets close...", "excited, romantic, then worried"], ["BOING! She flies AWAY!", "shocked shouting, laughing"], ["He brings flowers! BOING! He sings! BOING! He runs! BOING!", "faster and faster, hysterical"], ["He gives up. He turns around.", "heartbroken, slow, quiet"], ["Wait. Why is he moving BACKWARDS?", "confused, suspicious, rising excitement"], ["Faster! FASTER!", "screaming with excitement"], ["CLICK!", "explosive joy"], ["He was just facing the wrong WAY!", "laughing out loud, delighted"]]}
+{"at": [3, 140, 215, 392, 485, 590, 649, 679],
+ "len": [135, 75, 180, 90, 105, 60, 30, 105],
+ "pad": {"3": [2, 10], "6": [4, 16], "7": [4, 34]},
+ "hide": [],
+ "lines": [
+  ["He LOVES her! But every time he gets close...", "excited, romantic, then worried"],
+  ["BOING! She flies AWAY!", "shocked shouting, laughing"],
+  ["He brings flowers! BOING! He sings! BOING! He runs! BOING!", "faster and faster, hysterical"],
+  ["He gives up. He turns around.", "heartbroken, slow, quiet"],
+  ["Wait. Why is he moving BACKWARDS?", "confused, suspicious, rising excitement"],
+  ["Faster! FASTER!", "screaming with excitement"],
+  ["CLICK!", "explosive joy"],
+  ["He was just facing the wrong WAY!", "laughing out loud, delighted"]
+]}

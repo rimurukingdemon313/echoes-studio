@@ -21,18 +21,18 @@ export const Defs: React.FC = () => (
   <defs>
     <Paper id="sheet" x="-3%" y="-12%" w="106%" h="124%" at={[-320, -260, 2700]} rim={2.4} near={[0, -3, 3, 0.55]} far={[0, -14, 22, 0.5]} />
     <Paper id="near" x="-3%" y="-12%" w="106%" h="124%" at={[-320, 200, 2700]} rim={3} near={[0, -4, 5, 0.5]} far={[0, -18, 28, 0.5]} blur={3.2} />
-    <Paper id="disc" x="-4%" y="-4%" w="108%" h="110%" at={[-320, -260, 2700]} rim={2.2} near={[3, 4, 3, 0.5]} far={[12, 18, 18, 0.42]} />
+    <Paper id="disc" x="-4%" y="-4%" w="108%" h="110%" at={[-320, -480, 2700]} rim={2.2} near={[3, 4, 3, 0.5]} far={[12, 18, 18, 0.42]} />
     <Paper id="cut" x="-35%" y="-35%" w="190%" h="210%" at={[-900, -560, 1800]} rim={2} near={[3, 4, 2.4, 0.55]} far={[13, 17, 13, 0.42]} />
   </defs>
 );
 /** `tall` is a 1080x1920 short: the same paper stage, seen through a taller window that follows the action. */
 export const View = createContext<{ tall: boolean; from?: number }>({ tall: false });
 /** The box every film is played in: textures loaded first, a lens on top, black bars. `cx` is what a short looks at. */
-export const Stage: React.FC<{ children: React.ReactNode; bars?: boolean; words?: React.ReactNode; cx?: number }> = ({ children, bars = true, words, cx = W / 2 }) => {
+export const Stage: React.FC<{ children: React.ReactNode; bars?: boolean; words?: React.ReactNode; cx?: number; cam?: number[] }> = ({ children, bars = true, words, cx = W / 2, cam = [1, 0, 0] }) => {
   const { tall } = useContext(View), full: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%" };
   return (<AbsoluteFill style={{ background: "#000" }}><Img src={staticFile("paper.jpg")} style={{ position: "absolute", width: 8, height: 8 }} />
-    <svg viewBox={tall ? `${cx - 400} -230 800 1422` : `0 0 ${W} ${H}`} style={full}><Defs />{children}</svg>
-    <div style={{ ...full, background: "radial-gradient(ellipse 74% 74% at 50% 46%, rgba(26,5,8,0) 52%, rgba(26,5,8,.6) 100%)" }} />
+    <svg viewBox={tall ? `${cx - 400} -230 800 1422` : `0 0 ${W} ${H}`} style={tall ? { ...full, filter: "saturate(1.22) contrast(1.06) brightness(1.05)" } : full}><Defs /><g transform={tall ? `translate(${cx + cam[1]} ${560 + cam[2]}) scale(${cam[0]}) translate(${-cx} -560)` : undefined}>{children}</g></svg>
+    <div style={{ ...full, background: `radial-gradient(ellipse 74% 74% at 50% 46%, rgba(26,5,8,0) 52%, rgba(26,5,8,${tall ? 0.34 : 0.6}) 100%)` }} />
     <Img src={staticFile("grain.png")} style={{ ...full, objectFit: "cover", mixBlendMode: "soft-light", opacity: 0.32 }} />
     <svg viewBox={tall ? "0 0 1080 1920" : `0 0 ${W} ${H}`} style={full}>{words}{bars && !tall && <><rect width={W} height={BAR} /><rect y={H - BAR} width={W} height={BAR} /></>}</svg></AbsoluteFill>);
 };
@@ -56,6 +56,8 @@ export const ridge = (seed: string, y: number, amp: number, step = 90, from = -2
   return Array.from({ length: n + 1 }, (_, i) => [from + i * step + (random(seed + "x" + i) - 0.5) * step * 0.35, y + Math.sin(i * 0.7 + random(seed) * 9) * amp * 0.6 + (random(seed + "y" + i) - 0.5) * amp]);
 };
 export const Cut: React.FC<{ children: React.ReactNode; t?: string }> = ({ children, t }) => <g transform={t} filter="url(#cut)">{children}</g>;
+/** Cut paper drawn in the coordinates of the whole stage: the grain of `Cut` ends at 900 across, this one covers everything. */
+export const Big: React.FC<{ children: React.ReactNode }> = ({ children }) => <g filter="url(#disc)">{children}</g>;
 
 // ---------- paper actors
 const R = 84, TORSO = 104, ARM = 170, LEG = 146;
@@ -174,12 +176,22 @@ export const lengthOf = (shots: Shot[]) => shots.reduce((a, s) => a + s[0], 0);
 export const Film: React.FC<{ shots: Shot[]; words?: Words[]; voice?: Voice; audio: string; over?: (f: number) => React.ReactNode }> = ({ shots, words = [], voice: v, audio, over }) => {
   const f = useCurrentFrame(); let at = 0, i = 0;
   while (i < shots.length - 1 && f >= at + shots[i][0]) at += shots[i++][0];
-  const Picture = shots[i][1];
-  return (<><Audio src={staticFile(`${audio}.wav`)} /><Stage cx={shots[i][2](f - at)} words={<>{words.map(([a, b, t]) => <Line key={a} f={f} a={a} b={b}>{t}</Line>)}{v && <Captions f={f} v={v} />}</>}><Picture f={f - at} />{over?.(f)}</Stage></>);
+  const Picture = shots[i][1], { tall } = useContext(View), g = f - at;
+  // every new picture, and every new sentence inside one, gets a quick push of the lens; between them it keeps creeping in and swaying
+  const said = v ? Math.max(0, ...v.at.filter((q, n) => q <= f && q > at + 8 && !v.hide.includes(n))) : 0, jab = (q: number, z: number) => z * Math.exp(-(f - q) * 0.22) * Math.cos((f - q) * 0.3);
+  const cam = tall ? [1.03 + Math.min(0.05, g * 0.0006) + jab(at, 0.09) + (said ? jab(said, 0.05) : 0), wave(f, 97) * 7, wave(f, 71) * 6] : undefined;
+  return (<><Audio src={staticFile(`${audio}.wav`)} /><Stage cam={cam} cx={shots[i][2](f - at)} words={<>{words.map(([a, b, t]) => <Line key={a} f={f} a={a} b={b}>{t}</Line>)}{v && <Captions f={f} v={v} />}</>}><Picture f={f - at} />{over?.(f)}</Stage></>);
 };
 /** The promise of a short, on a yellow strip, there from the very first frame: people decide in a second, often without sound. */
 const Hook: React.FC = () => {
-  const f = useCurrentFrame(), { id } = useVideoConfig(), t = (queue as { comp: string; hook?: string }[]).find((e) => e.comp === id)?.hook, out = clamp((f - 78) / 9);
+  const f = useCurrentFrame(), { id, durationInFrames: all } = useVideoConfig(), left = (queue as { comp: string; timer?: number }[]).find((e) => e.comp === id)?.timer;
+  if (left) { // a countdown that ends exactly when the short does
+    const s = left * (1 - f / all), n = Math.min(left, Math.ceil(s)), beat = Math.max(0, 1 - (n - s) * 5) * (f > 4 ? 1 : 0), hot = n <= 5;
+    return (<AbsoluteFill><svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}><g transform={`translate(540 178) rotate(${-2 + beat * 2}) scale(${1 + beat * (hot ? 0.22 : 0.1)})`}>
+      <Cut><path d="M-212 -92L-60 -99L90 -90L208 -97L216 30L206 92L70 97L-90 90L-216 96Z" fill={hot ? "#FF2E4C" : "#FFD23F"} /></Cut>
+      <text y={57} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={168} fill={hot ? "#fff" : "#2A0F0C"}>{`0:${String(n).padStart(2, "0")}`}</text></g></svg></AbsoluteFill>);
+  }
+  const t = (queue as { comp: string; hook?: string }[]).find((e) => e.comp === id)?.hook, out = clamp((f - 78) / 9);
   if (!t || out >= 1) return null;
   const z = Math.min(118, 940 / (t.length * 0.52)), w = Math.min(1040, t.length * z * 0.52 + 90), h = z * 0.7;
   return (<AbsoluteFill><svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}><g transform={`translate(540 ${168 - out * 420}) rotate(${-2 + out * 8}) scale(${1 + 0.05 * Math.max(0, 1 - f / 8)})`}>

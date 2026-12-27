@@ -1,1 +1,14 @@
-{"at": [3, 170, 245, 380, 425, 590, 650, 830, 950], "len": [165, 75, 135, 45, 165, 60, 180, 120, 135], "hide": [], "lines": [["This ghost has lived alone for 300 years. It's perfect.", "cheerful, fast, delighted storyteller"], ["Then somebody buys the house.", "shocked, sudden dread"], ["At three in the morning, he hears a terrible scream.", "breathless scary whisper, building"], ["It's a baby.", "horrified shout"], ["Every night! He can't sleep! So he goes in, and he says: BOO!", "exhausted, furious, very fast, then a giant BOO"], ["The baby laughs.", "amazed, laughing"], ["Boo? More laughing. Boo! And then... the baby sleeps.", "playful and bouncy, then a tiny whisper"], ["Now he works every night. Best babysitter in town.", "proud, excited"], ["He costs nothing. He IS nothing.", "cheeky, laughing out loud"]]}
+{"at": [3, 140, 230, 335, 380, 545, 590, 770, 875],
+ "len": [135, 90, 105, 45, 165, 45, 180, 105, 135],
+ "hide": [],
+ "lines": [
+  ["This ghost has lived alone for 300 years. It's perfect.", "cheerful, fast, delighted storyteller"],
+  ["Then somebody buys the house.", "shocked, sudden dread"],
+  ["At three in the morning, he hears a terrible scream.", "breathless scary whisper, building"],
+  ["It's a baby.", "horrified shout"],
+  ["Every night! He can't sleep! So he goes in, and he says: BOO!", "exhausted, furious, very fast, then a giant BOO"],
+  ["The baby laughs.", "amazed, laughing"],
+  ["Boo? More laughing. Boo! And then... the baby sleeps.", "playful and bouncy, then a tiny whisper"],
+  ["Now he works every night. Best babysitter in town.", "proud, excited"],
+  ["He costs nothing. He IS nothing.", "cheeky, laughing out loud"]
+]}

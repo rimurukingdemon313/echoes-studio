@@ -1,1 +1,14 @@
-{"at": [3, 185, 335, 470, 515, 680, 830, 905, 1025], "len": [180, 150, 135, 45, 165, 150, 75, 120, 60], "hide": [], "lines": [["1807. Napoleon has beaten everybody. So he wants to relax.", "excited epic history voice, fast"], ["Let's hunt some rabbits! His friend collects hundreds of them.", "cheerful, bouncing"], ["The cages open. The rabbits see Napoleon. And they run!", "excited countdown, building to a shout"], ["At him.", "flat, shocked"], ["They're not wild rabbits. They're farm rabbits. They think he's bringing dinner!", "laughing, explaining very quickly"], ["They climb his legs! They climb his coat! The emperor runs to his carriage!", "breathless, screaming with excitement"], ["And the rabbits get in.", "horrified whisper, then laughing"], ["That's how one general told the story. Napoleon never talked about it.", "sly, amused, quick"], ["I wonder why.", "very dry"]]}
+{"at": [3, 155, 260, 395, 425, 560, 695, 755, 860],
+ "len": [150, 105, 135, 30, 135, 135, 60, 105, 60],
+ "hide": [],
+ "lines": [
+  ["1807. Napoleon has beaten everybody. So he wants to relax.", "excited epic history voice, fast"],
+  ["Let's hunt some rabbits! His friend collects hundreds of them.", "cheerful, bouncing"],
+  ["The cages open. The rabbits see Napoleon. And they run!", "excited countdown, building to a shout"],
+  ["At him.", "flat, shocked"],
+  ["They're not wild rabbits. They're farm rabbits. They think he's bringing dinner!", "laughing, explaining very quickly"],
+  ["They climb his legs! They climb his coat! The emperor runs to his carriage!", "breathless, screaming with excitement"],
+  ["And the rabbits get in.", "horrified whisper, then laughing"],
+  ["That's how one general told the story. Napoleon never talked about it.", "sly, amused, quick"],
+  ["I wonder why.", "very dry"]
+]}

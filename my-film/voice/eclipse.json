@@ -1,1 +1,16 @@
-{"pad": {"4": [2, 12], "7": [4, 20], "9": [4, 36]}, "lines": [["The Moon is in LOVE... with the SUN!", "bursting with a secret, thrilled gossip"], ["One problem. When she wakes up, he goes to SLEEP!", "dramatic, funny despair"], ["He waves! Too late.", "hopeful, then crushed"], ["He writes her a letter! It BURNS!", "excited, then shocked yell"], ["So he runs! Faster! FASTER! Around the whole EARTH!", "sports commentator, breathless, building"], ["A hundred days! Two hundred!", "exhausted but stubborn, fast"], ["And then... one day...", "slow, tender whisper"], ["They KISS!", "screaming with joy"], ["And the whole world goes dark, and looks up.", "amazed, soft, touched"], ["Down here, we call it... an ECLIPSE!", "warm, proud, smiling"]]}
+{"at": [3, 110, 230, 305, 377, 485, 575, 634, 695, 799],
+ "len": [105, 120, 75, 75, 105, 90, 60, 60, 105, 120],
+ "pad": {"4": [2, 12], "7": [4, 20], "9": [4, 36]},
+ "hide": [],
+ "lines": [
+  ["The Moon is in LOVE... with the SUN!", "bursting with a secret, thrilled gossip"],
+  ["One problem. When she wakes up, he goes to SLEEP!", "dramatic, funny despair"],
+  ["He waves! Too late.", "hopeful, then crushed"],
+  ["He writes her a letter! It BURNS!", "excited, then shocked yell"],
+  ["So he runs! Faster! FASTER! Around the whole EARTH!", "sports commentator, breathless, building"],
+  ["A hundred days! Two hundred!", "exhausted but stubborn, fast"],
+  ["And then... one day...", "slow, tender whisper"],
+  ["They KISS!", "screaming with joy"],
+  ["And the whole world goes dark, and looks up.", "amazed, soft, touched"],
+  ["Down here, we call it... an ECLIPSE!", "warm, proud, smiling"]
+]}

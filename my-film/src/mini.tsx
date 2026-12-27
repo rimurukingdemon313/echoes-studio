@@ -5,7 +5,7 @@ import { FPS, P, mix, wave } from "./kit";
 import { Cut, Film, PAPER, Shot, voice } from "./paper";
 import { Face } from "./Minis";
 
-export type At = { f: number; n: number; c: (word: string, nth?: number) => number };
+export type At = { f: number; n: number; c: (word: string, nth?: number) => number; say: number };
 export type Picture = (a: At) => React.ReactNode;
 type Script = { at: number[]; len?: number[]; hide?: number[] };
 type Times = { lines: number[][]; words: (string | number)[][] };
@@ -16,7 +16,9 @@ export const build = (name: string, s: Script, t: Times, pictures: Picture[], cx
   const shots: Shot[] = pictures.map((Pic, i) => {
     const from = start, n = s.len![i]; start += n;
     const c = (w: string, nth = 0) => { const q = t.words.filter((z) => z[3] === i && plain(String(z[0])) === w)[nth]; if (!q) throw new Error(`${name}: line ${i} has no word "${w}" number ${nth}`); return Math.round(s.at[i] - from + (Number(q[1]) - t.lines[i][0]) * FPS); };
-    return [n, ({ f }: { f: number }) => <>{Pic({ f, n, c })}</>, cx[i] ?? (() => 960)];
+    // how far a mouth is open for the word being said, for characters who tell their own story
+    const lips = (f: number) => { const now = (f + from - s.at[i]) / FPS + t.lines[i][0], q = t.words.find((z) => z[3] === i && now >= Number(z[1]) - 0.02 && now < Number(z[2])); return q ? 0.25 + 0.75 * Math.abs(Math.sin(((now - Number(q[1])) * FPS * Math.PI) / 5 + 0.6)) : 0; };
+    return [n, ({ f }: { f: number }) => <>{Pic({ f, n, c, say: lips(f) })}</>, cx[i] ?? (() => 960)];
   });
   return { shots, frames: start, name, el: <Film shots={shots} audio={name} voice={voice(s, t)} /> };
 };

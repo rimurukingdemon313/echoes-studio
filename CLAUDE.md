@@ -85,5 +85,12 @@ It only shows what winners share, not what guarantees a win, so check it against
 - **Titles of 5 to 8 words that open a question:** "Why ...", "X vs. Y", "He caught a spider. Then its dad showed up".
 - **End on the last joke** so that it loops. No title card, no goodbye.
 - **Space them out, to be safe.** Of our first six shorts, the last two of a burst of nine uploads got 1 or 2 views while the others got hundreds. Too few to know why.
+- **The character talks to you.** First person, a huge face, and an excited voice: every line of a voice script gets a feeling such as
+  "screaming with joy" or "horrified whisper", never "calm". Let the feelings jump from line to line.
+- **Something on screen counts.** A countdown (`timer` in the queue), an aura meter, "DAY 3", "FLOOR -7". People stay to see it end.
+- **Three shapes that work** (looked up on 27 December 2026 at the owner's request; 26 and 35 million views each for the two examples):
+  a real odd fact with an invented hero and a rival (REDSHIP; the description says exactly which part is real);
+  a small poor hero who gives something away and gets it back (COIN); a loop without a single word (FALL, ZOOM: `"silent": true`).
+- **Old tales are free.** Greek myths, fables and fairy tales belong to everybody (HORSE, MIDAS, MEDUSA). Tell them our way, with our twist.
 - Never copy another channel's story, words or characters. Learn the shape, tell our own.
 - Never buy views, likes or comments, and never use misleading titles: YouTube removes channels for it.

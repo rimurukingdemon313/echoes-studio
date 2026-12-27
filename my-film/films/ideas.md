@@ -32,3 +32,18 @@ Mini stories of 27 December (made, do not repeat them): DINO, CATCOURT, PARROT, 
 Written, waiting in films/next/ (move a few to voice/ after 08:00 UTC, when the voice quota is new, then draw them): MARATHON (a film, St Louis 1904: https://www.olympics.com/ioc/news/the-strange-case-of-the-st-louis-1904-marathon , https://www.smithsonianmag.com/history/the-1904-olympic-marathon-may-have-been-the-strangest-ever-14910747/ , https://www.olympedia.org/results/56131); WOJTEK (true: https://en.wikipedia.org/wiki/Wojtek_(bear) , https://culture.pl/en/article/one-photo-one-story-wojtek-the-soldier-bear); invented, 15 to 25 seconds, record these first, in this order: SNOWMAN, CHIP, BATTERY, ROBOTVAC, TOAST, THIEF, VOLCANO, UMBRELLA, MOLES, CART; longer, shorten before recording: ELEVATOR, KING.
 
 How a mini is made: write voice/<name>.json, let the voice workflow record it, run `python3 films/layout.py <name>` (one picture per spoken line), draw the pictures with `build` from src/mini.tsx, score it with `Story` from sound/mini.py, look at it, queue it.
+
+Made on the morning of 27 December: FALL, ZOOM (no words); CHIP, AURA, BATTERY, TOAST (the character talks); COIN, SNOWMAN (warm);
+THIEF, ROBOTVAC, VOLCANO (invented comedy); REDSHIP (real fact, invented captain); HORSE, MIDAS, MEDUSA (Greek legends).
+
+Next, in the same shapes: PLANE (why aeroplane windows have a tiny hole; it balances the pressure and stops fog:
+https://www.mentalfloss.com/transportation/planes-airports/why-airplane-windows-have-tiny-holes ), ICARUS, CYCLOPS ("my name is Nobody"),
+HARE (the rematch), PIGS (the wolf's side), EGG (falls from the fridge door), LIFT (a silent loop: every floor another world gets in),
+SHADOW (a boy's shadow is braver than he is), AURA 2 (the aura king meets a toddler).
+
+Love stories (the owner asked for them on 27 December): ECLIPSE (the Moon loves the Sun), MAGNET (he was facing the wrong way), and later
+LEFT SHOE (lost his partner), CLOUD AND CACTUS (she can only cry on him), KEY (tries every lock in town).
+
+Block-game stories (the owner asked for them on 27 December; our own cube world and characters, never another game's name, logo or figures):
+TOWER (the noob and the hundred levels), NPC (one sentence for ten years), BOSS (the final boss has a daughter), LAVA (no words: the lava only
+wants to give his hat back). Next: TYCOON (one lemon), BLOCK LOVE (she is a cube, he is a ball), GLITCH (stuck in a wall), LAST PLAYER (the server closes).

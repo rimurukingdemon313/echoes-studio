@@ -1,1 +1,13 @@
-{"at": [3, 275, 395, 560, 635, 725, 860, 1055], "len": [270, 120, 165, 75, 90, 135, 195, 120], "hide": [], "lines": [["In the 1960s, the CIA has a brilliant idea. A spy... who is a cat!", "bursting with excitement, straight to a friend, laughing"], ["Nobody looks at a cat. So they give her a hidden microphone.", "sneaky, fast, delighted whisper"], ["The plan: walk over there. Sit down. Listen to the bad guys.", "thrilled secret mission voice, quick"], ["The cat's plan: no.", "deadpan, trying not to laugh"], ["Look, a bird! Look, a box! Look, lunch!", "super excited, distracted, very quick"], ["It takes years. It costs millions of dollars.", "outraged, painful, almost shouting"], ["And then the experts write a secret report. It says, basically: this is a cat.", "official voice that cracks up into real laughter"], ["Mission over. The cat won.", "triumphant shout"]]}
+{"at": [3, 230, 350, 485, 560, 665, 800, 1025],
+ "len": [225, 120, 135, 75, 105, 135, 225, 90],
+ "hide": [],
+ "lines": [
+  ["In the 1960s, the CIA has a brilliant idea. A spy... who is a cat!", "bursting with excitement, straight to a friend, laughing"],
+  ["Nobody looks at a cat. So they give her a hidden microphone.", "sneaky, fast, delighted whisper"],
+  ["The plan: walk over there. Sit down. Listen to the bad guys.", "thrilled secret mission voice, quick"],
+  ["The cat's plan: no.", "deadpan, trying not to laugh"],
+  ["Look, a bird! Look, a box! Look, lunch!", "super excited, distracted, very quick"],
+  ["It takes years. It costs millions of dollars.", "outraged, painful, almost shouting"],
+  ["And then the experts write a secret report. It says, basically: this is a cat.", "official voice that cracks up into real laughter"],
+  ["Mission over. The cat won.", "triumphant shout"]
+]}
