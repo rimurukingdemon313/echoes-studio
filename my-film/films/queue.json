@@ -223,6 +223,30 @@
   "ok": "27 Dec 2026"
  },
  {
+  "slug": "door-short",
+  "comp": "Door-short",
+  "kind": "short",
+  "frames": 690,
+  "start": 0,
+  "audio": "door",
+  "voice": "door",
+  "speed": 1.1,
+  "hook": "Do NOT open it",
+  "title": "He opened a door and saw... himself 🚪 #animation",
+  "description": "Not a true story. Probably. A door in the middle of nowhere, and a boy on the other side of it.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #paradox #loop #funny #animation",
+  "tags": [
+   "door",
+   "infinite",
+   "paradox",
+   "blocky world",
+   "gaming animation",
+   "paper animation",
+   "story",
+   "shorts"
+  ],
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "brother-short",
   "comp": "Brother-short",
   "kind": "short",
@@ -270,6 +294,30 @@
    "shorts"
   ],
   "hook": "One is NOT a cat",
+  "ok": "27 Dec 2026"
+ },
+ {
+  "slug": "lag-short",
+  "comp": "Lag-short",
+  "kind": "short",
+  "frames": 855,
+  "start": 0,
+  "audio": "lag",
+  "voice": "lag",
+  "speed": 1.2,
+  "hook": "WORST internet ever",
+  "title": "His lag is so bad he can't die 📶 #gaming",
+  "description": "Not a true story. Probably. He jumps on Monday. He lands on Wednesday.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #gaming #lag #funny #animation",
+  "tags": [
+   "lag",
+   "wifi",
+   "gaming",
+   "ninja",
+   "blocky world",
+   "paper animation",
+   "story",
+   "shorts"
+  ],
   "ok": "27 Dec 2026"
  },
  {
@@ -342,6 +390,30 @@
    "funny animation",
    "paper animation",
    "anime",
+   "shorts"
+  ],
+  "ok": "27 Dec 2026"
+ },
+ {
+  "slug": "round-short",
+  "comp": "Round-short",
+  "kind": "short",
+  "frames": 795,
+  "start": 0,
+  "audio": "round",
+  "voice": "round",
+  "speed": 1.15,
+  "hook": "Round is ILLEGAL",
+  "title": "The king banned everything ROUND 👑 #animation",
+  "description": "Not a true story. Probably. A square world, a thousand balls and one royal secret.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #king #gaming #funny #animation",
+  "tags": [
+   "square world",
+   "king",
+   "ball",
+   "blocky world",
+   "gaming animation",
+   "paper animation",
+   "story",
    "shorts"
   ],
   "ok": "27 Dec 2026"

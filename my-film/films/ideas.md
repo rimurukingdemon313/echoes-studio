@@ -59,3 +59,5 @@ does not go bad, why cats land on their feet, how fast lightning is, why wombats
 - [x] BROTHER: what breaks him, he becomes
 - [x] EARTH: strongest against strongest, and the fridge
 - [ ] FOLD part 2: who is folding his world
+- [x] LOOPS: deep, cats, sheep, smiles, waves, wheel
+- [x] ROUND, LAG, DOOR: square world, after BLOCKS passed 1,100 views

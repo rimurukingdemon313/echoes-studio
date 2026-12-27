@@ -1,36 +1,13 @@
-{
+{"at": [3, 140, 200, 260, 425, 605, 680, 785],
+ "len": [135, 60, 60, 165, 180, 75, 105, 75],
+ "hide": [],
  "lines": [
-  [
-   "This boy has the WORST internet in the game.",
-   "fast, gossiping, already laughing"
-  ],
-  [
-   "He jumps on Monday.",
-   "normal, cheerful"
-  ],
-  [
-   "He lands on Wednesday.",
-   "deadpan, dry"
-  ],
-  [
-   "The ninjas attack! They hit... nothing. He isn't there yet!",
-   "excited, then confused, then delighted"
-  ],
-  [
-   "The dragon breathes fire! He walks through it. Slowly.",
-   "big and epic, then very calm"
-  ],
-  [
-   "He is unbeatable!",
-   "shouting, thrilled"
-  ],
-  [
-   "Then his mom fixes the Wi-Fi.",
-   "suddenly quiet, nervous"
-  ],
-  [
-   "Oh no.",
-   "tiny scared whisper"
-  ]
- ]
-}
+  ["This boy has the WORST internet in the game.", "fast, gossiping, already laughing"],
+  ["He jumps on Monday.", "normal, cheerful"],
+  ["He lands on Wednesday.", "deadpan, dry"],
+  ["The ninjas attack! They hit... nothing. He isn't there yet!", "excited, then confused, then delighted"],
+  ["The dragon breathes fire! He walks through it. Slowly.", "big and epic, then very calm"],
+  ["He is unbeatable!", "shouting, thrilled"],
+  ["Then his mom fixes the Wi-Fi.", "suddenly quiet, nervous"],
+  ["Oh no.", "tiny scared whisper"]
+]}
