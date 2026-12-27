@@ -1,5 +1,7 @@
 {"at": [3, 110, 170, 260, 350, 440, 560, 590, 680, 785, 860, 920],
  "len": [105, 60, 90, 90, 90, 120, 30, 90, 105, 75, 60, 150],
+ "speaker": "Algenib",
+ "tone": "Read this like an epic fight announcer with a deep voice. Tense, then enormous, then completely flat for the joke at the end",
  "hide": [],
  "lines": [
   ["The two strongest men alive hate each other.", "low, tense, slow"],

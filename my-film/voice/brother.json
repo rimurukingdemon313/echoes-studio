@@ -1,5 +1,7 @@
 {"at": [3, 140, 260, 365, 455, 560, 650, 740, 845, 935, 980, 1070, 1160],
  "len": [135, 120, 105, 90, 105, 90, 90, 105, 90, 45, 90, 90, 195],
+ "speaker": "Algenib",
+ "tone": "Read this like the deep, gravelly narrator of an epic film trailer. Slow and quiet at first, then huge. Leave silence before the big words",
  "hide": [],
  "lines": [
   ["Every year... the monster eats one child.", "very low, slow and grim, almost a whisper"],
