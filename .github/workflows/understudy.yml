@@ -15,7 +15,7 @@ jobs:
         with: {ref: main}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: bash studio/get.sh ffmpeg
       - run: |
           [[ "$NAME" =~ ^(next/)?[a-z0-9-]+$ ]] || exit 1; n=${NAME#next/}; f=my-film/voice/$n.json; [ "$n" = "$NAME" ] || f=my-film/films/next/$n.json
           mkdir out; python my-film/voice/imitate.py "$f" /tmp/x.wav 2>&1 | grep -E "^line|Error|too few" | tee out/log.txt

@@ -22,7 +22,7 @@ jobs:
         with: {python-version: "3.13"}
       - if: env.YT_REFRESH_TOKEN != ''
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core >/dev/null
+          bash studio/get.sh fonts-dejavu-core
           pip install -q $(grep -E "numpy|pillow|soundfile" requirements.txt)
           python studio/upload.py thumbs
           python studio/upload.py sync

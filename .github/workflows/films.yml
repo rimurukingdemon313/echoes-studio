@@ -44,8 +44,8 @@ jobs:
         with: {ref: "${{ needs.plan.outputs.sha }}"}
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm, cache-dependency-path: my-film/package-lock.json}
-      - run: npm ci --no-audit --no-fund && npx remotion browser ensure && pip install -q numpy
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; python3 "sound/$AUDIO.py" && mkdir -p out
+      - run: for i in 1 2 3; do timeout 150 npm ci --no-audit --no-fund && timeout 120 npx remotion browser ensure && timeout 90 pip install -q numpy && exit 0; done; exit 1
+      - run: bash ../studio/get.sh ffmpeg && python3 "sound/$AUDIO.py" && mkdir -p out
       - run: npx remotion render src/index.ts "$COMP" "out/part-$I.mp4" --frames=$((N * I / PARTS))-$((N * (I + 1) / PARTS - 1)) --muted --crf=17 --concurrency=4 --log=error
       - if: matrix.part == 0
         run: cp "public/$AUDIO.wav" out/audio.wav; if [ -n "$THUMB" ]; then npx remotion still src/index.ts "$THUMB" out/thumb.jpg --image-format=jpeg --jpeg-quality=92 --log=error; fi
@@ -74,7 +74,7 @@ jobs:
         with: {path: out, merge-multiple: true}
       - name: Put it together and check it
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          bash studio/get.sh ffmpeg
           cd out && for i in $(seq 0 $((PARTS - 1))); do echo "file part-$i.mp4"; done > list.txt
           L=$(python3 -c "print(round($N / 30 / $SPEED, 3))")
           # the picture runs at SPEED by its timestamps alone, with every frame kept; the voice keeps its pitch
