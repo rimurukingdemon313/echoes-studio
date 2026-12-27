@@ -382,6 +382,30 @@
   "family": "puzzle"
  },
  {
+  "slug": "half-short",
+  "comp": "Half-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 420,
+  "start": 0,
+  "audio": "half",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Will he find his other half? 💔 #love",
+  "description": "Not a true story. Probably. Half a heart, three wrong answers, and one very confusing moment.\n\nPaper world and music made in code, with AI help.\n\n#shorts #love #cute #wholesome #animation",
+  "tags": [
+   "love story",
+   "half heart",
+   "cute",
+   "wholesome",
+   "soulmate",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "He needs his other HALF",
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "tower-short",
   "comp": "Tower-short",
   "kind": "short",
@@ -457,6 +481,30 @@
   ],
   "ok": "27 Dec 2026",
   "family": "epic"
+ },
+ {
+  "slug": "tug-short",
+  "comp": "Tug-short",
+  "kind": "short",
+  "family": "epic",
+  "frames": 390,
+  "start": 0,
+  "audio": "tug",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Ant vs. Elephant. Who wins? 🐜🐘 #funny",
+  "description": "Not a true story. Probably. The strongest ant in the world. He really believes it.\n\nPaper world and music made in code, with AI help.\n\n#shorts #ant #elephant #funny #animation",
+  "tags": [
+   "ant",
+   "elephant",
+   "tug of war",
+   "strongest",
+   "funny animals",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Ant vs. Elephant. Bet?",
+  "ok": "27 Dec 2026"
  },
  {
   "slug": "round-short",
@@ -535,6 +583,30 @@
   "family": "puzzle"
  },
  {
+  "slug": "scare-short",
+  "comp": "Scare-short",
+  "kind": "short",
+  "family": "comedy",
+  "frames": 400,
+  "start": 0,
+  "audio": "scare",
+  "silent": true,
+  "speed": 1.0,
+  "title": "What is the DRAGON scared of? 🐲 #funny",
+  "description": "Not a true story. Probably. Everybody is scared of somebody. The last one is the best.\n\nPaper world and music made in code, with AI help.\n\n#shorts #dragon #funny #loop #animation",
+  "tags": [
+   "dragon",
+   "mouse",
+   "funny animals",
+   "loop",
+   "who is stronger",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Who scares the DRAGON?",
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "chase-short",
   "comp": "Chase-short",
   "kind": "short",
@@ -610,6 +682,30 @@
   "hook": "One of them says NO",
   "ok": "27 Dec 2026",
   "family": "loop"
+ },
+ {
+  "slug": "boulder-short",
+  "comp": "Boulder-short",
+  "kind": "short",
+  "family": "myth",
+  "frames": 360,
+  "start": 0,
+  "audio": "boulder",
+  "silent": true,
+  "speed": 1.0,
+  "title": "He pushes it FOREVER. Watch the rock 🪨 #loop",
+  "description": "Not a true story. Probably. Sisyphus has one job. The rock has other plans.\n\nPaper world and music made in code, with AI help.\n\n#shorts #mythology #sisyphus #loop #animation",
+  "tags": [
+   "sisyphus",
+   "greek mythology",
+   "loop",
+   "funny animation",
+   "rock",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Do NOT let it go...",
+  "ok": "27 Dec 2026"
  },
  {
   "slug": "ropes-short",
