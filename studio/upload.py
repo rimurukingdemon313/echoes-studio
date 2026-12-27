@@ -185,6 +185,10 @@ def stats():
             print(f"{r['privacy']:8} {r['upload']:10} views {r['days'][day][0]:>7} likes {r['days'][day][1]:>5}  {k}")
         for gone in set(list(ids)[i:i + 50]) - {v["id"] for v in got}: print("::warning::no longer on YouTube:", ids[gone])
     path.write_text(json.dumps(old, ensure_ascii=False, indent=1) + "\n"); q.save(s)
+    # subscribers, views and videos of the whole channel, day by day: shows when the owner can apply for the Partner Program
+    n = json.loads(call("GET", f"{API}/youtube/v3/channels?part=statistics&mine=true", headers=auth)[2])["items"][0]["statistics"]; path = q.HERE / "channel.json"
+    c = json.loads(path.read_text()) if path.exists() else {}; c[day] = {k: int(n.get(k, 0)) for k in ("subscriberCount", "viewCount", "videoCount")}
+    path.write_text(json.dumps(c, indent=1) + "\n"); print("CHANNEL TODAY", c[day])
 
 
 if __name__ == "__main__":

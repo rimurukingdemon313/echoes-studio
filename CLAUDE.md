@@ -142,6 +142,10 @@ They asked for ten uploads a day without a stop, every kind of story, everything
   a background, a kind of story, a title shape or a way of telling (narrated, silent, counting, countdown). `Backlight` already draws one of six
   backgrounds for each short. Look at the next twenty together on the sheets of `my-film/sweep.mjs` and swap until they look like twenty ideas.
 - Music is ours, made in `sound/`. Never use a known song, a known character or a game's name or logo: a copyright strike can end the channel.
+- **Tell the owner on their phone** (the PushNotification tool, one short line in simple Iraqi Arabic, and the steps in the chat), once per matter, only when
+  they must act: the YouTube connection was refused; a video was removed or rejected (`stats` warns); the channel can apply for the Partner
+  Program (`studio/channel.json`, checked against YouTube's current rules); nothing went out for two days and it cannot be repaired here.
+  Strikes and YouTube's letters cannot be seen through the API; they reach the owner by e-mail and in YouTube Studio.
 - Still never without the owner: spending money, changing `PRIVACY`, other repositories, buying views.
 
 ### On a new machine
