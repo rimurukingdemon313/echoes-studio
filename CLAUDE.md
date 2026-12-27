@@ -130,6 +130,14 @@ Other tricks worth using: the question is on screen from the first frame; the la
 the second time; an ending that turns the story round. What we never do: bought or fake views, bots, sub4sub, begging for likes, a title the video does not keep.
 YouTube removes channels for that, and the owner would lose everything.
 
+## Ready for the Partner Program review
+
+Channels made with AI help are sometimes refused at first for "reused" or "inauthentic" content, and some win the appeal. Our answer is that everything here is drawn,
+scored and written for this channel, and this repository proves it: one source file per story, one score per story, the review sheets, the dated commits. So: keep
+every story's own source and score, never reuse a finished video, never describe a film as made without AI, and keep the kinds, worlds, openings and endings visibly different.
+When the channel comes near the threshold, prepare for the owner: a short making-of video (drawing, frame, finished film), a list of ten very different videos, and the text of an
+appeal in simple English. Tell the owner through the phone alert when it is time to apply; only the owner can apply or appeal.
+
 ## When one short takes off
 
 "Takes off" means at least five times the middle views of the shorts that are equally old. Then, the same day:
