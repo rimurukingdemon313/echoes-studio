@@ -265,6 +265,38 @@
    "id": "Yang ASLI yang mana? 👥",
    "fr": "Qui est le VRAI ? 👥",
    "de": "Wer ist der ECHTE? 👥"
+  },
+  "punch-short": {
+   "es": "Golpeó DEMASIADO fuerte 🌍👊",
+   "pt": "Ele socou forte DEMAIS 🌍👊",
+   "hi": "उसने बहुत ज़ोर से मुक्का मारा 🌍👊",
+   "id": "Pukulannya TERLALU keras 🌍👊",
+   "fr": "Il a frappé TROP fort 🌍👊",
+   "de": "Er schlug ZU fest zu 🌍👊"
+  },
+  "light-short": {
+   "es": "Solo la ve UN segundo 💔",
+   "pt": "Ele só a vê por UM segundo 💔",
+   "hi": "वह उसे सिर्फ़ एक सेकंड देख पाता है 💔",
+   "id": "Dia hanya melihatnya SATU detik 💔",
+   "fr": "Il ne la voit qu'UNE seconde 💔",
+   "de": "Er sieht sie nur EINE Sekunde 💔"
+  },
+  "stone-short": {
+   "es": "NADIE puede sacarla ⚔️",
+   "pt": "NINGUÉM consegue tirar ⚔️",
+   "hi": "इसे कोई नहीं निकाल सकता ⚔️",
+   "id": "TIDAK ADA yang bisa mencabutnya ⚔️",
+   "fr": "PERSONNE ne peut la sortir ⚔️",
+   "de": "NIEMAND kann es herausziehen ⚔️"
+  },
+  "shade-short": {
+   "es": "¿Qué sombra MIENTE? 👤",
+   "pt": "Qual sombra está MENTINDO? 👤",
+   "hi": "कौन सी परछाई झूठ बोल रही है? 👤",
+   "id": "Bayangan mana yang BOHONG? 👤",
+   "fr": "Quelle ombre MENT ? 👤",
+   "de": "Welcher Schatten LÜGT? 👤"
   }
  },
  "egg": {

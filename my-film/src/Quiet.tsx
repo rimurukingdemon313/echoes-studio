@@ -8,7 +8,7 @@ import { Pow } from "./Blocks2";
 import { Sky, ease, one, w } from "./Loops";
 
 const span = (f: number, a: number, b: number) => clamp((f - a) / (b - a));
-const Heart: React.FC<{ x: number; y: number; s: number; c?: string; r?: number; o?: number }> = ({ x, y, s, c = "#FF5A78", r = 0, o = 1 }) => <path transform={`translate(${x} ${y}) rotate(${r}) scale(${Math.max(0.001, s)})`} opacity={o} d="M0 46C-70 0 -62 -52 -28 -52Q-6 -52 0 -28Q6 -52 28 -52C62 -52 70 0 0 46Z" fill={c} />;
+export const Heart: React.FC<{ x: number; y: number; s: number; c?: string; r?: number; o?: number }> = ({ x, y, s, c = "#FF5A78", r = 0, o = 1 }) => <path transform={`translate(${x} ${y}) rotate(${r}) scale(${Math.max(0.001, s)})`} opacity={o} d="M0 46C-70 0 -62 -52 -28 -52Q-6 -52 0 -28Q6 -52 28 -52C62 -52 70 0 0 46Z" fill={c} />;
 const Legs: React.FC<{ f: number; go: number; c: string; x?: number; y?: number; gap?: number }> = ({ f, go, c, x = 0, y = 0, gap = 44 }) => <g>{[-1, 1].map((d) => { const a = Math.sin(f / 2.4 + (d > 0 ? Math.PI : 0)) * 26 * go; return <path key={d} d={`M${x + d * gap / 2} ${y - 6}L${x + d * gap / 2 + a} ${y + 54 - Math.abs(a) * 0.3}h20`} stroke={c} strokeWidth={15} fill="none" strokeLinecap="round" strokeLinejoin="round" />; })}</g>;
 
 // ---------- 1. HALF: half a heart looks for the other half

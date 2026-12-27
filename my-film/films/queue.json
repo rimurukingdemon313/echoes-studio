@@ -383,6 +383,31 @@
   "egg": 0
  },
  {
+  "slug": "punch-short",
+  "comp": "Punch-short",
+  "kind": "short",
+  "family": "epic",
+  "frames": 360,
+  "start": 0,
+  "audio": "punch",
+  "silent": true,
+  "speed": 1.0,
+  "title": "He punched TOO hard 🌍👊 #animation",
+  "description": "Not a true story. Probably. One punch. One very round planet.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #anime #hero #funny #animation",
+  "tags": [
+   "one punch",
+   "hero",
+   "power",
+   "funny animation",
+   "loop",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "He punched too HARD",
+  "egg": 180,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "spy-short",
   "comp": "Spy-short",
   "kind": "short",
@@ -483,6 +508,31 @@
   ],
   "hook": "He will fall FOREVER",
   "egg": 146,
+  "ok": "27 Dec 2026"
+ },
+ {
+  "slug": "light-short",
+  "comp": "Light-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 420,
+  "start": 0,
+  "audio": "light",
+  "silent": true,
+  "speed": 1.0,
+  "title": "He only sees her for ONE second 💔 #lovestory",
+  "description": "Not a true story. Probably. A lighthouse, a little boat and a lot of darkness.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #love #lovestory #cute #animation",
+  "tags": [
+   "love story",
+   "lighthouse",
+   "cute animation",
+   "sad story",
+   "romance",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "He can only look once",
+  "egg": 226,
   "ok": "27 Dec 2026"
  },
  {
@@ -590,6 +640,31 @@
   "egg": 391
  },
  {
+  "slug": "stone-short",
+  "comp": "Stone-short",
+  "kind": "short",
+  "family": "myth",
+  "frames": 430,
+  "start": 0,
+  "audio": "stone",
+  "silent": true,
+  "speed": 1.0,
+  "title": "NOBODY can pull it out ⚔️ #animation",
+  "description": "Not a true story. Probably. The old story of the sword in the stone, as we remember it.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #legend #sword #funny #animation",
+  "tags": [
+   "sword in the stone",
+   "legend",
+   "knight",
+   "chicken",
+   "funny animation",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Who can pull it out?",
+  "egg": 177,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "copy-short",
   "comp": "Copy-short",
   "kind": "short",
@@ -691,6 +766,31 @@
   "hook": "Who scares the DRAGON?",
   "ok": "27 Dec 2026",
   "egg": 186
+ },
+ {
+  "slug": "shade-short",
+  "comp": "Shade-short",
+  "kind": "short",
+  "family": "puzzle",
+  "frames": 450,
+  "start": 0,
+  "audio": "shade",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Which shadow is LYING? 👤 #puzzle",
+  "description": "Not a true story. Probably. Three rounds. The last one is hard. Then it gets dark.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #puzzle #brainteaser #quiz #animation",
+  "tags": [
+   "puzzle",
+   "shadow",
+   "find the odd one out",
+   "brain teaser",
+   "spooky",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Which shadow is LYING?",
+  "egg": 273,
+  "ok": "27 Dec 2026"
  },
  {
   "slug": "chase-short",
