@@ -1,0 +1,1 @@
+{"until": 1798360663, "why": "HTTP 400 from /upload/youtube/v3/videos: { \"error\": { \"code\": 400, \"message\": \"The user has exceeded the number of videos they may upload.\", \"errors\": [ { \"message\": \"The user has exceeded the number of videos they may upload.\", \"domain\": \"youtube.video\", \"reason\": \"uploadLimitExceeded\" } ] } }"}
