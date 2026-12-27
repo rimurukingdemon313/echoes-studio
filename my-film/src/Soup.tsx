@@ -174,7 +174,7 @@ const End: React.FC<{ f: number }> = ({ f }) => { const { tall } = useContext(Vi
 
 const SHOTS: Shot[] = [[150, Hello, () => 1000], [165, TileMap, () => 960], [180, Ducks, () => 900], [225, Bath, () => 1000], [165, BigFlag, () => 1000], [180, Galley, () => 960], [165, Cows, () => 960], [165, Dolphin, () => 1200],
   [240, Stop, (f) => (f < 50 || (f >= 96 && f < 144) || f >= 214 ? 1310 : 520)], [210, Load, (f) => k(f, [56, 76], [820, 1200])], [195, FlyAll, () => 960], [195, Hit, () => 955], [165, Leak, (f) => k(f, [60, 72], [1080, 740])], [180, White, () => 860], [180, Spoons, (f) => k(f, [60, 80, 104, 116], [1000, 1180, 1180, 880])],
-  [195, News, () => 1000], [210, War, (f) => clamp(k(f, [66, 190], [900, 1100]), 860, 1100)], [225, Talks, () => 960], [195, Pay, () => 960], [180, Picnic, () => 960], [360, End, () => W / 2]];
+  [195, News, (f) => k(f, [80, 98], [860, 1000])], [210, War, (f) => clamp(k(f, [66, 190], [900, 1100]), 860, 1100)], [225, Talks, () => 960], [195, Pay, () => 960], [180, Picnic, () => 960], [360, End, () => W / 2]];
 export const SOUP_LEN = lengthOf(SHOTS);
 /** Where the two shorts begin: the shouting, and the letter in the bath. */
 export const SOUP_CUT = [lengthOf(SHOTS.slice(0, 8)), lengthOf(SHOTS.slice(0, 15))];

@@ -91,6 +91,7 @@ It only shows what winners share, not what guarantees a win, so check it against
 - **Three shapes that work** (looked up on 27 December 2026 at the owner's request; 26 and 35 million views each for the two examples):
   a real odd fact with an invented hero and a rival (REDSHIP; the description says exactly which part is real);
   a small poor hero who gives something away and gets it back (COIN); a loop without a single word (FALL, ZOOM: `"silent": true`).
+- **Stop on the punch line.** `frames` ends at most 1.5 seconds after the last word or joke. Never a title card at the end of a short: people leave there.
 - **Movement carries it.** People run, jump, slide, climb and fight with real poses (`Slim` in `Swords.tsx`, `Ninja` in `Action.tsx`), on a road
   or a back that runs away from us, with the camera shaking on every hit. A fight has a rhythm, a silence and a kind, funny reason at the end.
   No blood, nobody hurt: the dragon only had an itchy label. Hide the clue where a second viewing finds it.
