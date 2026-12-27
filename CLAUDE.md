@@ -12,14 +12,14 @@ Iraqi Arabic. They work from a phone and are not technical.
 | `my-film/src/Emu.tsx`, `sound/emu.py` | The model film and its score |
 | `my-film/films/ideas.md` | Stories waiting to be made |
 | `my-film/films/queue.json` | Finished films and shorts, in publishing order. `films/check.py` validates it |
-| `.github/workflows/films.yml` | Publishes one film and nine shorts a day from the queue. State: `studio/published.json` |
+| `.github/workflows/films.yml` | Publishes about ten a day from the queue, a film twice a week. State: `studio/published.json` |
 
 `studio/make.py`, `scripts/`, `research/`, and the `video` workflow are the old narrated documentaries.
 They are switched off. Leave them alone.
 
 ## The daily film job
 
-YouTube takes about **10 uploads in 24 hours** from this channel (it refused the eleventh on 27 December 2026). So a day is **one film and nine shorts**, 2.5 hours apart, and every place goes to the strongest finished short: put the strongest first in `queue.json`. The writing target is at least **two films and six shorts a day**: two stories and two mini stories (shorts of their own, 15 to 30 seconds, no film). Each story gives one film (2 to 3 minutes)
+YouTube takes about **10 uploads in 24 hours** from this channel (it refused the eleventh on 27 December 2026). So a day is **ten shorts**, or nine and a film twice a week (the first three films got 0 to 2 views, the shorts up to 1,214), 75 minutes or more apart, between 13:00 and 01:00 UTC (4 pm to 4 am in Baghdad: the owner's choice, daytime and evening in America), and every place goes to the strongest finished short: put the strongest first in `queue.json`. The writing target is at least **two films and six shorts a day**: two stories and two mini stories (shorts of their own, 15 to 30 seconds, no film). Each story gives one film (2 to 3 minutes)
 and two shorts (15 to 35 seconds, different moments, each starting on a joke). Quality comes first. A
 second film that is not good yet waits for tomorrow; an empty slot costs less than a bad film.
 
@@ -115,7 +115,15 @@ They asked for ten uploads a day without a stop, every kind of story, everything
 
 - The queue publishes by itself on GitHub. Keep between 20 and 60 finished shorts in it, so that days without a writer do not leave a gap.
 - A run that was cut off (usage limit, crash) is picked up by the next one: read `git log`, `git status` and the queue first and finish what is half done.
+- **Nothing goes out unseen** (the owner's wish: "look at every video before it is published, as if the channel were yours"). The queue skips every entry
+  without `"ok": "<date>"`. Give it only after looking at the whole sheet of that short (`my-film/sheets.sh`) and answering yes to all: is the hero
+  or the danger big in the first picture, does it fit the yellow title, is nothing cut off or covered by the words, is there a turn, would you send
+  it to a friend? Otherwise write `"hold": "<why>"` and repair it. A change to a drawing takes the `ok` away again.
+- Long films: two a week as an experiment. If five of them stay under 100 views, stop them and try one longer story (5 to 8 minutes) instead.
 - Quality still beats number. YouTube does not pay channels that look mass-produced, and pay is the owner's goal: vary worlds, heroes, colours,
   first pictures and jokes, and leave a place empty before filling it with a weak copy.
+- A person at YouTube looks at the channel before it is paid, and refuses "repetitious" ones. So no two neighbours in the queue share a world,
+  a background, a kind of story, a title shape or a way of telling (narrated, silent, counting, countdown). `Backlight` already draws one of six
+  backgrounds for each short. Look at the next twenty together on the sheets of `my-film/sweep.mjs` and swap until they look like twenty ideas.
 - Music is ours, made in `sound/`. Never use a known song, a known character or a game's name or logo: a copyright strike can end the channel.
 - Still never without the owner: spending money, changing `PRIVACY`, other repositories, buying views.

@@ -50,7 +50,7 @@ export const Coast: React.FC<{ f: number; pal: Pal; sun?: P; r?: number; green?:
   const { tall } = useContext(View), c = (t: number) => mix(pal.mid, pal.deep, t), sea = mix(pal.deep, "#2C86A8", 0.55), g = mix(green, pal.deep, 0.22), dark = mix(mix(green, pal.deep, 0.5), "#0D1020", 0.62);
   return (<g transform={`translate(${at[0] + d[0]} ${at[1] + d[1]}) scale(${z}) translate(${-at[0]} ${-at[1]})`}>
     <Backlight x={sun[0]} y={sun[1]} r={r} c={pal.mid} deep={pal.deep} />
-    {[[300, 300, 1], [980, 250, 0.65], [1700, 330, 1.15]].map(([x, y, s], i) => <Cut key={i} t={`translate(${((x + f * 0.3 + 300) % 2300) - 180} ${y}) scale(${s})`}><path d="M-130 0Q-128 -36 -84 -36Q-60 -78 -6 -62Q34 -92 70 -48Q126 -46 130 0Z" fill={mix(pal.mid, PAPER, 0.6)} /></Cut>)}
+    {[[300, 300, 1], [980, 250, 0.65], [1700, 330, 1.15]].map(([x, y, s], i) => <Cut key={i} t={`translate(${((x + f * 0.3 + 300) % 2300) - 180} ${y}) scale(${s})`}><path d="M-130 0Q-128 -36 -84 -36Q-60 -78 -6 -62Q34 -92 70 -48Q126 -46 130 0Z" fill={mix(pal.mid, PAPER, 0.3)} /></Cut>)}
     <Sheet pts={roll(`${seed}m1`, 590, 150, 200)} c={c(0.26)} /><Sheet pts={roll(`${seed}m2`, 652, 60, 150)} c={c(0.46)} />
     <Sea y={694} c={mix(sea, pal.mid, 0.5)} f={f} /><Sea y={726} c={mix(sea, pal.mid, 0.28)} f={f + 50} dir={-1} />{ships}<Sea y={770} c={mix(sea, pal.mid, 0.1)} f={f + 20} amp={12} />
     {firs.map(([x, s], i) => <Fir key={i} x={x} y={land + 24} s={s * 1.25} c={mix(dark, green, 0.3)} f={f} />)}{back}
@@ -138,7 +138,7 @@ export const Meadow: React.FC<{ f: number; pal: Pal; sun?: P; r?: number; green?
   const { tall } = useContext(View), c = (t: number) => mix(pal.mid, pal.deep, t), g = mix(green, pal.deep, 0.2), dark = mix(mix(green, pal.deep, 0.55), "#0A1018", 0.6);
   return (<g transform={`translate(${at[0] + d[0]} ${at[1] + d[1]}) scale(${z}) translate(${-at[0]} ${-at[1]})`}>
     <Backlight x={sun[0]} y={sun[1]} r={r} c={pal.mid} deep={pal.deep} />
-    {[[240, 300, 1.05], [1020, 262, 0.7], [1660, 336, 1.1]].map(([x, y, s], i) => <Cut key={i} t={`translate(${((x + f * 0.28 - cam * 0.06 + 9200) % 2300) - 180} ${y}) scale(${s})`}><path d="M-128 0Q-124 -40 -80 -38Q-62 -84 -8 -66Q36 -92 70 -46Q124 -44 128 0Z" fill={mix(pal.mid, PAPER, 0.6)} /></Cut>)}
+    {[[240, 300, 1.05], [1020, 262, 0.7], [1660, 336, 1.1]].map(([x, y, s], i) => <Cut key={i} t={`translate(${((x + f * 0.28 - cam * 0.06 + 9200) % 2300) - 180} ${y}) scale(${s})`}><path d="M-128 0Q-124 -40 -80 -38Q-62 -84 -8 -66Q36 -92 70 -46Q124 -44 128 0Z" fill={mix(pal.mid, PAPER, 0.3)} /></Cut>)}
     <Sheet pts={roll(`${seed}a`, 632, 90, 230, cam * 0.15)} c={c(0.3)} /><Sheet pts={roll(`${seed}b`, 706, 50, 180, cam * 0.35)} c={mix(c(0.5), green, 0.25)} />
     {trees.map(([x, s], i) => <Poplar key={i} x={((x - cam * 0.5 + 46000) % 2300) - 190} y={land + 10} s={s} c={mix(green, pal.deep, 0.52)} f={f} />)}{back}
     <Sheet pts={roll(`${seed}c`, land, 16, 150, cam)} c={g} /><Sheet pts={roll(`${seed}d`, land + 98, 12, 180, cam * 1.1)} c={mix(g, dark, 0.26)} />{front}

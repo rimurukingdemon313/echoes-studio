@@ -25,17 +25,19 @@ def pending():
 
 
 def voiced(e):
-    """Nothing goes out without its narrator, or while the entry has a "hold" reason."""
-    return not e.get("hold") and bool(e.get("silent") or (HERE.parent / "my-film/voice" / f"{e.get('voice')}.times.json").exists())
+    """Nothing goes out without its narrator, before somebody looked at it ("ok" in its entry), or while it has a "hold" reason."""
+    return bool(e.get("ok")) and not e.get("hold") and bool(e.get("silent") or (HERE.parent / "my-film/voice" / f"{e.get('voice')}.times.json").exists())
 
 
-GAP = {"film": 22.0, "short": 2.5}  # hours
+GAP = {"film": 84.0, "short": 1.25}  # hours
+WINDOW = range(13, 25)  # UTC hours, 24 is midnight: 4 pm to 4 am in Baghdad, morning to evening in America. The owner's wish of 27 December 2026
 DAILY = 10  # YouTube refused the eleventh video within 24 hours on 27 December 2026 (uploadLimitExceeded)
 PAUSE = HERE / "pause.json"  # written when YouTube says "enough for today"
 
 
 def rested(kind):
     """Scheduled uploads keep their distance, so that new videos do not take each other's viewers."""
+    if time.gmtime().tm_hour not in WINDOW and time.gmtime().tm_hour + 24 not in WINDOW: return False
     if PAUSE.exists() and time.time() < json.loads(PAUSE.read_text())["until"]: return False
     kinds = {e["slug"]: e["kind"] for e in json.loads((HERE.parent / "my-film/films/queue.json").read_text())}
     times = [(calendar.timegm(time.strptime(v["at"], "%Y-%m-%dT%H:%MZ")), kinds.get(k)) for k, v in state().items() if v.get("at")]

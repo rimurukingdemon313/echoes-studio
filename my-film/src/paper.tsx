@@ -5,10 +5,10 @@ import queue from "../films/queue.json";
 import { ACCENT, BAR, FLOOR, FONT, Face, Glow, H, P, Pose, W, clamp, mix, pop, wave, FPS } from "./kit";
 
 export const PAPER = "#FFF4DC";
-/** Real paper: a photographed-looking surface, a cut edge that catches the light, a contact shadow and a soft one. */
+/** Real paper (`paper-wide.jpg` is `paper.jpg` mirrored into four, so that no sheet on the stage reaches its edge): a photographed-looking surface, a cut edge that catches the light, a contact shadow and a soft one. */
 const Paper: React.FC<{ id: string; x: string; y: string; w: string; h: string; at: [number, number, number]; rim: number; near: [number, number, number, number]; far: [number, number, number, number]; blur?: number }> = ({ id, x, y, w, h, at, rim, near, far, blur }) => (
   <filter id={id} x={x} y={y} width={w} height={h} colorInterpolationFilters="sRGB">
-    <feImage href={staticFile("paper.jpg")} x={at[0]} y={at[1]} width={at[2]} height={at[2] * 0.5625} preserveAspectRatio="none" result="tile" />
+    <feImage href={staticFile("paper-wide.jpg")} x={at[0]} y={at[1]} width={at[2] * 2} height={at[2] * 1.125} preserveAspectRatio="none" result="tile" />
     <feBlend in="SourceGraphic" in2="tile" mode="multiply" result="m" /><feComposite in="m" in2="SourceAlpha" operator="in" result="body" />
     <feOffset in="SourceAlpha" dx={rim} dy={rim * 1.2} result="o1" /><feComposite in="SourceAlpha" in2="o1" operator="out" result="e1" /><feFlood floodColor="#FFF6E4" floodOpacity=".48" /><feComposite in2="e1" operator="in" result="hi" />
     <feOffset in="SourceAlpha" dx={-rim} dy={-rim * 1.2} result="o2" /><feComposite in="SourceAlpha" in2="o2" operator="out" result="e2" /><feFlood floodColor="#1A0805" floodOpacity=".34" /><feComposite in2="e2" operator="in" result="lo" />
@@ -30,19 +30,29 @@ export const View = createContext<{ tall: boolean; from?: number }>({ tall: fals
 /** The box every film is played in: textures loaded first, a lens on top, black bars. `cx` is what a short looks at. */
 export const Stage: React.FC<{ children: React.ReactNode; bars?: boolean; words?: React.ReactNode; cx?: number; cam?: number[] }> = ({ children, bars = true, words, cx = W / 2, cam = [1, 0, 0] }) => {
   const { tall } = useContext(View), full: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%" };
-  return (<AbsoluteFill style={{ background: "#000" }}><Img src={staticFile("paper.jpg")} style={{ position: "absolute", width: 8, height: 8 }} />
+  return (<AbsoluteFill style={{ background: "#000" }}><Img src={staticFile("paper-wide.jpg")} style={{ position: "absolute", width: 8, height: 8 }} />
     <svg viewBox={tall ? `${cx - 400} -230 800 1422` : `0 0 ${W} ${H}`} style={tall ? { ...full, filter: "saturate(1.22) contrast(1.06) brightness(1.05)" } : full}><Defs /><g transform={tall ? `translate(${cx + cam[1]} ${560 + cam[2]}) scale(${cam[0]}) translate(${-cx} -560)` : undefined}>{children}</g></svg>
     <div style={{ ...full, background: `radial-gradient(ellipse 74% 74% at 50% 46%, rgba(26,5,8,0) 52%, rgba(26,5,8,${tall ? 0.34 : 0.6}) 100%)` }} />
     <Img src={staticFile("grain.png")} style={{ ...full, objectFit: "cover", mixBlendMode: "soft-light", opacity: 0.32 }} />
     <svg viewBox={tall ? "0 0 1080 1920" : `0 0 ${W} ${H}`} style={full}>{words}{bars && !tall && <><rect width={W} height={BAR} /><rect y={H - BAR} width={W} height={BAR} /></>}</svg></AbsoluteFill>);
 };
 
+/** Shorts do not all share one background: rays, stripes, dots, tilted squares or waves, chosen by the name of the short. */
+const Behind: React.FC<{ look: number; x: number; y: number; r: number; c: string; deep: string }> = ({ look, x, y, r, c, deep }) => {
+  const a = mix(deep, c, 0.3), b = mix(deep, c, 0.55), all = (n: number) => Array.from({ length: n }, (_, i) => i);
+  if (look === 1) return (<g>{[0, 1].map((q) => <path key={q} filter="url(#disc)" fill={q ? b : a} d={all(9).map((i) => { const t = ((i + q * 0.5) / 9) * Math.PI * 2, w = 0.13; return `M${x} ${y}L${x + Math.cos(t - w) * 1900} ${y + Math.sin(t - w) * 1900}L${x + Math.cos(t + w) * 1900} ${y + Math.sin(t + w) * 1900}Z`; }).join("")} />)}</g>);
+  if (look === 2) return (<g>{[0, 1].map((q) => <path key={q} filter="url(#disc)" fill={q ? b : a} d={all(9).map((i) => { const l = x - 1270 + i * 280 + q * 140; return `M${l} -300H${l + 74}V1800H${l - 6}Z`; }).join("")} />)}</g>);
+  if (look === 3) return (<path filter="url(#disc)" fill={a} d={all(110).map((i) => { const px = x - 1100 + (i % 11) * 220 + (Math.floor(i / 11) % 2) * 110, py = -190 + Math.floor(i / 11) * 150, s = 34 + random(`dot${i}`) * 16; return `M${px - s} ${py}a${s} ${s} 0 1 0 ${s * 2} 0a${s} ${s} 0 1 0 ${-s * 2} 0Z`; }).join("")} />);
+  if (look === 4) return (<g>{[3.6, 2.5, 1.7].map((q, i) => <rect key={i} filter="url(#disc)" x={x - r * q} y={y - r * q} width={r * q * 2} height={r * q * 2} transform={`rotate(${8 + i * 24} ${x} ${y})`} fill={mix(deep, c, 0.24 + i * 0.22)} />)}</g>);
+  return (<g>{all(6).map((i) => <path key={i} filter="url(#disc)" fill={mix(deep, c, 0.12 + i * 0.13)} d={`M-300 ${-60 + i * 170}` + all(13).map(() => "q100 -120 200 0").join("") + "V1900H-300Z"} />)}</g>);
+};
 /** The light at the back of the box, with rings of paler paper around it. */
-export const Backlight: React.FC<{ x: number; y: number; r: number; c: string; deep: string; hot?: string }> = ({ x, y, r, c, deep, hot = PAPER }) => (
-  <g><rect x={-300} y={-300} width={W + 600} height={H + 600} fill={deep} filter="url(#disc)" />
-    {[4.6, 3.5, 2.6, 1.85, 1.35].map((q, i) => <path key={i} d={ring(x, y, r * q, `rg${i}`)} fill={mix(deep, c, 0.16 + i * 0.17)} filter="url(#disc)" />)}
-    <circle cx={x} cy={y} r={r} fill={hot} filter="url(#disc)" /></g>
-);
+export const Backlight: React.FC<{ x: number; y: number; r: number; c: string; deep: string; hot?: string }> = ({ x, y, r, c, deep, hot = PAPER }) => {
+  const { tall } = useContext(View), { id } = useVideoConfig(), look = tall ? Math.floor(random(`look${id}`) * 6) : 0;
+  return (<g><rect x={-300} y={-300} width={W + 600} height={H + 600} fill={deep} filter="url(#disc)" />
+    {look ? <Behind look={look} x={x} y={y} r={r} c={c} deep={deep} /> : [4.6, 3.5, 2.6, 1.85, 1.35].map((q, i) => <path key={i} d={ring(x, y, r * q, `rg${i}`)} fill={mix(deep, c, 0.16 + i * 0.17)} filter="url(#disc)" />)}
+    <circle cx={x} cy={y} r={look ? r * 0.86 : r} fill={hot} filter="url(#disc)" /></g>);
+};
 const ring = (x: number, y: number, r: number, seed: string) => "M" + Array.from({ length: 40 }, (_, i) => { const a = (i / 40) * Math.PI * 2, q = r * (0.985 + random(seed + i) * 0.03); return `${(x + Math.cos(a) * q).toFixed(1)} ${(y + Math.sin(a) * q).toFixed(1)}`; }).join("L") + "Z";
 
 /** A hand-cut horizon: `pts` across the top edge, everything below is paper. */
@@ -187,7 +197,7 @@ const Hook: React.FC = () => {
   const f = useCurrentFrame(), { id, durationInFrames: all } = useVideoConfig(), left = (queue as { comp: string; timer?: number }[]).find((e) => e.comp === id)?.timer;
   if (left) { // a countdown that ends exactly when the short does
     const s = left * (1 - f / all), n = Math.min(left, Math.ceil(s)), beat = Math.max(0, 1 - (n - s) * 5) * (f > 4 ? 1 : 0), hot = n <= 5;
-    return (<AbsoluteFill><svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}><g transform={`translate(540 178) rotate(${-2 + beat * 2}) scale(${1 + beat * (hot ? 0.22 : 0.1)})`}>
+    return (<AbsoluteFill><svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}><g transform={`translate(540 142) rotate(${-2 + beat * 2}) scale(${1 + beat * (hot ? 0.22 : 0.1)})`}>
       <Cut><path d="M-212 -92L-60 -99L90 -90L208 -97L216 30L206 92L70 97L-90 90L-216 96Z" fill={hot ? "#FF2E4C" : "#FFD23F"} /></Cut>
       <text y={57} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={168} fill={hot ? "#fff" : "#2A0F0C"}>{`0:${String(n).padStart(2, "0")}`}</text></g></svg></AbsoluteFill>);
   }

@@ -4,14 +4,16 @@ name: films
 on:
   schedule:
     - cron: "11 15 * * *" # film, morning in New York; also the run that says so when the queue is empty
-    - cron: "11 3,7,11,19,23 * * *" # films
-    - cron: "41 * * * *" # shorts
+    - cron: "11 17,19,21,23 * * *" # films
+    - cron: "1,21,41 13-23,0 * * *" # shorts: asks often, rested() decides
   workflow_dispatch:
     inputs:
       kind: {type: choice, options: [short, film], default: short}
       upload: {type: boolean, default: false, description: "Upload it. Off: leave it as a download on this run"}
 permissions: {contents: write, issues: write}
 env: {PARTS: 8}
+# a scheduled run waits for the one before it, so that two never pick the same story
+concurrency: {group: "${{ github.event_name == 'schedule' && format('films-{0}', github.event.schedule) || github.run_id }}", cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest
