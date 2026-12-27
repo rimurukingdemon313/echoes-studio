@@ -1,0 +1,19 @@
+"""python studio/test_adapt.py: does the picker follow the views, stay mixed, and survive broken numbers?"""
+import collections, json, pathlib, shutil, sys, tempfile, time
+ROOT = pathlib.Path(__file__).parent.parent; sys.path.insert(0, str(ROOT / "studio"))
+import adapt, queue_state as q
+now = time.time(); Q = json.loads((ROOT / "my-film/films/queue.json").read_text()); fam = {e["slug"]: e.get("family") for e in Q}
+iso = lambda t: time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(t))
+for hot, names in (("puzzle", ("cats", "cups", "spy")), ("history", ("emus", "pig-potato", "rabbits"))):
+    v = {n: 90000 for n in names} | {n: 400 for n in ("door", "deep", "wheel", "chip", "plane", "midas", "swords", "eclipse")}; S, T = {}, {}
+    for i, (n, x) in enumerate(v.items()):
+        S[n + "-short"] = {"status": "done", "id": n, "at": iso(now - 86400 * 2 + i * 60)}
+        T[n + "-short"] = {"privacy": "public", "seen": int(now), "days": {"2026-12-27": [x, 0, 0]}}
+    g = [e["family"] for e in adapt.order(Q, S, T)][:20]; full = list(v and [fam[k] for k in S]) + g
+    assert g[0] == hot, g
+    for i in range(len(full) - 9): assert i < 3 or collections.Counter(full[i:i + 10]).most_common(1)[0][1] <= 4, full[i:i + 10]
+    print(hot, g[:10])
+d = pathlib.Path(tempfile.mkdtemp()); (d / "studio").mkdir()
+for n in ("films", "voice"): shutil.copytree(ROOT / "my-film" / n, d / "my-film" / n)
+(d / "studio/published.json").write_text("{}"); (d / "studio/stats.json").write_text("{broken")
+q.HERE = d / "studio"; q.STATE = q.HERE / "published.json"; assert q.film("short"); assert adapt.learn([]) == {}; print("OK")

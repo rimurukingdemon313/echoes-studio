@@ -143,3 +143,11 @@ They asked for ten uploads a day without a stop, every kind of story, everything
   backgrounds for each short. Look at the next twenty together on the sheets of `my-film/sweep.mjs` and swap until they look like twenty ideas.
 - Music is ours, made in `sound/`. Never use a known song, a known character or a game's name or logo: a copyright strike can end the channel.
 - Still never without the owner: spending money, changing `PRIVACY`, other repositories, buying views.
+
+### On a new machine
+
+Everything needed is in this repository. Clone it, `cd my-film && npm ci`, `pip install numpy`; ffmpeg and openssl must exist, and Chromium in
+`/opt/pw-browsers` (otherwise change that path in `sheets.sh` and `stills.sh`). Music: `python3 sound/<name>.py`. Look: `my-film/sheets.sh`,
+`my-film/stills.sh`. Tests: `python3 studio/test_upload.py`, `python3 studio/test_adapt.py`, `python3 my-film/films/check.py`, `npx tsc -p my-film`.
+Watch time: `bash studio/watched.sh <private folder outside the repository>`. The keys live only in the GitHub Actions secrets.
+If uploads stop because the YouTube connection was refused, only the owner can renew it: tell them once, in one line, and go on making films.
