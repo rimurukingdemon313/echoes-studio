@@ -140,5 +140,8 @@
   "at": "2026-12-27T22:40Z",
   "goes": "2026-12-28T13:10Z",
   "thumb": null
+ },
+ "lag-short": {
+  "status": "uploading"
  }
 }
