@@ -19,6 +19,8 @@ import { ZOOM_LEN, ZoomShort } from "./Zoom";
 import { SNOWMAN_, THIEF_ } from "./Minis9";
 import { HORSE_, MEDUSA_, MIDAS_ } from "./Minis10";
 import { SWORDS_LEN, SwordsShort } from "./Swords";
+import { FOLD_LEN, FoldShort } from "./Fold";
+import { FLOCK_LEN, FlockShort } from "./Flock";
 import { BOSS_, NPC_, TOWER_ } from "./Minis14";
 import { DANCE_LEN, DUEL_LEN, DanceShort, DuelShort, LAVA_LEN, LavaShort, RUN_LEN, RunShort } from "./Action";
 import { ICARUS_, NOBODY_, PLANE_ } from "./Minis13";
@@ -81,6 +83,8 @@ export const Root: React.FC = () => (<>
   <Composition id="Pigeons-short" component={Pigeons} durationInFrames={lengthOf(MINIS.pigeons.shots)} fps={FPS} width={1080} height={1920} />
   {[["Dino-short", DINO_], ["Tower-short", TOWER_], ["Npc-short", NPC_], ["Boss-short", BOSS_], ["Catcourt-short", COURT_], ["Parrot-short", PARROT_], ["Snail-short", SNAIL_], ["Pencil-short", PENCIL_], ["Ghost-short", GHOST_], ["Wifi-short", WIFI_], ["Pizza-short", PIZZA_], ["Mars-short", MARS_], ["Catspy-short", SPY_], ["Rabbits-short", RABBITS_], ["Chip-short", CHIP_], ["Aura-short", AURA_], ["Coin-short", COIN_], ["Redship-short", REDSHIP_], ["Battery-short", BATTERY_], ["Snowman-short", SNOWMAN_], ["Thief-short", THIEF_], ["Horse-short", HORSE_], ["Midas-short", MIDAS_], ["Medusa-short", MEDUSA_], ["Toast-short", TOAST_], ["Robotvac-short", ROBOTVAC_], ["Volcano-short", VOLCANO_], ["Egg-short", EGG_], ["Eclipse-short", ECLIPSE_], ["Magnet-short", MAGNET_], ["Icarus-short", ICARUS_], ["Nobody-short", NOBODY_], ["Plane-short", PLANE_]].map(([id, m]) => { const q = m as typeof DINO_; return <Composition key={q.name} id={id as string} component={() => <Tall>{q.el}</Tall>} durationInFrames={q.frames} fps={FPS} width={1080} height={1920} />; })}
   <Composition id="Zoom-short" component={() => <Tall><ZoomShort /></Tall>} durationInFrames={ZOOM_LEN} fps={FPS} width={1080} height={1920} />
+  <Composition id="Fold-short" component={() => <Tall><FoldShort /></Tall>} durationInFrames={FOLD_LEN} fps={FPS} width={1080} height={1920} />
+  <Composition id="Flock-short" component={() => <Tall><FlockShort /></Tall>} durationInFrames={FLOCK_LEN} fps={FPS} width={1080} height={1920} />
   <Composition id="Swords-short" component={() => <Tall><SwordsShort /></Tall>} durationInFrames={SWORDS_LEN} fps={FPS} width={1080} height={1920} />
   <Composition id="Run-short" component={() => <Tall><RunShort /></Tall>} durationInFrames={RUN_LEN} fps={FPS} width={1080} height={1920} />
   <Composition id="Duel-short" component={() => <Tall><DuelShort /></Tall>} durationInFrames={DUEL_LEN} fps={FPS} width={1080} height={1920} />

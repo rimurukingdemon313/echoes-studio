@@ -312,6 +312,30 @@
   ]
  },
  {
+  "slug": "fold-short",
+  "comp": "Fold-short",
+  "frames": 609,
+  "audio": "fold",
+  "title": "He never looked up 🌀",
+  "description": "Not a true story. Probably. A giant, an army and one boy with a sheet of paper. Part 1.\n\nPaper world made in code, with AI help.\n\n#shorts #aura #anime #epic #animation",
+  "tags": [
+   "aura",
+   "true aura",
+   "anime",
+   "epic",
+   "paper animation",
+   "overpowered",
+   "silent hero",
+   "origami",
+   "shorts"
+  ],
+  "kind": "short",
+  "start": 0,
+  "silent": true,
+  "speed": 1.0,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "swords-short",
   "comp": "Swords-short",
   "kind": "short",
@@ -354,6 +378,29 @@
    "no words",
    "shorts"
   ],
+  "speed": 1.0,
+  "ok": "27 Dec 2026"
+ },
+ {
+  "slug": "flock-short",
+  "comp": "Flock-short",
+  "frames": 699,
+  "audio": "flock",
+  "title": "How many sheep are REAL? 🐑",
+  "description": "Not a true story. Probably. Look at the feet. Did you get it right the first time?\n\nPaper world made in code, with AI help.\n\n#shorts #riddle #wolf #funny #animation",
+  "tags": [
+   "riddle",
+   "sheep",
+   "wolf in sheeps clothing",
+   "funny animation",
+   "paper animation",
+   "can you spot it",
+   "no words",
+   "shorts"
+  ],
+  "kind": "short",
+  "start": 0,
+  "silent": true,
   "speed": 1.0,
   "ok": "27 Dec 2026"
  },

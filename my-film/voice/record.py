@@ -12,11 +12,13 @@ Feelings go in their own field: written into the words, they get read out loud.
 import base64, difflib, json, os, pathlib, re, subprocess, sys, time, urllib.error, urllib.request
 import numpy as np
 
-HERE, VOICE = pathlib.Path(__file__).parent, "Puck"
+HERE = pathlib.Path(__file__).parent
 # The same voice in several models. Each has its own free daily allowance; the approved one comes first.
 MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
 film = sys.argv[1]
-LINES = json.loads((HERE / f"{film}.json").read_text())["lines"]; SOUND = HERE / f"{film}.m4a"
+SCRIPT = json.loads((HERE / f"{film}.json").read_text()); LINES = SCRIPT["lines"]; SOUND = HERE / f"{film}.m4a"
+VOICE = SCRIPT.get("speaker", "Puck")  # Puck is the channel's narrator; epic stories may name another of Gemini's voices
+TONE = SCRIPT.get("tone", "Read this like a lively young man telling his best friend a crazy true story. Whisper, laugh, get excited, and change your tone with every sentence")
 shown = [(w, n) for n, (t, _) in enumerate(LINES) for w in re.sub(r"<.*?>", " ", t).split() if re.search(r"\w", w)]
 
 
@@ -30,7 +32,7 @@ class Spent(Exception): pass
 def ask(model, lines):
     parts = [{"text": t, "speechMetadata": {"style": s}} for t, s in lines]
     if "3.8" not in model:  # older models take one instruction in front of the words
-        parts = [{"text": "Read this like a lively young man telling his best friend a crazy true story. Whisper, laugh, get excited, and change your tone with every sentence:\n\n" + "\n".join(re.sub(r"\s*<.*?>\s*", " ", t).strip() for t, _ in lines)}]
+        parts = [{"text": TONE + ":\n\n" + "\n".join(re.sub(r"\s*<.*?>\s*", " ", t).strip() for t, _ in lines)}]
     body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
     r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", json.dumps(body).encode(),
@@ -60,6 +62,7 @@ def record():
         try:
             pcm = b"".join(ask(MODELS[0], LINES[i:i + size]) for i in range(0, len(LINES), size)); print("recorded with", MODELS[0]); return pcm
         except Spent as e: print("::notice::no recording from", e); MODELS.pop(0)
+    if VOICE != "Puck": print("::warning::Gemini is used up for today; the free voice cannot do this speaker, so it waits for tomorrow"); sys.exit(0)
     print("::warning::Gemini is used up for today, so the free voice records this one", flush=True)
     subprocess.run([sys.executable, HERE / "imitate.py", HERE / f"{film}.json", "/tmp/imitation.wav"], check=True)
     return subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "/tmp/imitation.wav", "-ar", "48000", "-ac", "1", "-f", "s16le", "-"], capture_output=True, check=True).stdout
