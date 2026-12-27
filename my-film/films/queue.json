@@ -704,6 +704,30 @@
   "ok": "27 Dec 2026"
  },
  {
+  "slug": "fold2-short",
+  "comp": "Fold2-short",
+  "frames": 570,
+  "audio": "fold2",
+  "title": "WHO is folding his world? 🌀",
+  "description": "Not a true story. Probably. Part 2: somebody is folding his world, so he folds it himself.\n\nPaper world made in code, with AI help.\n\n#shorts #aura #anime #plottwist #animation",
+  "tags": [
+   "aura",
+   "plot twist",
+   "anime",
+   "epic",
+   "paper animation",
+   "origami",
+   "silent hero",
+   "infinite",
+   "shorts"
+  ],
+  "kind": "short",
+  "start": 0,
+  "silent": true,
+  "speed": 1.0,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "moon",
   "comp": "Moon",
   "kind": "film",

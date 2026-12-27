@@ -61,3 +61,4 @@ does not go bad, why cats land on their feet, how fast lightning is, why wombats
 - [ ] FOLD part 2: who is folding his world
 - [x] LOOPS: deep, cats, sheep, smiles, waves, wheel
 - [x] ROUND, LAG, DOOR: square world, after BLOCKS passed 1,100 views
+- [x] FOLD part 2: the one who folds his world is himself; then that world gets a crease too (part 3 is open)

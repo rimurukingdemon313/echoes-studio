@@ -22,6 +22,7 @@ import { SWORDS_LEN, SwordsShort } from "./Swords";
 import { BROTHER_, EARTH_ } from "./Epic";
 import { LOOPS } from "./Loops";
 import { DOOR_, LAG_, ROUND_ } from "./Blocks2";
+import { FOLD2_LEN, Fold2Short } from "./Fold2";
 import { FOLD_LEN, FoldShort } from "./Fold";
 import { FLOCK_LEN, FlockShort } from "./Flock";
 import { BOSS_, NPC_, TOWER_ } from "./Minis14";
@@ -88,6 +89,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Zoom-short" component={() => <Tall><ZoomShort /></Tall>} durationInFrames={ZOOM_LEN} fps={FPS} width={1080} height={1920} />
   {LOOPS.map(([id, C, len]) => <Composition key={id} id={id} component={() => <Tall><C /></Tall>} durationInFrames={len} fps={FPS} width={1080} height={1920} />)}
   <Composition id="Fold-short" component={() => <Tall><FoldShort /></Tall>} durationInFrames={FOLD_LEN} fps={FPS} width={1080} height={1920} />
+  <Composition id="Fold2-short" component={() => <Tall><Fold2Short /></Tall>} durationInFrames={FOLD2_LEN} fps={FPS} width={1080} height={1920} />
   <Composition id="Flock-short" component={() => <Tall><FlockShort /></Tall>} durationInFrames={FLOCK_LEN} fps={FPS} width={1080} height={1920} />
   <Composition id="Swords-short" component={() => <Tall><SwordsShort /></Tall>} durationInFrames={SWORDS_LEN} fps={FPS} width={1080} height={1920} />
   <Composition id="Run-short" component={() => <Tall><RunShort /></Tall>} durationInFrames={RUN_LEN} fps={FPS} width={1080} height={1920} />
