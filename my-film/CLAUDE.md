@@ -102,3 +102,8 @@ thumbnails, stories or wording.
 
 ## Fixed choices
 - Hero: teal `#4FD1B8`. Accent: crimson `#FF3B5C`. Paper white: `#FFF4DC`.
+
+## A new machine
+`cd my-film && npm ci`; Python needs `numpy` (and `soundfile` only for voice tests). `python3 sound/<name>.py` writes `public/<name>.wav`, which is never
+committed; a drawing needs one there, so copy any other wav for a first look. `bash my-film/sheets.sh "Run-short 600" "Lava-short 600"` draws 24
+pictures of each onto one sheet in `out/`. Start `films.yml` with `upload` off to get the finished file on the branch `preview-<slug>`.
