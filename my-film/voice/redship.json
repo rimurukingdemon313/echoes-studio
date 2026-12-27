@@ -1,0 +1,17 @@
+{"at": [3, 80, 185, 290, 350, 425, 530, 620, 708, 755, 846],
+ "len": [75, 105, 105, 60, 75, 105, 90, 90, 45, 90, 120],
+ "pad": {"3": [5, 14], "8": [3, 26], "10": [6, 42]},
+ "hide": [],
+ "lines": [
+  ["Why do ships have RED bottoms?", "excited, curious, straight to a friend"],
+  ["Captain Bob has the fastest ship in the world!", "proud, epic, fast"],
+  ["But every month... slower. Slower. A DUCK passes him!", "slowing down, then outraged shouting"],
+  ["So he looks underneath...", "suspicious whisper"],
+  ["BARNACLES! Thousands! They're having a BARBECUE!", "shocked, screaming, laughing"],
+  ["He scrapes. They come back. He yells. They WAVE!", "very fast, more and more desperate"],
+  ["Then he finds a secret weapon. Copper!", "sly, thrilled"],
+  ["Copper paint is red. And barnacles HATE it!", "triumphant, fast"],
+  ["EWWW!", "disgusted, high, funny"],
+  ["Bob is the fastest again! Bye, duck!", "euphoric shouting"],
+  ["Wait. Why is the duck's bottom red?", "dead quiet, suspicious"]
+]}

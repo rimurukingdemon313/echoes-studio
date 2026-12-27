@@ -1,0 +1,14 @@
+{"at": [3, 80, 155, 230, 290, 348, 409, 484],
+ "len": [75, 75, 75, 60, 60, 60, 75, 135],
+ "pad": {"5": [3, 16], "6": [4, 26], "7": [4, 34]},
+ "hide": [],
+ "lines": [
+  ["This king gets ONE magic wish!", "excited storyteller, wide eyes"],
+  ["Everything he touches turns to GOLD!", "amazed, shouting with joy"],
+  ["Gold chair! Gold tree! Gold CAT!", "faster and faster, thrilled"],
+  ["He's the richest man ALIVE!", "roaring triumph"],
+  ["Then he gets hungry.", "suddenly quiet, ominous"],
+  ["Gold burger! CRUNCH! OW!", "hopeful, then loud pain, funny"],
+  ["Then his nose itches.", "slow whisper, pure dread"],
+  ["Now he's in a museum. Please do not touch!", "very cheerful tour guide"]
+]}

@@ -1,0 +1,17 @@
+{"at": [3, 80, 170, 260, 335, 395, 500, 593, 635, 725, 815],
+ "len": [75, 90, 90, 75, 60, 105, 90, 45, 90, 90, 120],
+ "pad": {"7": [8, 16], "10": [5, 40]},
+ "hide": [],
+ "lines": [
+  ["This boy has one coin. ONE.", "warm, tender, pulling you in"],
+  ["All winter he dreams of one hot soup.", "longing, dreamy, smiling"],
+  ["But look. A tiny dragon! He's freezing!", "surprised, then heartbroken"],
+  ["Soup? Or dragon? Soup? Or dragon?", "fast, torn, excited"],
+  ["He buys a scarf.", "very soft, moved"],
+  ["That night, the worst storm EVER hits the village.", "huge, dramatic, urgent"],
+  ["No fire. No soup. He's turning into ice!", "desperate, breathless"],
+  ["Knock. Knock.", "tense whisper"],
+  ["It's the dragon! And he is GIGANTIC!", "amazed, shouting with joy"],
+  ["One breath. And the whole village is warm.", "awed, happy, glowing"],
+  ["He still wears the scarf. On one finger.", "soft, laughing, close to tears"]
+]}

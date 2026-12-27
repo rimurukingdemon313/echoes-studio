@@ -1,0 +1,16 @@
+{"at": [3, 95, 140, 185, 272, 320, 395, 470, 513, 558],
+ "len": [90, 45, 45, 90, 45, 75, 75, 45, 45, 75],
+ "pad": {"4": [2, 10], "8": [3, 24], "9": [3, 30]},
+ "hide": [],
+ "lines": [
+  ["This tiny volcano wants to be SCARY!", "excited storyteller, warm"],
+  ["Rrrr! RRRRR!", "tiny cute growl, then bigger"],
+  ["One small bubble.", "flat, disappointed, funny"],
+  ["The village dries its SOCKS on him!", "laughing, unbelieving"],
+  ["Then... FORTY PIRATES!", "huge dramatic shout"],
+  ["Everybody hides! And nobody can help!", "urgent, breathless"],
+  ["And the tiny volcano gets angry.", "low, building"],
+  ["Angrier. ANGRIER!", "growing roar"],
+  ["BOOOOOM!", "the biggest shout possible"],
+  ["Now it's raining socks.", "very dry, amused"]
+]}

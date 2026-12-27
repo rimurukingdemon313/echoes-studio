@@ -1,0 +1,16 @@
+{"at": [3, 95, 185, 272, 335, 395, 453, 515, 573, 634],
+ "len": [90, 90, 90, 60, 60, 60, 60, 60, 60, 120],
+ "pad": {"3": [2, 10], "6": [3, 34], "8": [3, 16], "9": [4, 34]},
+ "hide": [6],
+ "lines": [
+  ["Thirty soldiers hide in a GIANT wooden horse!", "epic movie trailer, bursting with excitement"],
+  ["The plan is PERFECT! Nobody move. Nobody breathe.", "thrilled, then sneaky whisper"],
+  ["And the enemy pulls the horse inside!", "fast, delighted, can't believe it"],
+  ["Ooooh, a FREE horse!", "silly happy guard voice"],
+  ["One problem. Kevin ate BEANS.", "sudden dread, trying not to laugh"],
+  ["Hold it, Kevin! HOLD IT!", "desperate whisper shouting"],
+  ["Uh oh.", "tiny voice, doomed"],
+  ["Did the horse just FART?!", "shocked silly guard, screaming"],
+  ["It's ALIVE! RUN!", "total panic, screaming"],
+  ["And that is how Kevin won the war.", "proud, cracking up laughing"]
+]}

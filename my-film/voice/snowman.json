@@ -1,0 +1,14 @@
+{"at": [3, 80, 155, 275, 319, 365, 468, 527],
+ "len": [75, 75, 120, 45, 45, 105, 60, 135],
+ "pad": {"4": [4, 14], "6": [3, 18], "7": [2, 40]},
+ "hide": [],
+ "lines": [
+  ["This snowman has a HUGE problem!", "excited, bursting to tell a friend"],
+  ["He's in love... with a HEATER!", "dramatic pause, then laughing shock"],
+  ["Every day, one step closer! Every day, one size SMALLER!", "fast, building, worried and thrilled"],
+  ["STOP! You'll MELT!", "panicked screaming"],
+  ["Worth it.", "tiny brave squeaky voice"],
+  ["So she does something no heater has EVER done.", "slow, awed, moved"],
+  ["She turns herself... off.", "whisper, tender"],
+  ["But now SHE'S cold! So he gives her... his hat.", "suddenly worried, then soft and smiling"]
+]}

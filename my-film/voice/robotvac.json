@@ -1,0 +1,13 @@
+{"at": [3, 140, 228, 320, 410, 468, 559],
+ "len": [135, 90, 90, 90, 60, 90, 90],
+ "pad": {"2": [3, 12], "5": [3, 14], "6": [4, 34]},
+ "hide": [],
+ "lines": [
+  ["Day one! A robot comes to clean the floor. The dog HATES it!", "excited sports commentator"],
+  ["Day two! WAR! Mud! Clean! Mud! Clean! MUD!", "shouting, faster and faster"],
+  ["Day three. The robot stops. Battery... empty.", "sudden sadness, slow"],
+  ["The dog looks left. The dog looks right.", "suspicious sneaky whisper"],
+  ["And he pushes it HOME!", "touched, amazed, happy"],
+  ["Day four! The dog has a TAXI!", "delighted, laughing out loud"],
+  ["Now the CAT hates it.", "very dry, then giggling"]
+]}

@@ -1,0 +1,13 @@
+{"at": [3, 80, 214, 305, 410, 500, 593],
+ "len": [75, 135, 90, 105, 90, 90, 120],
+ "pad": {"2": [4, 18], "4": [5, 14], "6": [8, 42]},
+ "hide": [],
+ "lines": [
+  ["I have TWENTY seconds to live!", "screaming in panic, breathless, huge energy"],
+  ["Yesterday there were forty chips in this bag. FORTY! Now? Only me!", "very fast, frantic, excited, shouting the numbers"],
+  ["Oh no. The hand is back!", "sudden terrified gasp"],
+  ["Be a crumb. Be a crumb. I'm a crumb!", "frantic fast whisper"],
+  ["Wait. It's leaving. It's LEAVING! I WIN!", "whisper, then building to a wild happy scream"],
+  ["I'm the luckiest chip in the whole...", "proud, loud, laughing"],
+  ["Why is the floor up there?", "tiny, scared, slow"]
+]}

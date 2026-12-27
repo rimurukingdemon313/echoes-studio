@@ -1,0 +1,15 @@
+{"at": [3, 95, 200, 290, 330, 380, 440, 482, 529],
+ "len": [90, 105, 90, 45, 45, 60, 45, 45, 105],
+ "pad": {"4": [0, 22], "7": [2, 10], "8": [4, 30]},
+ "hide": [],
+ "lines": [
+  ["The world's BEST thief! The world's BIGGEST diamond!", "epic movie trailer, thrilled"],
+  ["He jumps the lasers! He dances past the cameras!", "fast, impressed, excited"],
+  ["He reaches out his hand... and then...", "very slow, breathless whisper"],
+  ["Ah... ah... aaah...", "about to sneeze"],
+  ["CHOO!", "gigantic explosive sneeze"],
+  ["EVERY alarm! FORTY police officers!", "shouting chaos, very fast"],
+  ["Bless you!", "cheerful polite crowd"],
+  ["Thank you!", "surprised, charming"],
+  ["What? He's a thief. Not an ANIMAL!", "offended, laughing"]
+]}

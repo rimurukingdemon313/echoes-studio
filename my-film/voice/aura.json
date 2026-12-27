@@ -1,0 +1,15 @@
+{"at": [3, 79, 154, 244, 368, 424, 485, 545, 649],
+ "len": [75, 75, 90, 120, 60, 60, 60, 105, 75],
+ "pad": {"1": [4, 14], "2": [4, 14], "3": [4, 16], "4": [8, 14], "5": [4, 16], "8": [4, 40]},
+ "hide": [],
+ "lines": [
+  ["This dragon has ONE MILLION aura!", "huge epic movie-trailer hype, shouting"],
+  ["A knight? Nine thousand aura. GONE!", "fast, excited, then a savage shout"],
+  ["A giant robot? Half a million! GONE!", "faster, amazed, shouting"],
+  ["A wizard! Nine hundred thousand! He does the pose... GONE!", "out of breath with excitement, tense pause, then a huge shout"],
+  ["Then... the door opens.", "sudden low whisper, terrified"],
+  ["It's Grandma. ZERO aura.", "flat, confused"],
+  ["Did you eat yet?", "sweet, warm little old lady"],
+  ["And the dragon sits down. And eats his soup.", "stunned, soft, trying not to laugh"],
+  ["Grandma's aura? INFINITE!", "the biggest epic scream of all"]
+]}

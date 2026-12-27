@@ -1,0 +1,14 @@
+{"at": [3, 95, 215, 319, 380, 440, 560, 604],
+ "len": [90, 120, 105, 60, 60, 120, 45, 90],
+ "pad": {"3": [4, 14], "7": [4, 38]},
+ "hide": [],
+ "lines": [
+  ["Look at Medusa... and you turn to STONE!", "spooky, then explosive"],
+  ["The pizza guy? STONE! The mailman? STONE! Her date? STONE!", "very fast, funnier every time, building"],
+  ["She hasn't had a hug in two thousand years.", "tender, sad, a little funny"],
+  ["Then... somebody knocks.", "hushed, tense, hopeful"],
+  ["DON'T LOOK AT ME!", "panicked scream"],
+  ["Look at what? I'm a mole. I can't see ANYTHING!", "cheerful, silly, friendly mole voice"],
+  ["Best date EVER!", "overjoyed shout"],
+  ["Even the snakes love him.", "warm, laughing"]
+]}

@@ -1,0 +1,14 @@
+{"at": [3, 95, 155, 215, 272, 302, 365, 424],
+ "len": [90, 60, 60, 60, 30, 60, 60, 90],
+ "pad": {"4": [2, 12], "5": [2, 16], "7": [4, 34]},
+ "hide": [],
+ "lines": [
+  ["Every morning, two go into the DARK!", "horror movie trailer, thrilling whisper to shout"],
+  ["And they come back... DIFFERENT!", "spooky, delighted"],
+  ["Today it's MY turn!", "nervous, squeaky, first person"],
+  ["Hot! Hot hot hot HOT!", "panicking, faster and faster"],
+  ["WHEEEE!", "pure joy, flying"],
+  ["I can FLY!", "amazed, shouting"],
+  ["Oh no. The butter KNIFE!", "sudden terror"],
+  ["Ooooh... that's actually really nice.", "melting, relaxed, laughing"]
+]}

@@ -1,14 +1,1 @@
-{"at": [3, 125, 230, 365, 605, 740, 770, 830, 905],
- "len": [120, 105, 135, 240, 135, 30, 60, 75, 120],
- "hide": [],
- "lines": [
-  ["Nine o'clock at night. And the Wi-Fi... dies.", "horror movie narrator"],
-  ["Doors open. Strange people come out of the rooms.", "suspenseful whisper"],
-  ["Who are you? I'm your brother. Since when?", "confused, quick comedy dialogue"],
-  ["They light a candle. They play a game. Grandpa tells a story. He has been here the whole time!", "warm, growing happy, then shocked"],
-  ["They laugh. They eat. It's the best night of the year.", "glowing, sincere"],
-  ["And then...", "slow, ominous"],
-  ["Wi-Fi's back!", "bright shout"],
-  ["Good night, Grandpa.", "quiet, lonely, a little sad"],
-  ["But look who turned it off.", "mischievous whisper, smiling"]
-]}
+{"at": [3, 125, 230, 365, 605, 740, 770, 830, 905], "len": [120, 105, 135, 240, 135, 30, 60, 75, 120], "hide": [], "lines": [["Nine o'clock at night. And the Wi-Fi... dies.", "panicked horror movie narrator, then a dramatic scream on dies"], ["Doors open. Strange people come out of the rooms.", "fast excited whisper"], ["Who are you? I'm your brother. Since when?", "quick confused comedy dialogue, high energy"], ["They light a candle. They play a game. Grandpa tells a story. He has been here the whole time!", "warm and getting more and more excited, then totally shocked shout"], ["They laugh. They eat. It's the best night of the year.", "glowing, happy, thrilled"], ["And then...", "slow, ominous"], ["Wi-Fi's back!", "screaming with joy"], ["Good night, Grandpa.", "quiet, lonely, a little sad"], ["But look who turned it off.", "mischievous excited whisper, laughing"]]}
