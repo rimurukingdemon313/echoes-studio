@@ -63,3 +63,4 @@ does not go bad, why cats land on their feet, how fast lightning is, why wombats
 - [x] ROUND, LAG, DOOR: square world, after BLOCKS passed 1,100 views
 - [x] FOLD part 2: the one who folds his world is himself; then that world gets a crease too (part 3 is open)
 - [x] LOOPS 2: cups (follow the ball), chase (dragon, knight, chicken), eaten (fish in fish), pile (one is upside down)
+- [ ] Written, in films/next, waiting for a voice (send after 08:00 UTC, epics first): SHADOW (it fights while he sleeps), HEAVY (a sword that weighs your lies), NAP (the strongest man only wants to sleep), DIG (straight down, out of the sky), ELBOWS (a square-world update), BUTTON (it is a doorbell)
