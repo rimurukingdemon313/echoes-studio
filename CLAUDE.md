@@ -19,7 +19,7 @@ They are switched off. Leave them alone.
 
 ## The daily film job
 
-YouTube takes about **10 uploads in 24 hours** from this channel (it refused the eleventh on 27 December 2026). So a day is **one film and nine shorts**, 2.5 hours apart, and every place goes to the strongest finished short: put the strongest first in `queue.json`. The writing target is at least **two films and six shorts a day**: two stories and two
+YouTube takes about **10 uploads in 24 hours** from this channel (it refused the eleventh on 27 December 2026). So a day is **one film and nine shorts**, 2.5 hours apart, and every place goes to the strongest finished short: put the strongest first in `queue.json`. The writing target is at least **two films and six shorts a day**: two stories and two mini stories (shorts of their own, 15 to 30 seconds, no film). Each story gives one film (2 to 3 minutes)
 and two shorts (15 to 35 seconds, different moments, each starting on a joke). Quality comes first. A
 second film that is not good yet waits for tomorrow; an empty slot costs less than a bad film.
 
@@ -84,6 +84,6 @@ It only shows what winners share, not what guarantees a win, so check it against
 - **It works without sound and without English.** The joke is a picture, the words only help.
 - **Titles of 5 to 8 words that open a question:** "Why ...", "X vs. Y", "He caught a spider. Then its dad showed up".
 - **End on the last joke** so that it loops. No title card, no goodbye.
-- **Do not publish several at once.** Shorts sent minutes apart got 1 or 2 views; the ones sent alone got hundreds.
+- **Space them out, to be safe.** Of our first six shorts, the last two of a burst of nine uploads got 1 or 2 views while the others got hundreds. Too few to know why.
 - Never copy another channel's story, words or characters. Learn the shape, tell our own.
 - Never buy views, likes or comments, and never use misleading titles: YouTube removes channels for it.
