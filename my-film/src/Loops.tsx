@@ -6,10 +6,10 @@ import { Cut, Film, PAPER, Shot } from "./paper";
 import { GOLD, INK, Put } from "./mini";
 import { Mug } from "./Minis6";
 
-const TAU = Math.PI * 2, mod = (v: number, n: number) => ((v % n) + n) % n, w = (f: number, N: number, times: number, ph = 0) => Math.sin((f / N * times + ph) * TAU);
-const ease = (u: number) => u * u * (3 - 2 * u);
+export const TAU = Math.PI * 2, mod = (v: number, n: number) => ((v % n) + n) % n, w = (f: number, N: number, times: number, ph = 0) => Math.sin((f / N * times + ph) * TAU);
+export const ease = (u: number) => u * u * (3 - 2 * u);
 const wool = (rx: number, ry: number, n: number, cy = 0, q = 0.62) => { const p = Array.from({ length: n + 1 }, (_, i) => { const a = (i / n) * TAU - Math.PI / 2; return [Math.cos(a) * rx, cy + Math.sin(a) * ry]; }); return `M${p[0][0]} ${p[0][1]}` + p.slice(1).map(([x, y], i) => { const r = Math.hypot(x - p[i][0], y - p[i][1]) * q; return `A${r} ${r} 0 0 1 ${x} ${y}`; }).join("") + "Z"; };
-const Sky: React.FC<{ c: string }> = ({ c }) => <rect x={-300} y={-900} width={2520} height={3200} fill={c} filter="url(#disc)" />;
+export const Sky: React.FC<{ c: string }> = ({ c }) => <rect x={-300} y={-900} width={2520} height={3200} fill={c} filter="url(#disc)" />;
 
 // ---------- 1. SHEEP: a cloud becomes a sheep in ten steps. Which number is the first sheep?
 export const SHEEP_LEN = 600; const ST = 54;
@@ -89,6 +89,6 @@ const Wheel: React.FC<{ f: number }> = ({ f }) => {
     <Put x={724} y={1118 - Math.abs(Math.sin(run)) * 10} s={0.86} rot={-3}><Cut><path d={`M-40 -30L${-40 + Math.sin(run) * 40} 8M40 -30L${40 - Math.sin(run) * 40} 8`} stroke="#F0A080" strokeWidth={26} strokeLinecap="round" /></Cut><Cut><circle cx={-84} cy={-190} r={36} fill="#E89A4A" /><circle cx={84} cy={-190} r={36} fill="#E89A4A" /><path d="M-128 -100Q-128 -216 0 -216Q128 -216 128 -100Q124 -14 0 -14Q-124 -14 -128 -100Z" fill="#F0B060" stroke="#FFDCA0" strokeWidth={6} /><ellipse cx={0} cy={-66} rx={82} ry={50} fill="#FFF0D8" /></Cut>{f < 40 && [-1, 1].map((d) => <circle key={d} cx={78 * d} cy={-84} r={38 * (1 - f / 40)} fill="#FFC8A0" />)}<Mug f={f} y={-128} s={0.62} lid="#F0B060" mouth={0.9} open={f >= 206 ? clamp((f - 206) / 10) : f < 40 ? 0.12 + 0.12 * Math.abs(Math.sin(f / 2.5)) : 0.05} brow={eat ? -0.6 : 0.5} blink={f < 14 ? 1 : 0} look={[f > 160 ? 1 : 0.4, f > 160 ? 0 : -0.3]} /></Put></g></g>;
 };
 
-const one = (len: number, D: React.FC<{ f: number }>, audio: string): React.FC => { const S: Shot[] = [[len, D, () => 960]]; return () => <Film still shots={S} audio={audio} />; };
+export const one = (len: number, D: React.FC<{ f: number }>, audio: string): React.FC => { const S: Shot[] = [[len, D, () => 960]]; return () => <Film still shots={S} audio={audio} />; };
 export const LOOPS: [string, React.FC, number][] = [["Sheep-short", one(SHEEP_LEN, Sheepy, "sheep"), SHEEP_LEN], ["Cats-short", one(CATS_LEN, Cats, "cats"), CATS_LEN], ["Smiles-short", one(SMILE_LEN, Smiles, "smiles"), SMILE_LEN], ["Deep-short", one(DEEP_LEN, Deep, "deep"), DEEP_LEN], ["Waves-short", one(WAVES_LEN, Waves, "waves"), WAVES_LEN], ["Wheel-short", one(WHEEL_LEN, Wheel, "wheel"), WHEEL_LEN]];
 void PAPER; export type { P };

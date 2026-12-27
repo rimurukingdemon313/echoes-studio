@@ -297,6 +297,30 @@
   "ok": "27 Dec 2026"
  },
  {
+  "slug": "cups-short",
+  "comp": "Cups-short",
+  "kind": "short",
+  "frames": 480,
+  "start": 0,
+  "audio": "cups",
+  "silent": true,
+  "speed": 1.0,
+  "title": "A, B or C? 👀 #puzzle",
+  "description": "Not a true story. Probably. Three cups, one ball. No tricks: it can be followed.\n\nPaper world and music made in code, with AI help.\n\n#shorts #puzzle #focus #braingame #animation",
+  "tags": [
+   "cup game",
+   "puzzle",
+   "focus test",
+   "shell game",
+   "brain game",
+   "loop",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Follow the BALL",
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "lag-short",
   "comp": "Lag-short",
   "kind": "short",
@@ -444,6 +468,30 @@
   "ok": "27 Dec 2026"
  },
  {
+  "slug": "chase-short",
+  "comp": "Chase-short",
+  "kind": "short",
+  "frames": 240,
+  "start": 0,
+  "audio": "chase",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Who is chasing WHO? 🐉 #loop",
+  "description": "Not a true story. Probably. The dragon wants the knight, the knight wants the chicken, the chicken wants the dragon.\n\nPaper world and music made in code, with AI help.\n\n#shorts #dragon #knight #satisfying #animation",
+  "tags": [
+   "dragon",
+   "knight",
+   "chicken",
+   "infinite loop",
+   "chase",
+   "satisfying",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Who is chasing WHO?",
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "npc-short",
   "comp": "Npc-short",
   "kind": "short",
@@ -562,6 +610,30 @@
    "satisfying",
    "shorts"
   ],
+  "ok": "27 Dec 2026"
+ },
+ {
+  "slug": "eaten-short",
+  "comp": "Eaten-short",
+  "kind": "short",
+  "frames": 240,
+  "start": 0,
+  "audio": "eaten",
+  "silent": true,
+  "speed": 1.0,
+  "title": "There is ALWAYS a bigger fish 🐟 #satisfying",
+  "description": "Not a true story. Probably. Lunch, and lunch's lunch.\n\nPaper world and music made in code, with AI help.\n\n#shorts #fish #ocean #satisfying #animation",
+  "tags": [
+   "fish",
+   "ocean",
+   "infinite zoom",
+   "bigger fish",
+   "loop",
+   "satisfying",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "ALWAYS a bigger one",
   "ok": "27 Dec 2026"
  },
  {
@@ -795,6 +867,30 @@
   ],
   "hook": "The CIA hired a CAT",
   "speed": 1.2,
+  "ok": "27 Dec 2026"
+ },
+ {
+  "slug": "pile-short",
+  "comp": "Pile-short",
+  "kind": "short",
+  "frames": 300,
+  "start": 0,
+  "audio": "pile",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Did you see the weird one? 👀 #loop",
+  "description": "Not a true story. Probably. Everybody stands on somebody. One of them has questions.\n\nPaper world and music made in code, with AI help.\n\n#shorts #gaming #puzzle #satisfying #animation",
+  "tags": [
+   "spot the odd one",
+   "blocky world",
+   "tower",
+   "gaming animation",
+   "loop",
+   "satisfying",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "One is doing it WRONG",
   "ok": "27 Dec 2026"
  },
  {
