@@ -107,3 +107,18 @@ thumbnails, stories or wording.
 `cd my-film && npm ci`; Python needs `numpy` (and `soundfile` only for voice tests). `python3 sound/<name>.py` writes `public/<name>.wav`, which is never
 committed; a drawing needs one there, so copy any other wav for a first look. `bash my-film/sheets.sh "Run-short 600" "Lava-short 600"` draws 24
 pictures of each onto one sheet in `out/`. Start `films.yml` with `upload` off to get the finished file on the branch `preview-<slug>`.
+
+## The daily mix (owner's order, 27 December: views decide)
+
+Of ten uploads aim for about four epic ones (one against one, monsters, a calm
+hero with a hidden power), two from the block world, two comedies or odd facts,
+one silent riddle or loop, and one experiment (a song, a new voice, a new look).
+Move the shares towards whatever the view counts favour, never to a single kind.
+
+- Our own characters only. Borrow the shape of a famous fight, never its names,
+  faces, logos or music.
+- Heroes come back: the paper-folding boy (`Fold.tsx`), the brother who becomes
+  what breaks him, Red and Blue (`Epic.tsx`). A series needs the same faces.
+- `voice/<name>.json` may carry `"speaker"` (a Gemini voice, default Puck) and
+  `"tone"`. Epic stories use the deep "Algenib"; comedies stay with Puck.
+- Invented stories say "Not a true story. Probably." in the description.

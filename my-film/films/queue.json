@@ -336,6 +336,30 @@
   "ok": "27 Dec 2026"
  },
  {
+  "slug": "brother-short",
+  "comp": "Brother-short",
+  "kind": "short",
+  "frames": 1350,
+  "start": 0,
+  "audio": "brother",
+  "voice": "brother",
+  "speed": 1.15,
+  "hook": "It took the WRONG one",
+  "title": "It picked the wrong brother 😈",
+  "description": "Not a true story. Probably. A monster, a village and a boy who does not stay broken. What breaks him, he becomes.\n\nPaper world made in code, with AI help.\n\n#shorts #monster #epic #anime #story",
+  "tags": [
+   "monster",
+   "epic story",
+   "overpowered",
+   "anime",
+   "brothers",
+   "paper animation",
+   "story",
+   "aura",
+   "shorts"
+  ]
+ },
+ {
   "slug": "swords-short",
   "comp": "Swords-short",
   "kind": "short",
@@ -380,6 +404,29 @@
   ],
   "speed": 1.0,
   "ok": "27 Dec 2026"
+ },
+ {
+  "slug": "earth-short",
+  "comp": "Earth-short",
+  "kind": "short",
+  "frames": 1065,
+  "start": 0,
+  "audio": "earth",
+  "voice": "earth",
+  "speed": 1.1,
+  "hook": "STRONGEST vs. STRONGEST",
+  "title": "They split the Earth 🌍💥",
+  "description": "Not a true story. Probably. The two strongest men alive finally fight. Then one of them gets hungry.\n\nPaper world made in code, with AI help.\n\n#shorts #strongest #fight #epic #funny",
+  "tags": [
+   "strongest",
+   "one vs one",
+   "epic fight",
+   "split the earth",
+   "funny animation",
+   "paper animation",
+   "anime",
+   "shorts"
+  ]
  },
  {
   "slug": "flock-short",

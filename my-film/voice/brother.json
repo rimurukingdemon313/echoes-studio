@@ -1,73 +1,18 @@
-{
- "at": [
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0
- ],
- "speaker": "Algenib",
- "tone": "Read this like the deep, gravelly narrator of an epic film trailer. Slow and quiet at first, then huge. Leave silence before the big words",
+{"at": [3, 140, 260, 365, 455, 560, 650, 740, 845, 935, 980, 1070, 1160],
+ "len": [135, 120, 105, 90, 105, 90, 90, 105, 90, 45, 90, 90, 195],
+ "hide": [],
  "lines": [
-  [
-   "Every year... the monster eats one child.",
-   "very low, slow and grim, almost a whisper"
-  ],
-  [
-   "This year, it picked his little brother.",
-   "quiet anger, stress on brother"
-  ],
-  [
-   "So he went in alone. With a stick.",
-   "dry and short, a tiny smile on the last three words"
-  ],
-  [
-   "The claws tore him in half!",
-   "sudden, loud and fast"
-  ],
-  [
-   "He stood up. Made of iron.",
-   "calm and proud, a long pause in the middle"
-  ],
-  [
-   "The fire melted the iron!",
-   "loud and urgent"
-  ],
-  [
-   "He stood up. Made of fire.",
-   "even calmer and deeper, a long pause in the middle"
-  ],
-  [
-   "The monster took one step back.",
-   "amazed whisper"
-  ],
-  [
-   "Then it swallowed him whole!",
-   "shouted, shocked"
-  ],
-  [
-   "Big mistake.",
-   "very quiet, dark and amused"
-  ],
-  [
-   "What breaks him... he becomes.",
-   "slow and powerful, every word heavy"
-  ],
-  [
-   "And the mountain split in two!",
-   "huge, triumphant roar"
-  ],
-  [
-   "So now, every year... the monster eats one cake.",
-   "warm and soft, amused, like the end of a bedtime story"
-  ]
- ]
-}
+  ["Every year... the monster eats one child.", "very low, slow and grim, almost a whisper"],
+  ["This year, it picked his little brother.", "quiet anger, stress on brother"],
+  ["So he went in alone. With a stick.", "dry and short, a tiny smile on the last three words"],
+  ["The claws tore him in half!", "sudden, loud and fast"],
+  ["He stood up. Made of iron.", "calm and proud, a long pause in the middle"],
+  ["The fire melted the iron!", "loud and urgent"],
+  ["He stood up. Made of fire.", "even calmer and deeper, a long pause in the middle"],
+  ["The monster took one step back.", "amazed whisper"],
+  ["Then it swallowed him whole!", "shouted, shocked"],
+  ["Big mistake.", "very quiet, dark and amused"],
+  ["What breaks him... he becomes.", "slow and powerful, every word heavy"],
+  ["And the mountain split in two!", "huge, triumphant roar"],
+  ["So now, every year... the monster eats one cake.", "warm and soft, amused, like the end of a bedtime story"]
+]}

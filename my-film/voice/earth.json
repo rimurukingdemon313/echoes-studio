@@ -1,68 +1,17 @@
-{
- "at": [
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0,
-  0
- ],
- "speaker": "Algenib",
- "tone": "Read this like an epic fight announcer with a deep voice. Tense, then enormous, then completely flat for the joke at the end",
+{"at": [3, 110, 170, 260, 350, 440, 560, 590, 680, 785, 860, 920],
+ "len": [105, 60, 90, 90, 90, 120, 30, 90, 105, 75, 60, 150],
+ "hide": [],
  "lines": [
-  [
-   "The two strongest men alive hate each other.",
-   "low, tense, slow"
-  ],
-  [
-   "Red can punch through a mountain.",
-   "proud, heavy"
-  ],
-  [
-   "Blue can cut the ocean in half.",
-   "cold, sharp, quiet"
-  ],
-  [
-   "Today... they finally fight.",
-   "whisper full of tension"
-  ],
-  [
-   "First hit. The clouds are gone!",
-   "loud, fast"
-  ],
-  [
-   "Second hit. The Moon moves!",
-   "louder, amazed"
-  ],
-  [
-   "Third hit...",
-   "tiny breathless whisper"
-  ],
-  [
-   "the Earth splits in HALF!",
-   "enormous roar"
-  ],
-  [
-   "Red takes one half. Blue takes the other.",
-   "calm, tired, matter of fact"
-  ],
-  [
-   "Finally. Peace.",
-   "deep satisfied sigh"
-  ],
-  [
-   "Then Red gets hungry.",
-   "suspicious, slow"
-  ],
-  [
-   "And his fridge... is on Blue's half.",
-   "completely flat and serious, a long pause in the middle"
-  ]
- ]
-}
+  ["The two strongest men alive hate each other.", "low, tense, slow"],
+  ["Red can punch through a mountain.", "proud, heavy"],
+  ["Blue can cut the ocean in half.", "cold, sharp, quiet"],
+  ["Today... they finally fight.", "whisper full of tension"],
+  ["First hit. The clouds are gone!", "loud, fast"],
+  ["Second hit. The Moon moves!", "louder, amazed"],
+  ["Third hit...", "tiny breathless whisper"],
+  ["the Earth splits in HALF!", "enormous roar"],
+  ["Red takes one half. Blue takes the other.", "calm, tired, matter of fact"],
+  ["Finally. Peace.", "deep satisfied sigh"],
+  ["Then Red gets hungry.", "suspicious, slow"],
+  ["And his fridge... is on Blue's half.", "completely flat and serious, a long pause in the middle"]
+]}

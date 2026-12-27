@@ -54,3 +54,8 @@ he sleeps), KRAKEN (eight arms, eight swords, one bored cook), NINJA CAT against
 
 Facts, each with an invented hero, looked up in two sources before writing: why octopuses have three hearts, why flamingos are pink, why honey
 does not go bad, why cats land on their feet, how fast lightning is, why wombats make cubes, which animal cannot jump, what a lion's mane is for.
+- [x] FLOCK: how many sheep are real (silent riddle)
+- [x] FOLD part 1: the boy who never looked up
+- [x] BROTHER: what breaks him, he becomes
+- [x] EARTH: strongest against strongest, and the fridge
+- [ ] FOLD part 2: who is folding his world
