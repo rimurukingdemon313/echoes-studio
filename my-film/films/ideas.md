@@ -47,3 +47,10 @@ LEFT SHOE (lost his partner), CLOUD AND CACTUS (she can only cry on him), KEY (t
 Block-game stories (the owner asked for them on 27 December; our own cube world and characters, never another game's name, logo or figures):
 TOWER (the noob and the hundred levels), NPC (one sentence for ten years), BOSS (the final boss has a daughter), LAVA (no words: the lava only
 wants to give his hat back). Next: TYCOON (one lemon), BLOCK LOVE (she is a cube, he is a ball), GLITCH (stuck in a wall), LAST PLAYER (the server closes).
+
+Fights and chases (the owner's favourite of 27 December: SWORDS, the thin runner who jumps on the dragon): next WOLF (he outruns the wolf over the
+roofs; the wolf only wants the red hood back), LION (gladiator against a lion with a thorn: the old tale of Androcles), GIANT (up a giant's sleeve while
+he sleeps), KRAKEN (eight arms, eight swords, one bored cook), NINJA CAT against the vacuum, SWORDS 2 (the pink and the blue dragon).
+
+Facts, each with an invented hero, looked up in two sources before writing: why octopuses have three hearts, why flamingos are pink, why honey
+does not go bad, why cats land on their feet, how fast lightning is, why wombats make cubes, which animal cannot jump, what a lion's mane is for.

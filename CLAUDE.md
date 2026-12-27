@@ -91,6 +91,31 @@ It only shows what winners share, not what guarantees a win, so check it against
 - **Three shapes that work** (looked up on 27 December 2026 at the owner's request; 26 and 35 million views each for the two examples):
   a real odd fact with an invented hero and a rival (REDSHIP; the description says exactly which part is real);
   a small poor hero who gives something away and gets it back (COIN); a loop without a single word (FALL, ZOOM: `"silent": true`).
+- **Movement carries it.** People run, jump, slide, climb and fight with real poses (`Slim` in `Swords.tsx`, `Ninja` in `Action.tsx`), on a road
+  or a back that runs away from us, with the camera shaking on every hit. A fight has a rhythm, a silence and a kind, funny reason at the end.
+  No blood, nobody hurt: the dragon only had an itchy label. Hide the clue where a second viewing finds it.
 - **Old tales are free.** Greek myths, fables and fairy tales belong to everybody (HORSE, MIDAS, MEDUSA). Tell them our way, with our twist.
 - Never copy another channel's story, words or characters. Learn the shape, tell our own.
 - Never buy views, likes or comments, and never use misleading titles: YouTube removes channels for it.
+
+## When one short takes off
+
+"Takes off" means at least five times the middle views of the shorts that are equally old. Then, the same day:
+
+1. Write down in `my-film/films/ideas.md` what it had that the others did not (hero, danger, first picture, title shape, counting, length).
+2. Make two or three new stories from that: the same hero in a new problem, the same danger with a new hero, or its next chapter. Each has its own
+   first picture, its own turn and its own colours. Never the same film again under another title.
+3. Put them near the front of the queue, one a day, not in a row.
+4. Keep every other kind going: of ten uploads a day at most four belong to the winner's family. The rest stay mixed: facts, animals, love,
+   fights, the block world, old legends, food and things, loops without words, dances.
+
+## The owner is away (from 27 December 2026, perhaps for two months)
+
+They asked for ten uploads a day without a stop, every kind of story, everything decided here, and no questions. So:
+
+- The queue publishes by itself on GitHub. Keep between 20 and 60 finished shorts in it, so that days without a writer do not leave a gap.
+- A run that was cut off (usage limit, crash) is picked up by the next one: read `git log`, `git status` and the queue first and finish what is half done.
+- Quality still beats number. YouTube does not pay channels that look mass-produced, and pay is the owner's goal: vary worlds, heroes, colours,
+  first pictures and jokes, and leave a place empty before filling it with a weak copy.
+- Music is ours, made in `sound/`. Never use a known song, a known character or a game's name or logo: a copyright strike can end the channel.
+- Still never without the owner: spending money, changing `PRIVACY`, other repositories, buying views.

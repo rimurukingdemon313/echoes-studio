@@ -38,6 +38,11 @@ thumbnails, stories or wording.
 - **Shorts** are 1080x1920, 15 to 35 seconds, no bars: the same scenes through `Tall`. Each shot's third
   value is the x the short looks at; keep the face and the joke inside 400 either side of it. The joke
   must be on screen in the first second. Two shorts of one film use different moments.
+- What a short really shows of the stage: x 570 to 1350, y -80 to 1330. Keep faces and hands inside x 620 to 1300, y 230 to 1250; two people side by
+  side are about 0.6 as large as one alone. Captions stand near y 145: cards and counters go above y 0 (without a narrator) or below y 300.
+- A short without words has `"silent": true` in the queue and its own component with `Film` (see `Fall.tsx`, `Action.tsx`, `Swords.tsx`). `"timer": 20`
+  shows a countdown. `Big` is for paper larger than the screen; use it or the `disc` filter for huge shapes, `Cut` leaves a seam in them.
+- Mini stories: `films/layout.py <name>` sets the pictures from the recording, `build()` in `mini.tsx` joins one picture to each line, `say` moves the mouth.
 - **Every film has the narrator**, voice "Puck" (see `voice/record.py`), approved by the owner. Music and sound effects are made in code (see `sound/`), so they are safe on
   YouTube. Never use downloaded music or samples.
 - Everything is drawn in code in Remotion. No AI video, no stock footage.
