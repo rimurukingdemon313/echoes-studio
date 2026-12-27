@@ -15,7 +15,7 @@ import numpy as np
 HERE = pathlib.Path(__file__).parent
 # The same voice in several models. Each has its own free daily allowance; the approved one comes first.
 MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
-film = sys.argv[1]
+film = sys.argv[1]; BY = {}  # who recorded it, when it was not Gemini
 SCRIPT = json.loads((HERE / f"{film}.json").read_text()); LINES = SCRIPT["lines"]; SOUND = HERE / f"{film}.m4a"
 VOICE = SCRIPT.get("speaker", "Puck")  # Puck is the channel's narrator; epic stories may name another of Gemini's voices
 TONE = SCRIPT.get("tone", "Read this like a lively young man telling his best friend a crazy true story. Whisper, laugh, get excited, and change your tone with every sentence")
@@ -62,7 +62,7 @@ def record():
         try:
             pcm = b"".join(ask(MODELS[0], LINES[i:i + size]) for i in range(0, len(LINES), size)); print("recorded with", MODELS[0]); return pcm
         except Spent as e: print("::notice::no recording from", e); MODELS.pop(0)
-    if VOICE != "Puck": print("::warning::Gemini is used up for today; the free voice cannot do this speaker, so it waits for tomorrow"); sys.exit(0)
+    global BY; BY = {"by": "understudy"}
     print("::warning::Gemini is used up for today, so the free voice records this one", flush=True)
     subprocess.run([sys.executable, HERE / "imitate.py", HERE / f"{film}.json", "/tmp/imitation.wav"], check=True)
     return subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "/tmp/imitation.wav", "-ar", "48000", "-ac", "1", "-f", "s16le", "-"], capture_output=True, check=True).stdout
@@ -109,5 +109,5 @@ for attempt in range(3):
 else: sys.exit("three recordings in a row did not match the script")
 r = lambda v: round(float(v), 3)
 lines = [[r(min(t[0] for t, (_, k) in zip(at, shown) if k == n)), r(max(t[1] for t, (_, k) in zip(at, shown) if k == n))] for n in range(len(LINES))]
-(HERE / f"{film}.times.json").write_text(json.dumps({"seconds": r(seconds), "lines": lines, "words": [[w, r(t[0]), r(t[1]), n] for (w, n), t in zip(shown, at)]}, ensure_ascii=False) + "\n")
+(HERE / f"{film}.times.json").write_text(json.dumps({**BY, "seconds": r(seconds), "lines": lines, "words": [[w, r(t[0]), r(t[1]), n] for (w, n), t in zip(shown, at)]}, ensure_ascii=False) + "\n")
 print("lines:", lines)

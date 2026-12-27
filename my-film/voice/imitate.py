@@ -2,8 +2,9 @@
 
     python imitate.py <film>.json <out.wav>
 
-Runs only when Gemini has nothing left for the day. Every line is recorded a few times and the liveliest take that says
-the right words stays. Slow: about ten times the length of the narration.
+Runs only when Gemini has nothing left for the day. For every line it looks through all our earlier recordings of the same
+narrator for the lines spoken with the most similar feeling ("whisper", "shouted", "deadpan") and copies how THOSE sound.
+Every line is recorded a few times and the liveliest take that says the right words stays.
 """
 import json, os, pathlib, re, subprocess, sys, tempfile, time
 HERE, ENV = pathlib.Path(__file__).parent, pathlib.Path(tempfile.gettempdir()) / "understudy"
@@ -18,10 +19,28 @@ if "UNDERSTUDY" not in os.environ:
 import librosa, numpy as np, soundfile as sf, torch
 from chatterbox.tts_turbo import ChatterboxTurboTTS
 from faster_whisper import WhisperModel
-lines = json.loads(pathlib.Path(sys.argv[1]).read_text())["lines"]
-ref = tempfile.gettempdir() + "/narrator.wav"
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-t", "14", "-i", HERE / "emu.m4a", "-ar", "24000", "-ac", "1", ref], check=True)
-m = ChatterboxTurboTTS.from_pretrained(device="cpu"); m.prepare_conditionals(ref); ear = WhisperModel("small.en", compute_type="int8")
+script = json.loads(pathlib.Path(sys.argv[1]).read_text()); lines, speaker = script["lines"], script.get("speaker", "Puck")
+SR = 24000; library = []  # every line this narrator has spoken: (words of its feeling, sound)
+for t in sorted(HERE.glob("*.times.json")):
+    n = t.name[:-11]; times = json.loads(t.read_text()); old = json.loads((HERE / f"{n}.json").read_text())
+    if old.get("speaker", "Puck") != speaker or times.get("by") or not (HERE / f"{n}.m4a").exists(): continue  # never copy a copy
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", HERE / f"{n}.m4a", "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+    for (_, feel), (a, b) in zip(old["lines"], times["lines"]):
+        if b - a > 0.6: library.append((set(re.findall(r"[a-z]{4,}", feel.lower())), x[max(0, int((a - 0.05) * SR)):int((b + 0.08) * SR)]))
+if sum(len(x) for _, x in library) < 12 * SR: sys.exit(f"too few recordings of {speaker} to copy")
+rare = {w: 1 / sum(w in f for f, _ in library) ** 0.5 for f, _ in library for w in f}
+
+
+def like(feel, path):
+    """A reference of about ten seconds: the earlier lines that feel most like this one."""
+    want = set(re.findall(r"[a-z]{4,}", feel.lower())); got = []
+    for f, x in sorted(library, key=lambda l: -sum(rare[w] for w in want & l[0])):
+        got += [x, np.zeros(int(0.18 * SR), np.float32)]
+        if sum(map(len, got)) > 9 * SR: break
+    sf.write(path, np.concatenate(got)[:14 * SR], SR); return path
+
+
+m = ChatterboxTurboTTS.from_pretrained(device="cpu"); ear = WhisperModel("small.en", compute_type="int8")
 words = lambda t: re.findall(r"[a-z0-9]+", re.sub(r"\[.*?\]|<.*?>|['\u2019,]", "", t.lower()))
 
 
@@ -34,7 +53,8 @@ def wrong(a, b):
 
 
 out = []
-for n, (text, _) in enumerate(lines):
+for n, (text, feel) in enumerate(lines):
+    m.prepare_conditionals(like(feel, tempfile.gettempdir() + "/narrator.wav"))
     say, best = re.sub(r"<(\w+)>", r"[\1]", text), None
     for take in range(3):
         torch.manual_seed(100 * n + take); x = m.generate(say, temperature=0.8 + 0.06 * take).squeeze().numpy()
