@@ -22,6 +22,7 @@ import { SWORDS_LEN, SwordsShort } from "./Swords";
 import { BROTHER_, EARTH_ } from "./Epic";
 import { LOOPS } from "./Loops";
 import { LOOPS2 } from "./Loops2";
+import { RIDDLES } from "./Riddles";
 import { DOOR_, LAG_, ROUND_ } from "./Blocks2";
 import { FOLD2_LEN, Fold2Short } from "./Fold2";
 import { FOLD_LEN, FoldShort } from "./Fold";
@@ -88,7 +89,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Pigeons-short" component={Pigeons} durationInFrames={lengthOf(MINIS.pigeons.shots)} fps={FPS} width={1080} height={1920} />
   {[["Round-short", ROUND_], ["Lag-short", LAG_], ["Door-short", DOOR_], ["Brother-short", BROTHER_], ["Earth-short", EARTH_], ["Dino-short", DINO_], ["Tower-short", TOWER_], ["Npc-short", NPC_], ["Boss-short", BOSS_], ["Catcourt-short", COURT_], ["Parrot-short", PARROT_], ["Snail-short", SNAIL_], ["Pencil-short", PENCIL_], ["Ghost-short", GHOST_], ["Wifi-short", WIFI_], ["Pizza-short", PIZZA_], ["Mars-short", MARS_], ["Catspy-short", SPY_], ["Rabbits-short", RABBITS_], ["Chip-short", CHIP_], ["Aura-short", AURA_], ["Coin-short", COIN_], ["Redship-short", REDSHIP_], ["Battery-short", BATTERY_], ["Snowman-short", SNOWMAN_], ["Thief-short", THIEF_], ["Horse-short", HORSE_], ["Midas-short", MIDAS_], ["Medusa-short", MEDUSA_], ["Toast-short", TOAST_], ["Robotvac-short", ROBOTVAC_], ["Volcano-short", VOLCANO_], ["Egg-short", EGG_], ["Eclipse-short", ECLIPSE_], ["Magnet-short", MAGNET_], ["Icarus-short", ICARUS_], ["Nobody-short", NOBODY_], ["Plane-short", PLANE_]].map(([id, m]) => { const q = m as typeof DINO_; return <Composition key={q.name} id={id as string} component={() => <Tall>{q.el}</Tall>} durationInFrames={q.frames} fps={FPS} width={1080} height={1920} />; })}
   <Composition id="Zoom-short" component={() => <Tall><ZoomShort /></Tall>} durationInFrames={ZOOM_LEN} fps={FPS} width={1080} height={1920} />
-  {[...LOOPS, ...LOOPS2].map(([id, C, len]) => <Composition key={id} id={id} component={() => <Tall><C /></Tall>} durationInFrames={len} fps={FPS} width={1080} height={1920} />)}
+  {[...LOOPS, ...LOOPS2, ...RIDDLES].map(([id, C, len]) => <Composition key={id} id={id} component={() => <Tall><C /></Tall>} durationInFrames={len} fps={FPS} width={1080} height={1920} />)}
   <Composition id="Fold-short" component={() => <Tall><FoldShort /></Tall>} durationInFrames={FOLD_LEN} fps={FPS} width={1080} height={1920} />
   <Composition id="Fold2-short" component={() => <Tall><Fold2Short /></Tall>} durationInFrames={FOLD2_LEN} fps={FPS} width={1080} height={1920} />
   <Composition id="Flock-short" component={() => <Tall><FlockShort /></Tall>} durationInFrames={FLOCK_LEN} fps={FPS} width={1080} height={1920} />

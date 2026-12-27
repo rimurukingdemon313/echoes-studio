@@ -443,6 +443,30 @@
   "ok": "27 Dec 2026"
  },
  {
+  "slug": "rps-short",
+  "comp": "Rps-short",
+  "kind": "short",
+  "frames": 360,
+  "start": 0,
+  "audio": "rps",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Rock, paper or scissors? ✂️ #loop",
+  "description": "Not a true story. Probably. The oldest fight in the world, and nobody has won it yet.\n\nPaper world and music made in code, with AI help.\n\n#shorts #rockpaperscissors #fight #loop #animation",
+  "tags": [
+   "rock paper scissors",
+   "fight",
+   "tournament",
+   "loop",
+   "satisfying",
+   "who wins",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Who would you PICK?",
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "sheep-short",
   "comp": "Sheep-short",
   "kind": "short",
@@ -563,6 +587,30 @@
   "start": 0,
   "silent": true,
   "speed": 1.0,
+  "ok": "27 Dec 2026"
+ },
+ {
+  "slug": "spy-short",
+  "comp": "Spy-short",
+  "kind": "short",
+  "frames": 390,
+  "start": 0,
+  "audio": "spy",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Find the CAT 🐱 #puzzle",
+  "description": "Not a true story. Probably. Thirty penguins. Well, twenty-nine.\n\nPaper world and music made in code, with AI help.\n\n#shorts #puzzle #cat #penguin #animation",
+  "tags": [
+   "find the cat",
+   "hidden object",
+   "puzzle",
+   "penguin",
+   "spot the odd one",
+   "brain game",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "One is NOT a penguin",
   "ok": "27 Dec 2026"
  },
  {
@@ -819,6 +867,30 @@
    "comedy"
   ],
   "thumb": "Moon-thumb",
+  "ok": "27 Dec 2026"
+ },
+ {
+  "slug": "ropes-short",
+  "comp": "Ropes-short",
+  "kind": "short",
+  "frames": 420,
+  "start": 0,
+  "audio": "ropes",
+  "silent": true,
+  "speed": 1.0,
+  "title": "A, B or C? Save the cheese 🧀 #puzzle",
+  "description": "Not a true story. Probably. Three ropes, one cheese, one hungry mouse.\n\nPaper world and music made in code, with AI help.\n\n#shorts #puzzle #braingame #mouse #animation",
+  "tags": [
+   "rope puzzle",
+   "brain game",
+   "maze",
+   "which one",
+   "mouse",
+   "cheese",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Which rope is it?",
   "ok": "27 Dec 2026"
  },
  {
