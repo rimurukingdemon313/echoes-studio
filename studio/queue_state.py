@@ -30,12 +30,13 @@ def voiced(e):
 
 
 FILM_GAP = 84.0  # hours between two films
-# When videos go public, UTC minutes after midnight: ten times from 13:10 to 00:25, 4:10 pm to 3:25 am in Baghdad,
+# When videos go public, UTC minutes after midnight: every 45 minutes from 13:10 to 00:25, 4:10 pm to 3:25 am in Baghdad,
 # morning to evening in America. The owner's wish of 27 December 2026. YouTube itself publishes at that minute,
 # because GitHub starts its timers hours late or not at all.
-SLOTS = [13 * 60 + 10 + 75 * i for i in range(10)]
+SLOTS = [13 * 60 + 10 + 45 * i for i in range(16)]
 AHEAD = 36.0  # hours: how far ahead videos may wait on YouTube
-DAILY = 10  # YouTube refused the eleventh video within 24 hours on 27 December 2026 (uploadLimitExceeded)
+DAILY = 24  # our own ceiling. YouTube's is lower for a young channel (ten on 27 December 2026) and grows: see held()
+DAY = 86400 + 120  # YouTube counts a rolling day; two minutes for rounding
 PAUSE = HERE / "pause.json"  # written when YouTube says "enough for today"
 
 
@@ -52,12 +53,34 @@ def slot(now=None):
     return next((t for t in free if now + 900 <= t <= now + AHEAD * 3600 and t not in taken), None)
 
 
+def recent(now):
+    """When the uploads of the last 24 hours happened, oldest first."""
+    return sorted(when(v["at"]) for v in state().values() if v.get("at") and now - when(v["at"]) < DAY)
+
+
+def paused():
+    return json.loads(PAUSE.read_text()) if PAUSE.exists() else {}
+
+
+def held(now):
+    """How many uploads a day: what YouTube allowed when it last refused, for 20 hours; then try for more."""
+    p = paused()
+    return p["held"] if p.get("held") and now - p["at"] < 20 * 3600 else DAILY
+
+
 def rested(now=None):
     """May another video be uploaded now?"""
     now = time.time() if now is None else now
-    if PAUSE.exists() and now < json.loads(PAUSE.read_text())["until"]: return False
-    if sum(now - when(v["at"]) < 86400 for v in state().values() if v.get("at")) >= DAILY: return False
-    return slot(now) is not None
+    return now >= paused().get("until", 0) and len(recent(now)) < held(now) and slot(now) is not None
+
+
+def again(now=None):
+    """Seconds until the next upload is allowed, if that is soon enough for a run to wait for it. Otherwise None."""
+    now = time.time() if now is None else now
+    if not film("short"): return None
+    r, h = recent(now), held(now)
+    t = max(now, paused().get("until", 0), r[len(r) - h] + DAY if len(r) >= h else 0)
+    return int(t - now) + 30 if t - now <= 90 * 60 and slot(t) else None
 
 
 def auto(now=None):
@@ -76,7 +99,8 @@ def release(slug, why):
         del s[slug]
         save(s)
     if "xceeded" in why or "HTTP 429" in why:
-        PAUSE.write_text(json.dumps({"until": int(time.time()) + 3 * 3600, "why": " ".join(why.split())[:300]}) + "\n")
+        now = int(time.time()); full = "uploadLimitExceeded" in why
+        PAUSE.write_text(json.dumps({"until": now + (900 if full else 3 * 3600), **({"held": max(1, len(recent(now))), "at": now} if full else {}), "why": " ".join(why.split())[:300]}) + "\n")
 
 
 def film(kind):
@@ -90,6 +114,8 @@ if __name__ == "__main__":
         print(json.dumps((auto() if sys.argv[2] == "auto" else film(sys.argv[2])) or {}))
     elif sys.argv[1] == "next":
         print(next(iter(pending()), ""))
+    elif sys.argv[1] == "again":
+        print(again() or "")
     elif sys.argv[1] == "count":
         print(len(pending()))
     elif sys.argv[1] == "claim":
