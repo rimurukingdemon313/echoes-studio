@@ -15,6 +15,8 @@ API = "https://www.googleapis.com"
 CHUNK = 16 * 1024 * 1024
 
 
+FILM = "1"  # Film & Animation: what these are. Of 280 shorts that outran their channel only 4 were filed under Education
+
 def call(method, url, body=None, headers=None, ok=(200, 201)):
     req = urllib.request.Request(url, data=body, method=method, headers=headers or {})
     try:
@@ -75,7 +77,7 @@ def main(out):
         sys.exit("PRIVACY must be private, unlisted or public")
     auth = {"Authorization": "Bearer " + token()}
     body = json.dumps({
-        "snippet": {"title": meta["title"], "description": meta["description"] + (more() if meta.get("kind") == "film" else ""), "tags": meta["tags"], "categoryId": meta.get("category", "27"),
+        "snippet": {"title": meta["title"], "description": meta["description"] + (more() if meta.get("kind") == "film" else ""), "tags": meta["tags"], "categoryId": meta.get("category", FILM if meta.get("kind") else "27"),
                     "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "license": "youtube"}}).encode()
     video = out / "video.mp4"
@@ -144,8 +146,8 @@ def sync():
         # links to other films are only added at upload time, so they are kept as they are
         links = n["description"].partition("\n\nMore tiny paper wars:")
         text = e["description"] + links[1] + links[2]
-        if (n["title"], n["description"]) == (e["title"], text): continue
-        new = {"title": e["title"], "description": text, "tags": e["tags"], "categoryId": n["categoryId"], "defaultLanguage": "en", "defaultAudioLanguage": "en"}
+        if (n["title"], n["description"], n["categoryId"]) == (e["title"], text, e.get("category", FILM)): continue
+        new = {"title": e["title"], "description": text, "tags": e["tags"], "categoryId": e.get("category", FILM), "defaultLanguage": "en", "defaultAudioLanguage": "en"}
         call("PUT", f"{API}/youtube/v3/videos?part=snippet", json.dumps({"id": v["id"], "snippet": new}).encode(), auth)
         s[e["slug"]]["title"] = e["title"]; print("renamed:", e["title"])
     q.save(s)

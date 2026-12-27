@@ -183,13 +183,13 @@ export type Shot = [number, React.FC<{ f: number }>, (f: number) => number];
 /** First frame, last frame, words. Frames count from the start of the film. */
 export type Words = [number, number, string];
 export const lengthOf = (shots: Shot[]) => shots.reduce((a, s) => a + s[0], 0);
-export const Film: React.FC<{ shots: Shot[]; words?: Words[]; voice?: Voice; audio: string; over?: (f: number) => React.ReactNode }> = ({ shots, words = [], voice: v, audio, over }) => {
+export const Film: React.FC<{ shots: Shot[]; words?: Words[]; voice?: Voice; audio: string; still?: boolean; over?: (f: number) => React.ReactNode }> = ({ shots, words = [], voice: v, audio, still, over }) => {
   const f = useCurrentFrame(); let at = 0, i = 0;
   while (i < shots.length - 1 && f >= at + shots[i][0]) at += shots[i++][0];
   const Picture = shots[i][1], { tall } = useContext(View), g = f - at;
   // every new picture, and every new sentence inside one, gets a quick push of the lens; between them it keeps creeping in and swaying
   const said = v ? Math.max(0, ...v.at.filter((q, n) => q <= f && q > at + 8 && !v.hide.includes(n))) : 0, jab = (q: number, z: number) => z * Math.exp(-(f - q) * 0.22) * Math.cos((f - q) * 0.3);
-  const cam = tall ? [1.03 + Math.min(0.05, g * 0.0006) + jab(at, 0.09) + (said ? jab(said, 0.05) : 0), wave(f, 97) * 7, wave(f, 71) * 6] : undefined;
+  const cam = still ? [1.03, 0, 0] : tall ? [1.03 + Math.min(0.05, g * 0.0006) + jab(at, 0.09) + (said ? jab(said, 0.05) : 0), wave(f, 97) * 7, wave(f, 71) * 6] : undefined;
   return (<><Audio src={staticFile(`${audio}.wav`)} /><Stage cam={cam} cx={shots[i][2](f - at)} words={<>{words.map(([a, b, t]) => <Line key={a} f={f} a={a} b={b}>{t}</Line>)}{v && <Captions f={f} v={v} />}</>}><Picture f={f - at} />{over?.(f)}</Stage></>);
 };
 /** The promise of a short, on a yellow strip, there from the very first frame: people decide in a second, often without sound. */

@@ -122,3 +122,19 @@ Move the shares towards whatever the view counts favour, never to a single kind.
 - `voice/<name>.json` may carry `"speaker"` (a Gemini voice, default Puck) and
   `"tone"`. Epic stories use the deep "Algenib"; comedies stay with Puck.
 - Invented stories say "Not a true story. Probably." in the description.
+
+## What a study of 582 shorts from 60 days showed (27 December)
+
+- Channels with under 2,000 subscribers reached millions with wordless loops of
+  6 to 17 seconds and with question titles people answer in the comments. So one
+  or two loops a day (`src/Loops.tsx`, `sound/loop.py`): the last frame must run
+  into the first, checked side by side, and the question must have an answer.
+- Shorter did better: median views fell steadily from under 12 seconds to over a
+  minute. Tell a story in 15 to 30 seconds unless it earns more.
+- File everything under Film & Animation. Education was right for the first films
+  and wrong for these.
+- YouTube says hashtags are optional and publishes no thresholds. Three to five
+  honest ones; never a brand, game or character we do not show.
+- **When a video leaps** (three times the median of ours at the same age), make
+  three more of its kind within a day, each with a new idea, and move them to the
+  front. When a kind stays under 20 views three times in a row, rest it a week.
