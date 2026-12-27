@@ -14,6 +14,8 @@ for e in json.loads((HERE / "queue.json").read_text()):
     if e["kind"] not in ("film", "short"): no("kind must be film or short")
     if e["kind"] == "film" and "thumb" not in e: no("a film needs a thumb")
     if e["kind"] == "short" and e["frames"] > 1770: no("a short must be under 59 seconds")
+    if e["kind"] == "short" and not 1 <= len(e.get("hook", "ok")) <= 24: no("the hook, the words on screen at the start, must be 1 to 24 letters")
+    if not 1 <= e.get("speed", 1) <= 1.25: no("speed must be 1 to 1.25")
     if not (ROOT / "sound" / f"{e['audio']}.py").exists(): no("its sound file is missing")
     if "voice" not in e or not (ROOT / "voice" / f"{e['voice']}.times.json").exists(): print(f"{e['slug']}: waits, its narration is not recorded")
     if e["comp"] not in root: no("its composition is not in src/")

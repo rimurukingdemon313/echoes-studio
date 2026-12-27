@@ -307,6 +307,146 @@
   ]
  },
  {
+  "slug": "catspy-short",
+  "comp": "Catspy-short",
+  "kind": "short",
+  "frames": 1170,
+  "start": 0,
+  "audio": "catspy",
+  "voice": "catspy",
+  "title": "The CIA really hired a CAT.",
+  "description": "A true story. In the 1960s the CIA really tried to turn a cat into a listening device. The cost is an estimate from later writers, and the jokes are ours.\n\nSources:\nhttps://www.smithsonianmag.com/smart-news/cia-experimented-animals-1960s-too-just-ask-acoustic-kitty-180964313/\nhttps://en.wikipedia.org/wiki/Acoustic_Kitty\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #cat #spy #cia #history",
+  "tags": [
+   "cat",
+   "cia",
+   "spy",
+   "acoustic kitty",
+   "true story",
+   "funny history",
+   "weird history",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "The CIA hired a CAT",
+  "speed": 1.19
+ },
+ {
+  "slug": "wifi-short",
+  "comp": "Wifi-short",
+  "kind": "short",
+  "frames": 1020,
+  "start": 0,
+  "audio": "wifi",
+  "voice": "wifi",
+  "title": "The Wi-Fi died. Then this happened.",
+  "description": "Not a true story. Probably. And strange people came out of the rooms.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #wifi #family #funny #relatable",
+  "tags": [
+   "wifi",
+   "family",
+   "grandpa",
+   "relatable",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ],
+  "hook": "The Wi-Fi died...",
+  "speed": 1.21
+ },
+ {
+  "slug": "ghost-short",
+  "comp": "Ghost-short",
+  "kind": "short",
+  "frames": 1080,
+  "start": 0,
+  "audio": "ghost",
+  "voice": "ghost",
+  "title": "This ghost just wants to sleep.",
+  "description": "Not a true story. Probably. He lived alone for 300 years. Then the baby came.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #ghost #baby #funny #animation",
+  "tags": [
+   "ghost",
+   "baby",
+   "babysitter",
+   "funny ghost",
+   "funny animation",
+   "paper animation",
+   "wholesome",
+   "shorts"
+  ],
+  "hook": "This ghost can't sleep",
+  "speed": 1.22
+ },
+ {
+  "slug": "pencil-short",
+  "comp": "Pencil-short",
+  "kind": "short",
+  "frames": 1110,
+  "start": 0,
+  "audio": "pencil",
+  "voice": "pencil",
+  "title": "Eraser vs. PEN",
+  "description": "Not a true story. Probably. There is a war in your pencil case.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #school #homework #funny #animation",
+  "tags": [
+   "school",
+   "pencil",
+   "eraser",
+   "homework",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ],
+  "hook": "Eraser vs. PEN",
+  "speed": 1.22
+ },
+ {
+  "slug": "rabbits-short",
+  "comp": "Rabbits-short",
+  "kind": "short",
+  "frames": 1080,
+  "start": 0,
+  "audio": "rabbits",
+  "voice": "rabbits",
+  "title": "Napoleon vs. 100s of rabbits",
+  "description": "The story comes from the memoirs of General Thiebault, who did not like the man who planned the hunt. So enjoy it with a little salt.\n\nSources:\nhttps://www.mentalfloss.com/article/51364/time-napoleon-was-attacked-rabbits\nhttps://curiousrambler.com/when-napoleon-met-his-bunnyloo/\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #napoleon #rabbit #history #funny",
+  "tags": [
+   "napoleon",
+   "rabbits",
+   "funny history",
+   "weird history",
+   "history",
+   "bunny",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ],
+  "hook": "Napoleon vs. RABBITS",
+  "speed": 1.12
+ },
+ {
+  "slug": "dino-short",
+  "comp": "Dino-short",
+  "kind": "short",
+  "frames": 1275,
+  "start": 0,
+  "audio": "dino",
+  "voice": "dino",
+  "title": "Why T. rex was always angry",
+  "description": "Not a true story. Probably. The scariest animal in history can't reach his own back.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #dinosaur #trex #funny #animation",
+  "tags": [
+   "dinosaur",
+   "t rex",
+   "funny dinosaur",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "cartoon",
+   "shorts"
+  ],
+  "hook": "Why T. rex is angry",
+  "speed": 1.22
+ },
+ {
   "slug": "mars-short",
   "comp": "Mars-short",
   "kind": "short",
@@ -314,7 +454,7 @@
   "start": 0,
   "audio": "mars",
   "voice": "mars",
-  "title": "Happy birthday, robot.",
+  "title": "This robot sang to itself. On Mars.",
   "description": "A true story. In August 2013 the Curiosity rover hummed Happy Birthday on Mars, with a machine made for shaking soil samples.\n\nSources:\nhttps://svs.gsfc.nasa.gov/11331\nhttps://science.nasa.gov/resource/happy-birthday-curiosity/\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #mars #nasa #space #wholesome",
   "tags": [
    "mars",
@@ -326,30 +466,32 @@
    "wholesome",
    "paper animation",
    "shorts"
-  ]
+  ],
+  "hook": "Alone on Mars",
+  "speed": 1.18
  },
  {
-  "slug": "soup-war-short",
-  "comp": "Soup-short-2",
+  "slug": "snail-short",
+  "comp": "Snail-short",
   "kind": "short",
-  "frames": 1260,
-  "start": 2760,
-  "audio": "soup",
-  "title": "\"You shot my SOUP?!\"",
-  "description": "An emperor hears about the soup. He takes it badly. The Kettle War, 1784.\n\nSources:\nhttps://en.wikipedia.org/wiki/Kettle_War\nhttps://www.amusingplanet.com/2020/03/the-kettle-war.html\nhttps://en.wikipedia.org/wiki/Treaty_of_Fontainebleau_(1785)\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #soup #food",
+  "frames": 1080,
+  "start": 0,
+  "audio": "snail",
+  "voice": "snail",
+  "title": "The slowest race in history",
+  "description": "Not a true story. Probably. Three snails. One meter. Twenty days.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #snail #race #funny #animation",
   "tags": [
-   "kettle war",
-   "kettle war 1784",
-   "joseph ii",
-   "dutch history",
-   "history",
-   "funny history",
-   "animation",
+   "snail",
+   "race",
+   "sports parody",
+   "funny animation",
    "paper animation",
-   "weird history",
-   "strange wars"
+   "comedy",
+   "cartoon",
+   "shorts"
   ],
-  "voice": "soup"
+  "hook": "World's SLOWEST race",
+  "speed": 1.22
  },
  {
   "slug": "pizza-short",
@@ -359,7 +501,7 @@
   "start": 0,
   "audio": "pizza",
   "voice": "pizza",
-  "title": "Pineapple at the border.",
+  "title": "Pineapple tries to enter Pizza Country",
   "description": "Not a true story. Probably. Everybody can enter Pizza Country. Almost everybody.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #pizza #pineapplepizza #food #funny",
   "tags": [
    "pizza",
@@ -370,7 +512,55 @@
    "paper animation",
    "comedy",
    "shorts"
-  ]
+  ],
+  "hook": "Pineapple vs. PIZZA",
+  "speed": 1.22
+ },
+ {
+  "slug": "alarm-short",
+  "comp": "Alarm-short",
+  "kind": "short",
+  "frames": 795,
+  "start": 0,
+  "audio": "alarm",
+  "voice": "alarm",
+  "title": "You vs. your alarm",
+  "description": "Not a true story. Probably. Three rounds. One pillow. One window.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #relatable #funny #morning #animation",
+  "tags": [
+   "alarm clock",
+   "morning",
+   "relatable",
+   "monday",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ],
+  "hook": "You vs. 6 AM",
+  "speed": 1.22
+ },
+ {
+  "slug": "pigeons-short",
+  "comp": "Pigeons-short",
+  "kind": "short",
+  "frames": 690,
+  "start": 0,
+  "audio": "pigeons",
+  "voice": "pigeons",
+  "title": "What pigeons say about you",
+  "description": "Not a true story. Probably. The Monday meeting has three points.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #pigeons #funny #animals #animation",
+  "tags": [
+   "pigeons",
+   "birds",
+   "mafia parody",
+   "sandwich",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ],
+  "hook": "What pigeons say",
+  "speed": 1.11
  },
  {
   "slug": "fridge-short",
@@ -391,71 +581,32 @@
    "paper animation",
    "comedy",
    "shorts"
-  ]
+  ],
+  "hook": "Your fridge at 2 AM",
+  "speed": 1.22
  },
  {
-  "slug": "rabbits-short",
-  "comp": "Rabbits-short",
+  "slug": "parrot-short",
+  "comp": "Parrot-short",
   "kind": "short",
-  "frames": 1080,
+  "frames": 1050,
   "start": 0,
-  "audio": "rabbits",
-  "voice": "rabbits",
-  "title": "Napoleon vs. rabbits",
-  "description": "The story comes from the memoirs of General Thiebault, who did not like the man who planned the hunt. So enjoy it with a little salt.\n\nSources:\nhttps://www.mentalfloss.com/article/51364/time-napoleon-was-attacked-rabbits\nhttps://curiousrambler.com/when-napoleon-met-his-bunnyloo/\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #napoleon #rabbit #history #funny",
+  "audio": "parrot",
+  "voice": "parrot",
+  "title": "Never tell a parrot a secret",
+  "description": "Not a true story. Probably. A pirate, a secret, and a very loud bird.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #pirate #parrot #funny #animation",
   "tags": [
-   "napoleon",
-   "rabbits",
-   "funny history",
-   "weird history",
-   "history",
-   "bunny",
-   "paper animation",
-   "comedy",
-   "shorts"
-  ]
- },
- {
-  "slug": "pigeons-short",
-  "comp": "Pigeons-short",
-  "kind": "short",
-  "frames": 690,
-  "start": 0,
-  "audio": "pigeons",
-  "voice": "pigeons",
-  "title": "The pigeons want your sandwich",
-  "description": "Not a true story. Probably. The Monday meeting has three points.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #pigeons #funny #animals #animation",
-  "tags": [
-   "pigeons",
-   "birds",
-   "mafia parody",
-   "sandwich",
+   "pirate",
+   "parrot",
    "funny animation",
    "paper animation",
    "comedy",
+   "cartoon",
+   "sea story",
    "shorts"
-  ]
- },
- {
-  "slug": "ghost-short",
-  "comp": "Ghost-short",
-  "kind": "short",
-  "frames": 1080,
-  "start": 0,
-  "audio": "ghost",
-  "voice": "ghost",
-  "title": "The ghost can't sleep.",
-  "description": "Not a true story. Probably. He lived alone for 300 years. Then the baby came.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #ghost #baby #funny #animation",
-  "tags": [
-   "ghost",
-   "baby",
-   "babysitter",
-   "funny ghost",
-   "funny animation",
-   "paper animation",
-   "wholesome",
-   "shorts"
-  ]
+  ],
+  "hook": "NEVER trust a parrot",
+  "speed": 1.22
  },
  {
   "slug": "air-strong-short",
@@ -478,310 +629,9 @@
    "paper animation",
    "shorts"
   ],
-  "voice": "air"
- },
- {
-  "slug": "catspy-short",
-  "comp": "Catspy-short",
-  "kind": "short",
-  "frames": 1170,
-  "start": 0,
-  "audio": "catspy",
-  "voice": "catspy",
-  "title": "The CIA's worst spy.",
-  "description": "A true story. In the 1960s the CIA really tried to turn a cat into a listening device. The cost is an estimate from later writers, and the jokes are ours.\n\nSources:\nhttps://www.smithsonianmag.com/smart-news/cia-experimented-animals-1960s-too-just-ask-acoustic-kitty-180964313/\nhttps://en.wikipedia.org/wiki/Acoustic_Kitty\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #cat #spy #cia #history",
-  "tags": [
-   "cat",
-   "cia",
-   "spy",
-   "acoustic kitty",
-   "true story",
-   "funny history",
-   "weird history",
-   "paper animation",
-   "shorts"
-  ]
- },
- {
-  "slug": "oops-short",
-  "comp": "Oops-short",
-  "kind": "short",
-  "frames": 1350,
-  "start": 0,
-  "audio": "oops",
-  "voice": "oops",
-  "title": "They FORGOT the war",
-  "description": "The Three Hundred and Thirty Five Years' War: the Netherlands and the Isles of Scilly, 1651 to 1986. The peace of 1986 is real. Historians doubt that the war was ever properly declared, which makes it even better.\n\nRead more:\nhttps://en.wikipedia.org/wiki/Three_Hundred_and_Thirty_Five_Years%27_War\nhttps://historic-uk.com/HistoryUK/HistoryofEngland/The-335-Year-War-the-Longest-War-in-History\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #netherlands #animation",
-  "tags": [
-   "335 years war",
-   "isles of scilly",
-   "netherlands",
-   "longest war",
-   "history",
-   "funny animation",
-   "paper animation",
-   "comedy",
-   "shorts"
-  ]
- },
- {
-  "slug": "wifi-short",
-  "comp": "Wifi-short",
-  "kind": "short",
-  "frames": 1020,
-  "start": 0,
-  "audio": "wifi",
-  "voice": "wifi",
-  "title": "The Wi-Fi died.",
-  "description": "Not a true story. Probably. And strange people came out of the rooms.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #wifi #family #funny #relatable",
-  "tags": [
-   "wifi",
-   "family",
-   "grandpa",
-   "relatable",
-   "funny animation",
-   "paper animation",
-   "comedy",
-   "shorts"
-  ]
- },
- {
-  "slug": "air-hole-short",
-  "comp": "Air-short-2",
-  "kind": "short",
-  "frames": 1455,
-  "start": 1590,
-  "audio": "air",
-  "title": "Do NOT pop the tank.",
-  "description": "1,100 men had to look like 30,000. They used balloons. The Ghost Army, March 1945.\n\nSources:\nhttps://ghostarmy.org/about/history\nhttps://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/\nhttps://www.history.com/articles/ghost-army-world-war-ii\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #ww2 #balloon",
-  "tags": [
-   "ghost army",
-   "ww2",
-   "funny history",
-   "history animation",
-   "true story",
-   "weird history",
-   "inflatable tank",
-   "military history",
-   "paper animation",
-   "shorts"
-  ],
-  "voice": "air"
- },
- {
-  "slug": "dino-short",
-  "comp": "Dino-short",
-  "kind": "short",
-  "frames": 1275,
-  "start": 0,
-  "audio": "dino",
-  "voice": "dino",
-  "title": "T. rex has a secret.",
-  "description": "Not a true story. Probably. The scariest animal in history can't reach his own back.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #dinosaur #trex #funny #animation",
-  "tags": [
-   "dinosaur",
-   "t rex",
-   "funny dinosaur",
-   "funny animation",
-   "paper animation",
-   "comedy",
-   "cartoon",
-   "shorts"
-  ]
- },
- {
-  "slug": "alarm-short",
-  "comp": "Alarm-short",
-  "kind": "short",
-  "frames": 795,
-  "start": 0,
-  "audio": "alarm",
-  "voice": "alarm",
-  "title": "You vs your alarm",
-  "description": "Not a true story. Probably. Three rounds. One pillow. One window.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #relatable #funny #morning #animation",
-  "tags": [
-   "alarm clock",
-   "morning",
-   "relatable",
-   "monday",
-   "funny animation",
-   "paper animation",
-   "comedy",
-   "shorts"
-  ]
- },
- {
-  "slug": "pencil-short",
-  "comp": "Pencil-short",
-  "kind": "short",
-  "frames": 1110,
-  "start": 0,
-  "audio": "pencil",
-  "voice": "pencil",
-  "title": "Eraser vs. PEN",
-  "description": "Not a true story. Probably. There is a war in your pencil case.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #school #homework #funny #animation",
-  "tags": [
-   "school",
-   "pencil",
-   "eraser",
-   "homework",
-   "funny animation",
-   "paper animation",
-   "comedy",
-   "shorts"
-  ]
- },
- {
-  "slug": "cake-wreck-short",
-  "comp": "Cake-short-1",
-  "kind": "short",
-  "frames": 1179,
-  "start": 246,
-  "audio": "cake",
-  "title": "Never steal a man's cake.",
-  "description": "One pastry shop. One very angry king. The Pastry War, 1838.\n\nThe cakes were only one item on France's list, but they gave the war its name. People were hurt in the real one.\n\nSources:\nhttps://www.history.com/articles/pastry-war-france-mexico\nhttps://www.mentalfloss.com/history/military/pastries-cost-santa-anna-his-leg\nhttps://en.wikipedia.org/wiki/Pastry_War\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #cake #mexico",
-  "tags": [
-   "pastry war",
-   "funny history",
-   "history animation",
-   "true story",
-   "weird history",
-   "santa anna",
-   "mexico history",
-   "weird wars",
-   "paper animation",
-   "shorts"
-  ],
-  "voice": "cake"
- },
- {
-  "slug": "parrot-short",
-  "comp": "Parrot-short",
-  "kind": "short",
-  "frames": 1050,
-  "start": 0,
-  "audio": "parrot",
-  "voice": "parrot",
-  "title": "Shhh! Don't tell the parrot.",
-  "description": "Not a true story. Probably. A pirate, a secret, and a very loud bird.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #pirate #parrot #funny #animation",
-  "tags": [
-   "pirate",
-   "parrot",
-   "funny animation",
-   "paper animation",
-   "comedy",
-   "cartoon",
-   "sea story",
-   "shorts"
-  ]
- },
- {
-  "slug": "chair-short",
-  "comp": "Chair-short",
-  "kind": "short",
-  "frames": 780,
-  "start": 0,
-  "audio": "chair",
-  "voice": "chair",
-  "title": "100 years. One chair.",
-  "description": "Not a true story. Probably. Two countries want to sit down.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #war #goose #animation",
-  "tags": [
-   "chair",
-   "tiny war",
-   "goose",
-   "funny war",
-   "funny animation",
-   "paper animation",
-   "comedy",
-   "shorts"
-  ]
- },
- {
-  "slug": "snail-short",
-  "comp": "Snail-short",
-  "kind": "short",
-  "frames": 1080,
-  "start": 0,
-  "audio": "snail",
-  "voice": "snail",
-  "title": "The slowest race ever.",
-  "description": "Not a true story. Probably. Three snails. One meter. Twenty days.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #snail #race #funny #animation",
-  "tags": [
-   "snail",
-   "race",
-   "sports parody",
-   "funny animation",
-   "paper animation",
-   "comedy",
-   "cartoon",
-   "shorts"
-  ]
- },
- {
-  "slug": "cake-leg-short",
-  "comp": "Cake-short-2",
-  "kind": "short",
-  "frames": 1275,
-  "start": 1425,
-  "audio": "cake",
-  "title": "A funeral for a LEG.",
-  "description": "A general lost his leg. Then it got more famous than him. Mexico, 1838 to 1847.\n\nThe cakes were only one item on France's list, but they gave the war its name. People were hurt in the real one.\n\nSources:\nhttps://www.history.com/articles/pastry-war-france-mexico\nhttps://www.mentalfloss.com/history/military/pastries-cost-santa-anna-his-leg\nhttps://en.wikipedia.org/wiki/Pastry_War\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #mexico #weird",
-  "tags": [
-   "pastry war",
-   "funny history",
-   "history animation",
-   "true story",
-   "weird history",
-   "santa anna",
-   "mexico history",
-   "weird wars",
-   "paper animation",
-   "shorts"
-  ],
-  "voice": "cake"
- },
- {
-  "slug": "plusone-short",
-  "comp": "PlusOne-short",
-  "kind": "short",
-  "frames": 990,
-  "start": 0,
-  "audio": "plusone",
-  "voice": "plusone",
-  "title": "80 left. 81 came back.",
-  "description": "Liechtenstein, 1866. Eighty soldiers guarded a mountain pass, had no battle, and are said to have come home with one extra friend. The friend is part legend: stories disagree about who he was.\n\nRead more:\nhttps://en.wikipedia.org/wiki/Military_history_of_Liechtenstein\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #liechtenstein #animation",
-  "tags": [
-   "liechtenstein",
-   "1866",
-   "smallest army",
-   "history",
-   "funny animation",
-   "paper animation",
-   "comedy",
-   "shorts"
-  ]
- },
- {
-  "slug": "socks-drawer-short",
-  "comp": "Socks-short-1",
-  "kind": "short",
-  "frames": 705,
-  "start": 360,
-  "title": "The underwear stays neutral.",
-  "description": "Not a true story. Probably. Left sock against right sock, one dresser, no mercy.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #socks #animation #comedy",
-  "audio": "socks",
-  "voice": "socks",
-  "tags": [
-   "funny animation",
-   "socks",
-   "missing socks",
-   "paper animation",
-   "stop motion style",
-   "comedy short film",
-   "weird wars",
-   "cartoon",
-   "shorts"
-  ]
+  "voice": "air",
+  "hook": "4 guys lift a TANK",
+  "speed": 1.19
  },
  {
   "slug": "general-job-short",
@@ -789,7 +639,7 @@
   "kind": "short",
   "frames": 780,
   "start": 480,
-  "title": "His job? Eat fish.",
+  "title": "This penguin is a real general",
   "description": "Norway made a penguin a soldier. Then he kept getting promoted. Sir Nils Olav, Edinburgh Zoo, since 1972.\n\nSources:\nhttps://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands\nhttps://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192\nhttps://en.wikipedia.org/wiki/Nils_Olav\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #penguin #funny #history #norway",
   "audio": "general",
   "voice": "general",
@@ -804,36 +654,41 @@
    "paper animation",
    "king penguin",
    "shorts"
-  ]
+  ],
+  "hook": "A REAL general",
+  "speed": 1.22
  },
  {
-  "slug": "moon-follows-short",
-  "comp": "Moon-short-1",
+  "slug": "plusone-short",
+  "comp": "PlusOne-short",
   "kind": "short",
-  "frames": 720,
+  "frames": 990,
   "start": 0,
-  "audio": "moon",
-  "voice": "moon",
-  "title": "The Moon is following him",
-  "description": "Not a true story. Probably. A king, a tree, and a thousand arrows.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #moon #funny #king #animation",
+  "audio": "plusone",
+  "voice": "plusone",
+  "title": "80 soldiers left. 81 came back.",
+  "description": "Liechtenstein, 1866. Eighty soldiers guarded a mountain pass, had no battle, and are said to have come home with one extra friend. The friend is part legend: stories disagree about who he was.\n\nRead more:\nhttps://en.wikipedia.org/wiki/Military_history_of_Liechtenstein\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #liechtenstein #animation",
   "tags": [
-   "moon",
-   "king",
-   "fairy tale",
+   "liechtenstein",
+   "1866",
+   "smallest army",
+   "history",
    "funny animation",
    "paper animation",
    "comedy",
    "shorts"
-  ]
+  ],
+  "hook": "80 left. 81 came back.",
+  "speed": 1.22
  },
  {
-  "slug": "socks-tunnel-short",
-  "comp": "Socks-short-2",
+  "slug": "socks-drawer-short",
+  "comp": "Socks-short-1",
   "kind": "short",
-  "frames": 1410,
-  "start": 1065,
-  "title": "That's NOT a tunnel.",
-  "description": "Not a true story. Probably. Four brave socks, one very bad idea.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #socks #laundry #animation",
+  "frames": 705,
+  "start": 360,
+  "title": "Left sock vs. right sock",
+  "description": "Not a true story. Probably. Left sock against right sock, one dresser, no mercy.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #socks #animation #comedy",
   "audio": "socks",
   "voice": "socks",
   "tags": [
@@ -846,7 +701,153 @@
    "weird wars",
    "cartoon",
    "shorts"
-  ]
+  ],
+  "hook": "LEFT vs. RIGHT sock",
+  "speed": 1.21
+ },
+ {
+  "slug": "moon-follows-short",
+  "comp": "Moon-short-1",
+  "kind": "short",
+  "frames": 720,
+  "start": 0,
+  "audio": "moon",
+  "voice": "moon",
+  "title": "Why does the Moon follow you?",
+  "description": "Not a true story. Probably. A king, a tree, and a thousand arrows.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #moon #funny #king #animation",
+  "tags": [
+   "moon",
+   "king",
+   "fairy tale",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ],
+  "hook": "The Moon follows him",
+  "speed": 1.12
+ },
+ {
+  "slug": "chair-short",
+  "comp": "Chair-short",
+  "kind": "short",
+  "frames": 780,
+  "start": 0,
+  "audio": "chair",
+  "voice": "chair",
+  "title": "2 countries. 1 chair. 100 years.",
+  "description": "Not a true story. Probably. Two countries want to sit down.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #war #goose #animation",
+  "tags": [
+   "chair",
+   "tiny war",
+   "goose",
+   "funny war",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ],
+  "hook": "100 years for 1 chair",
+  "speed": 1.22
+ },
+ {
+  "slug": "cake-leg-short",
+  "comp": "Cake-short-2",
+  "kind": "short",
+  "frames": 1275,
+  "start": 1425,
+  "audio": "cake",
+  "title": "He gave his LEG a funeral",
+  "description": "A general lost his leg. Then it got more famous than him. Mexico, 1838 to 1847.\n\nThe cakes were only one item on France's list, but they gave the war its name. People were hurt in the real one.\n\nSources:\nhttps://www.history.com/articles/pastry-war-france-mexico\nhttps://www.mentalfloss.com/history/military/pastries-cost-santa-anna-his-leg\nhttps://en.wikipedia.org/wiki/Pastry_War\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #mexico #weird",
+  "tags": [
+   "pastry war",
+   "funny history",
+   "history animation",
+   "true story",
+   "weird history",
+   "santa anna",
+   "mexico history",
+   "weird wars",
+   "paper animation",
+   "shorts"
+  ],
+  "voice": "cake",
+  "hook": "A funeral for a LEG",
+  "speed": 1.13
+ },
+ {
+  "slug": "oops-short",
+  "comp": "Oops-short",
+  "kind": "short",
+  "frames": 1350,
+  "start": 0,
+  "audio": "oops",
+  "voice": "oops",
+  "title": "They forgot this war for 335 years",
+  "description": "The Three Hundred and Thirty Five Years' War: the Netherlands and the Isles of Scilly, 1651 to 1986. The peace of 1986 is real. Historians doubt that the war was ever properly declared, which makes it even better.\n\nRead more:\nhttps://en.wikipedia.org/wiki/Three_Hundred_and_Thirty_Five_Years%27_War\nhttps://historic-uk.com/HistoryUK/HistoryofEngland/The-335-Year-War-the-Longest-War-in-History\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #netherlands #animation",
+  "tags": [
+   "335 years war",
+   "isles of scilly",
+   "netherlands",
+   "longest war",
+   "history",
+   "funny animation",
+   "paper animation",
+   "comedy",
+   "shorts"
+  ],
+  "hook": "They FORGOT the war",
+  "speed": 1.22
+ },
+ {
+  "slug": "soup-war-short",
+  "comp": "Soup-short-2",
+  "kind": "short",
+  "frames": 1260,
+  "start": 2760,
+  "audio": "soup",
+  "title": "He started a war over SOUP",
+  "description": "An emperor hears about the soup. He takes it badly. The Kettle War, 1784.\n\nSources:\nhttps://en.wikipedia.org/wiki/Kettle_War\nhttps://www.amusingplanet.com/2020/03/the-kettle-war.html\nhttps://en.wikipedia.org/wiki/Treaty_of_Fontainebleau_(1785)\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #soup #food",
+  "tags": [
+   "kettle war",
+   "kettle war 1784",
+   "joseph ii",
+   "dutch history",
+   "history",
+   "funny history",
+   "animation",
+   "paper animation",
+   "weird history",
+   "strange wars"
+  ],
+  "voice": "soup",
+  "hook": "A war over SOUP",
+  "speed": 1.22
+ },
+ {
+  "slug": "cake-wreck-short",
+  "comp": "Cake-short-1",
+  "kind": "short",
+  "frames": 1179,
+  "start": 246,
+  "audio": "cake",
+  "title": "Never steal a man's cake",
+  "description": "One pastry shop. One very angry king. The Pastry War, 1838.\n\nThe cakes were only one item on France's list, but they gave the war its name. People were hurt in the real one.\n\nSources:\nhttps://www.history.com/articles/pastry-war-france-mexico\nhttps://www.mentalfloss.com/history/military/pastries-cost-santa-anna-his-leg\nhttps://en.wikipedia.org/wiki/Pastry_War\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #cake #mexico",
+  "tags": [
+   "pastry war",
+   "funny history",
+   "history animation",
+   "true story",
+   "weird history",
+   "santa anna",
+   "mexico history",
+   "weird wars",
+   "paper animation",
+   "shorts"
+  ],
+  "voice": "cake",
+  "hook": "NEVER steal his cake",
+  "speed": 1.22
  },
  {
   "slug": "general-line-short",
@@ -854,7 +855,7 @@
   "kind": "short",
   "frames": 975,
   "start": 1800,
-  "title": "Do NOT laugh at the general.",
+  "title": "Do NOT laugh at the general",
   "description": "Real soldiers. Real inspection. Real penguin. Sir Nils Olav, 21 August 2023.\n\nSources:\nhttps://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands\nhttps://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192\nhttps://en.wikipedia.org/wiki/Nils_Olav\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #penguin #funny #army #norway",
   "audio": "general",
   "voice": "general",
@@ -869,7 +870,9 @@
    "paper animation",
    "king penguin",
    "shorts"
-  ]
+  ],
+  "hook": "Do NOT laugh",
+  "speed": 1.22
  },
  {
   "slug": "moon-dark-short",
@@ -879,7 +882,7 @@
   "start": 1035,
   "audio": "moon",
   "voice": "moon",
-  "title": "Moon? I'm sorry.",
+  "title": "What if we beat the Moon?",
   "description": "Not a true story. Probably. The king wins. Then it gets really dark.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #moon #wholesome #funny #animation",
   "tags": [
    "moon",
@@ -890,6 +893,57 @@
    "paper animation",
    "comedy",
    "shorts"
-  ]
+  ],
+  "hook": "He beat the MOON",
+  "speed": 1.22
+ },
+ {
+  "slug": "air-hole-short",
+  "comp": "Air-short-2",
+  "kind": "short",
+  "frames": 1455,
+  "start": 1590,
+  "audio": "air",
+  "title": "Do NOT pop the tank",
+  "description": "1,100 men had to look like 30,000. They used balloons. The Ghost Army, March 1945.\n\nSources:\nhttps://ghostarmy.org/about/history\nhttps://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/\nhttps://www.history.com/articles/ghost-army-world-war-ii\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #ww2 #balloon",
+  "tags": [
+   "ghost army",
+   "ww2",
+   "funny history",
+   "history animation",
+   "true story",
+   "weird history",
+   "inflatable tank",
+   "military history",
+   "paper animation",
+   "shorts"
+  ],
+  "voice": "air",
+  "hook": "Do NOT pop the tank",
+  "speed": 1.22
+ },
+ {
+  "slug": "socks-tunnel-short",
+  "comp": "Socks-short-2",
+  "kind": "short",
+  "frames": 1410,
+  "start": 1065,
+  "title": "Where your lost socks go",
+  "description": "Not a true story. Probably. Four brave socks, one very bad idea.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #socks #laundry #animation",
+  "audio": "socks",
+  "voice": "socks",
+  "tags": [
+   "funny animation",
+   "socks",
+   "missing socks",
+   "paper animation",
+   "stop motion style",
+   "comedy short film",
+   "weird wars",
+   "cartoon",
+   "shorts"
+  ],
+  "hook": "Where lost socks go",
+  "speed": 1.22
  }
 ]

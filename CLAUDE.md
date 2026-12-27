@@ -12,15 +12,15 @@ Iraqi Arabic. They work from a phone and are not technical.
 | `my-film/src/Emu.tsx`, `sound/emu.py` | The model film and its score |
 | `my-film/films/ideas.md` | Stories waiting to be made |
 | `my-film/films/queue.json` | Finished films and shorts, in publishing order. `films/check.py` validates it |
-| `.github/workflows/films.yml` | Publishes 2 films and 6 shorts a day from the queue. State: `studio/published.json` |
+| `.github/workflows/films.yml` | Publishes one film and nine shorts a day from the queue. State: `studio/published.json` |
 
 `studio/make.py`, `scripts/`, `research/`, and the `video` workflow are the old narrated documentaries.
 They are switched off. Leave them alone.
 
 ## The daily film job
 
-The schedule publishes **a short every hour and a film every four hours for as long as there are finished ones** (the owner asked for this on 26 December 2026). The writing target is at least **two films and six shorts a day**: two stories and two mini stories (shorts of their own, 20 to 40 seconds, no film). Each story gives one film (2 to 3 minutes)
-and two shorts (20 to 58 seconds, different moments, each starting on a joke). Quality comes first. A
+YouTube takes about **10 uploads in 24 hours** from this channel (it refused the eleventh on 27 December 2026). So a day is **one film and nine shorts**, 2.5 hours apart, and every place goes to the strongest finished short: put the strongest first in `queue.json`. The writing target is at least **two films and six shorts a day**: two stories and two
+and two shorts (15 to 35 seconds, different moments, each starting on a joke). Quality comes first. A
 second film that is not good yet waits for tomorrow; an empty slot costs less than a bad film.
 
 1. `git pull`. Look at failed runs and open issues first (`gh api
@@ -69,3 +69,21 @@ the owner decided that on 26 December 2026. Change `PRIVACY` only if the owner a
 Before choosing a story, read `studio/stats.json` (views, likes, comments per day). Make more of what
 people watch, and change titles, openings and subjects that do not work. Never buy or fake views,
 and never post the same video twice: YouTube removes channels for it.
+
+## What makes a short spread
+
+From 1,366 short animations that reached many people (`studio/learn.py` and `learned.py`, public numbers, 27 December 2026).
+It only shows what winners share, not what guarantees a win, so check it against our own `studio/stats.json`.
+
+- **15 to 30 seconds.** 20 to 30 seconds had the highest middle value (3.2 million), over 45 seconds less than half of that.
+  Write 35 to 60 words. `speed` in `queue.json` (at most 1.22) tightens a slow narration; about 145 words a minute is right.
+- **One idea that needs no knowledge.** A cat, a school crayon, a ghost, food with feelings, a spider's dad. History works when
+  it is one absurd fact ("Switzerland accidentally invaded Liechtenstein", "How Britain vs France portrayed Napoleon").
+- **The promise is on screen in the first frame.** Every short has a `hook` of at most 24 letters, shown on a yellow strip at the start.
+  The first frame shows the character with open eyes and the problem next to it. Never an empty stage.
+- **It works without sound and without English.** The joke is a picture, the words only help.
+- **Titles of 5 to 8 words that open a question:** "Why ...", "X vs. Y", "He caught a spider. Then its dad showed up".
+- **End on the last joke** so that it loops. No title card, no goodbye.
+- **Do not publish several at once.** Shorts sent minutes apart got 1 or 2 views; the ones sent alone got hundreds.
+- Never copy another channel's story, words or characters. Learn the shape, tell our own.
+- Never buy views, likes or comments, and never use misleading titles: YouTube removes channels for it.

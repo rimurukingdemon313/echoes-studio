@@ -1,6 +1,7 @@
 // Paper cut-out kit: sheets of cut paper in a light box, and the paper actors that live between them.
 import React, { createContext, useContext } from "react";
-import { AbsoluteFill, Audio, Img, Sequence, random, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Img, Sequence, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import queue from "../films/queue.json";
 import { ACCENT, BAR, FLOOR, FONT, Face, Glow, H, P, Pose, W, clamp, mix, pop, wave, FPS } from "./kit";
 
 export const PAPER = "#FFF4DC";
@@ -25,7 +26,7 @@ export const Defs: React.FC = () => (
   </defs>
 );
 /** `tall` is a 1080x1920 short: the same paper stage, seen through a taller window that follows the action. */
-export const View = createContext({ tall: false });
+export const View = createContext<{ tall: boolean; from?: number }>({ tall: false });
 /** The box every film is played in: textures loaded first, a lens on top, black bars. `cx` is what a short looks at. */
 export const Stage: React.FC<{ children: React.ReactNode; bars?: boolean; words?: React.ReactNode; cx?: number }> = ({ children, bars = true, words, cx = W / 2 }) => {
   const { tall } = useContext(View), full: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%" };
@@ -86,7 +87,7 @@ export const Actor: React.FC<{ x: number; y?: number; s?: number; p: Pose; f: nu
         <circle r={R + 2} fill={mix(dark(c), PAPER, 0.1)} /><circle r={R} fill={dark(c)} />
         {/* a second, lighter disc: the side that faces the light */}
         <clipPath id={`hc${Math.round(x)}`}><circle r={R} /></clipPath><circle clipPath={`url(#hc${Math.round(x)})`} cx={from[0] * 34} cy={from[1] * 34} r={R * 0.95} fill={mix(c, light, 0.22 * lit)} opacity={clamp(lit * 1.25)} />
-        <Face p={{ ...p, blink: p.blink ?? (f % 97 < 5 ? 1 : 0) }} r={R} />{hat}
+        <Face p={{ ...p, blink: p.blink ?? ((f + 48) % 97 < 5 ? 1 : 0) }} r={R} />{hat}
       </Cut>
       {armOver && near}
     </g>
@@ -149,7 +150,7 @@ export type Voice = { at: number[]; hide: number[]; lines: number[][]; words: [s
 export const voice = (script: { at: number[]; hide?: number[] }, times: { lines: number[][]; words: (string | number)[][] }): Voice => ({ at: script.at, hide: script.hide ?? [], lines: times.lines, words: times.words as Voice["words"] });
 /** The spoken words, a few at a time, the one being said in yellow. */
 export const Captions: React.FC<{ f: number; v: Voice }> = ({ f, v }) => {
-  const { tall } = useContext(View), max = tall ? 15 : 30, z = tall ? 106 : 78, on = (w: Voice["words"][0]) => v.at[w[3]] + (w[1] - v.lines[w[3]][0]) * FPS;
+  const { tall, from = 0 } = useContext(View), max = tall ? 15 : 30, z = tall ? 106 : 78, on = (w: Voice["words"][0]) => v.at[w[3]] + (w[1] - v.lines[w[3]][0]) * FPS;
   const groups: Voice["words"][] = [], size = (g: Voice["words"]) => g.reduce((n, u) => n + u[0].length + 1, -1);
   // sentence by sentence, each cut into even pieces so no word is left behind alone
   let part: Voice["words"] = [];
@@ -158,7 +159,7 @@ export const Captions: React.FC<{ f: number; v: Voice }> = ({ f, v }) => {
     for (;; room++) { cut = [[]]; for (const u of part) { const g = cut[cut.length - 1]; if (g.length && size(g) + 1 + u[0].length > room) cut.push([u]); else g.push(u); } if (cut.length <= want || room >= max) break; }
     groups.push(...cut); part = []; });
   const i = groups.findLastIndex((g) => f >= on(g[0])); if (i < 0) return null;
-  const g = groups[i]; if (v.hide.includes(g[0][3])) return null;
+  const g = groups[i]; if (v.hide.includes(g[0][3]) || on(g[0]) < from) return null;
   const end = v.at[g[0][3]] + (g[g.length - 1][2] - v.lines[g[0][3]][0]) * FPS + 14; if (f > end) return null;
   const now = g.findLastIndex((w) => f >= on(w)), s = 0.86 + 0.14 * Math.min(1.12, pop(f, on(g[0]) - 2));
   return (<text transform={`translate(${tall ? 540 : W / 2} ${tall ? 350 : 192}) scale(${s})`} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={z} stroke="#2A0F0C" strokeWidth={z * 0.22} strokeOpacity={0.85} strokeLinejoin="round" paintOrder="stroke">{g.map((w, j) => <tspan key={j} fill={j === now ? "#FFD84D" : "#fff"}>{(j ? " " : "") + (j === g.length - 1 ? w[0].replace(/,$/, "") : w[0])}</tspan>)}</text>);
@@ -176,5 +177,14 @@ export const Film: React.FC<{ shots: Shot[]; words?: Words[]; voice?: Voice; aud
   const Picture = shots[i][1];
   return (<><Audio src={staticFile(`${audio}.wav`)} /><Stage cx={shots[i][2](f - at)} words={<>{words.map(([a, b, t]) => <Line key={a} f={f} a={a} b={b}>{t}</Line>)}{v && <Captions f={f} v={v} />}</>}><Picture f={f - at} />{over?.(f)}</Stage></>);
 };
+/** The promise of a short, on a yellow strip, there from the very first frame: people decide in a second, often without sound. */
+const Hook: React.FC = () => {
+  const f = useCurrentFrame(), { id } = useVideoConfig(), t = (queue as { comp: string; hook?: string }[]).find((e) => e.comp === id)?.hook, out = clamp((f - 78) / 9);
+  if (!t || out >= 1) return null;
+  const z = Math.min(118, 940 / (t.length * 0.52)), w = Math.min(1040, t.length * z * 0.52 + 90), h = z * 0.7;
+  return (<AbsoluteFill><svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}><g transform={`translate(540 ${168 - out * 420}) rotate(${-2 + out * 8}) scale(${1 + 0.05 * Math.max(0, 1 - f / 8)})`}>
+    <Cut><path d={`M${-w / 2} ${-h}L${-w / 5} ${-h - 7}L${w / 4} ${-h + 2}L${w / 2} ${-h - 5}L${w / 2 + 6} ${h * 0.2}L${w / 2 - 4} ${h}L${w / 6} ${h + 5}L${-w / 4} ${h - 2}L${-w / 2 - 5} ${h + 3}Z`} fill="#FFD23F" /></Cut>
+    <text y={z * 0.34} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={z} fill="#2A0F0C">{t}</text></g></svg></AbsoluteFill>);
+};
 /** A film as a vertical short, starting at frame `start`. Put the same number in queue.json as "start". */
-export const Tall: React.FC<{ children: React.ReactNode; start?: number }> = ({ children, start = 0 }) => <View.Provider value={{ tall: true }}><Sequence from={-start} layout="none">{children}</Sequence></View.Provider>;
+export const Tall: React.FC<{ children: React.ReactNode; start?: number }> = ({ children, start = 0 }) => <View.Provider value={{ tall: true, from: start }}><Sequence from={-start} layout="none">{children}</Sequence><Hook /></View.Provider>;

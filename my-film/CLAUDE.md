@@ -35,7 +35,7 @@ thumbnails, stories or wording.
 ## Format
 - 1920x1080, 30 frames per second, 2 to 3 minutes (shorts and tests may be
   shorter), thin black bars top and bottom.
-- **Shorts** are 1080x1920, 20 to 58 seconds, no bars: the same scenes through `Tall`. Each shot's third
+- **Shorts** are 1080x1920, 15 to 35 seconds, no bars: the same scenes through `Tall`. Each shot's third
   value is the x the short looks at; keep the face and the joke inside 400 either side of it. The joke
   must be on screen in the first second. Two shorts of one film use different moments.
 - **Every film has the narrator**, voice "Puck" (see `voice/record.py`), approved by the owner. Music and sound effects are made in code (see `sound/`), so they are safe on

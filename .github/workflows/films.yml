@@ -1,4 +1,4 @@
-# Renders the next animated film or short and uploads it: a short every hour and a film every four hours, while there are any.
+# Renders the next animated film or short and uploads it. How often: GAP and DAILY in studio/queue_state.py.
 # To stop: Actions > films > ... > Disable workflow.
 name: films
 on:
@@ -15,7 +15,7 @@ env: {PARTS: 8}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {entry: "${{ steps.p.outputs.entry }}", parts: "${{ steps.p.outputs.parts }}", upload: "${{ steps.p.outputs.upload }}"}
+    outputs: {entry: "${{ steps.p.outputs.entry }}", empty: "${{ steps.p.outputs.empty }}", parts: "${{ steps.p.outputs.parts }}", upload: "${{ steps.p.outputs.upload }}"}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -24,6 +24,7 @@ jobs:
           python3 my-film/films/check.py
           entry=$(python3 studio/queue_state.py film "$KIND" ${{ github.event_name == 'schedule' && 'spaced' || '' }})
           echo "$KIND: $entry" | cut -c1-300 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "empty=$(python3 studio/queue_state.py film "$KIND" | grep -qx "{}" && echo yes)" >> "$GITHUB_OUTPUT"
           echo "entry=$entry" >> "$GITHUB_OUTPUT"; echo "upload=$UP" >> "$GITHUB_OUTPUT"
           echo "parts=$(python3 -c "import json;print(json.dumps(list(range($PARTS))))")" >> "$GITHUB_OUTPUT"
   render:
@@ -55,6 +56,7 @@ jobs:
       SLUG: ${{ fromJSON(needs.plan.outputs.entry).slug }}
       N: ${{ fromJSON(needs.plan.outputs.entry).frames }}
       START: ${{ fromJSON(needs.plan.outputs.entry).start }}
+      SPEED: ${{ fromJSON(needs.plan.outputs.entry).speed || 1 }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -68,13 +70,16 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           cd out && for i in $(seq 0 $((PARTS - 1))); do echo "file part-$i.mp4"; done > list.txt
-          ffmpeg -v error -f concat -safe 0 -i list.txt -ss "$(python3 -c "print(${START:-0}/30)")" -i audio.wav -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.5,afade=t=out:st=$(python3 -c "print($N/30-.3)"):d=0.3" -ar 48000 -c:a aac -b:a 192k -t "$(python3 -c "print($N/30)")" -movflags +faststart video.mp4
+          L=$(python3 -c "print(round($N / 30 / $SPEED, 3))")
+          # the picture runs at SPEED by its timestamps alone, with every frame kept; the voice keeps its pitch
+          ffmpeg -v error -itsscale "$(python3 -c "print(1 / $SPEED)")" -f concat -safe 0 -i list.txt -ss "$(python3 -c "print(${START:-0}/30)")" -i audio.wav -map 0:v -map 1:a -c:v copy -af "atempo=$SPEED,loudnorm=I=-14:TP=-1.5,afade=t=out:st=$(python3 -c "print($L - .3)"):d=0.3" -ar 48000 -c:a aac -b:a 192k -t "$L" -movflags +faststart video.mp4
           python3 - <<'P'
           import json, os, subprocess
           e = json.loads(os.environ["ENTRY"]); e["category"] = "24"; json.dump(e, open("meta.json", "w"))
-          p = json.loads(subprocess.check_output("ffprobe -v error -count_packets -show_entries stream=codec_type,width,height,nb_read_packets -of json video.mp4", shell=True))["streams"]
+          p = json.loads(subprocess.check_output("ffprobe -v error -count_packets -show_entries stream=codec_type,width,height,nb_read_packets,duration -of json video.mp4", shell=True))["streams"]
           v = next(s for s in p if s["codec_type"] == "video"); assert any(s["codec_type"] == "audio" for s in p), "no sound"
           assert abs(int(v["nb_read_packets"]) - e["frames"]) <= 2, v
+          long = [float(s["duration"]) for s in p]; assert max(long) - min(long) < 0.15, long
           assert (v["width"], v["height"]) == ((1080, 1920) if e["kind"] == "short" else (1920, 1080)), v
           print("checked", v)
           P
@@ -98,7 +103,7 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "preview:preview-$SLUG"
   tell:
     needs: [plan, render, publish]
-    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || (needs.plan.outputs.entry == '{}' && github.event.schedule == '11 15 * * *'))
+    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || (needs.plan.outputs.empty == 'yes' && github.event.schedule == '11 15 * * *'))
     runs-on: ubuntu-latest
     env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
     steps:

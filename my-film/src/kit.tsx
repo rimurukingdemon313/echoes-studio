@@ -158,7 +158,7 @@ export type Light = { from: P; c?: string; k?: number };
 export const Hero: React.FC<{ x: number; y?: number; s?: number; p: Pose; f: number; light?: Light; band?: boolean; wind?: number; sweat?: number }> = ({ x, y = FLOOR, s = 1, p, f, light = { from: [0, -1] }, band, wind, sweat = 0 }) => {
   const kk = light.k ?? 0.8, base = mix(TEAL, NIGHT, 0.74 - kk * 0.42), far = mix(TEAL, NIGHT, 0.86 - kk * 0.36), lit = mix(TEAL, light.c ?? "#FFFFFF", 0.22 * kk);
   const q = solve(p), sq = p.sq ?? 1, id = key("hero", Math.round(x), Math.round(light.from[0] * 9), Math.round(light.from[1] * 9), Math.round(s * 100), Math.round(kk * 50));
-  const auto = f % 97 < 5 ? 1 : 0;
+  const auto = (f + 48) % 97 < 5 ? 1 : 0;
   return (
     <g transform={`translate(${x} ${y}) scale(${s * sq} ${s / sq})`}>
       <ellipse cx={(q.fl[0] + q.fr[0]) / 2} cy={4} rx={92} ry={9} fill="#000" opacity={0.45} />
@@ -180,7 +180,7 @@ export const Hero: React.FC<{ x: number; y?: number; s?: number; p: Pose; f: num
 
 /** His inner voice. Pure black, a glowing outline, two slits for eyes. */
 export const Shadow: React.FC<{ x: number; y?: number; s?: number; p?: Pose; f: number; o?: number; smile?: number }> = ({ x, y = FLOOR, s = 1.4, p = {}, f, o = 1, smile = 0 }) => {
-  const q = solve(p), d = q.dir, b = 0.9 + 0.1 * wave(f, 50), blink = f % 131 < 4 ? 0.15 : 1;
+  const q = solve(p), d = q.dir, b = 0.9 + 0.1 * wave(f, 50), blink = (f + 65) % 131 < 4 ? 0.15 : 1;
   return (
     <g opacity={o} transform={`translate(${x} ${y}) scale(${s} ${s * 1.1 * (1 + 0.008 * wave(f, 70))})`}>
       <Glow x={q.head[0]} y={q.head[1] + 60} r={330} c={ACCENT} o={0.42 * b} />

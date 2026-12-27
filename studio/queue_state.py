@@ -29,7 +29,8 @@ def voiced(e):
     return not e.get("hold") and (HERE.parent / "my-film/voice" / f"{e.get('voice')}.times.json").exists()
 
 
-GAP = {"film": 3.0, "short": 0.75}  # hours; the owner asked for everything as fast as possible on 26 December 2026
+GAP = {"film": 22.0, "short": 2.5}  # hours
+DAILY = 10  # YouTube refused the eleventh video within 24 hours on 27 December 2026 (uploadLimitExceeded)
 PAUSE = HERE / "pause.json"  # written when YouTube says "enough for today"
 
 
@@ -37,7 +38,9 @@ def rested(kind):
     """Scheduled uploads keep their distance, so that new videos do not take each other's viewers."""
     if PAUSE.exists() and time.time() < json.loads(PAUSE.read_text())["until"]: return False
     kinds = {e["slug"]: e["kind"] for e in json.loads((HERE.parent / "my-film/films/queue.json").read_text())}
-    last = max((calendar.timegm(time.strptime(v["at"], "%Y-%m-%dT%H:%MZ")) for k, v in state().items() if kinds.get(k) == kind and v.get("at")), default=0)
+    times = [(calendar.timegm(time.strptime(v["at"], "%Y-%m-%dT%H:%MZ")), kinds.get(k)) for k, v in state().items() if v.get("at")]
+    if sum(time.time() - t < 86400 for t, _ in times) >= DAILY: return False
+    last = max((t for t, k in times if k == kind), default=0)
     return time.time() - last >= GAP[kind] * 3600
 
 

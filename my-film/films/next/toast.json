@@ -1,12 +1,10 @@
 {"lines": [
   ["Every morning, the bread goes into the dark.", "ominous whisper"],
-  ["Two go down. Two come back. But... different.", "spooky storyteller"],
-  ["What did you see in there? asks the young slice.", "tiny scared voice"],
-  ["Fire, says the old one. And then... I could fly.", "deep, haunted, then amazed"],
-  ["Today it's his turn. He is so scared. Down he goes.", "tender, nervous"],
+  ["Two go down. Two come back. Different.", "spooky"],
+  ["Today it's his turn.", "tender, nervous"],
   ["Hot. Hot hot hot hot!", "panicking, fast"],
   ["WHEEE!", "pure joy"],
-  ["He's golden! He's warm! He's a hero!", "triumphant"],
+  ["I can FLY!", "amazed, shouting"],
   ["Then he sees the butter knife.", "slow, dark"],
-  ["Oh, that's actually nice.", "relaxed, pleasantly surprised"]
+  ["Oh. That's actually nice.", "relaxed, surprised"]
 ]}
