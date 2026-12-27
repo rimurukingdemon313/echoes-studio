@@ -114,6 +114,13 @@ what people watch, what comes next and every `LEAP`. Of the day's new shorts mak
 quarter from families with fewer than three results, a quarter free. A family with three results in the bottom third
 gets no new shorts for a week. The numbers are few and noisy: trust a family only from about four results.
 
+## The whole world, not only English
+
+A short without words is understood everywhere. So every `silent` entry also gets a title in Spanish, Portuguese, Hindi, Indonesian, French and
+German in `my-film/films/titles.json`: natural and short, as a native speaker would say it, same emoji, no hashtags (they are added). YouTube shows each viewer
+their own language. Spoken shorts get none, because a foreign title on an English story disappoints. Keep words out of the pictures of silent shorts;
+the yellow hook strip stays English. If a country shows up strongly in the Analytics, make more silent shorts and add its language.
+
 ## When one short takes off
 
 "Takes off" means at least five times the middle views of the shorts that are equally old. Then, the same day:

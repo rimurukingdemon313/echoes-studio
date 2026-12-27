@@ -3,7 +3,7 @@ name: thumbs
 on:
   schedule:
     - cron: "47 11 * * *"
-  push: {branches: [main], paths: ["my-film/brand/*", "my-film/films/queue.json"]}
+  push: {branches: [main], paths: ["my-film/brand/*", "my-film/films/queue.json", "my-film/films/titles.json"]}
   workflow_dispatch:
 permissions: {contents: write}
 concurrency: {group: video, cancel-in-progress: false}

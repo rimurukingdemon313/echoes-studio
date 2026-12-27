@@ -26,4 +26,9 @@ for e in json.loads((HERE / "queue.json").read_text()):
     if len(e["description"].encode()) > 4900 or not ("http" in e["description"] or e["description"].startswith("Not a true story.")): no("description too long, or neither sourced nor marked as invented")
     if re.search(r"[\u0600-\u06ff]", e["title"] + e["description"] + "".join(e["tags"])): no("public text must be English")
     if sum(len(t) + 3 for t in e["tags"]) > 480: no("too many tags")
+loc = json.loads((HERE / "titles.json").read_text())
+for s, t in loc["titles"].items():
+    if s not in seen: bad.append(f"titles.json: {s} is not in the queue")
+    for l, x in t.items():
+        if l not in loc["description"] or not 1 <= len(x) <= 70 or "<" in x or "#" in x: bad.append(f"titles.json: {s} {l}")
 print("\n".join(bad) or f"{len(seen)} entries OK"); sys.exit(bool(bad))

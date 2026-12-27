@@ -6,7 +6,7 @@
 
 Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. Setting: PRIVACY.
 """
-import json, os, pathlib, sys, time, urllib.error, urllib.parse, urllib.request
+import re, json, os, pathlib, sys, time, urllib.error, urllib.parse, urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import queue_state as q
@@ -69,6 +69,14 @@ def more():
     return "\n\nMore tiny paper wars:\n" + "\n".join(f"{v['title']}: https://youtu.be/{v['id']}" for v in reversed(old)) if old else ""
 
 
+def local(e):
+    """Titles in other languages for shorts without words, which anybody can follow. YouTube shows each viewer their own."""
+    try: d = json.loads((q.HERE.parent / "my-film/films/titles.json").read_text())
+    except FileNotFoundError: return {}
+    tags = re.search(r"(\s#\w+)*$", e["title"]).group(); last = e["description"].strip().split("\n")[-1]
+    return {l: {"title": t + tags, "description": "\n\n".join([*d["description"][l], *([last] if last.startswith("#") else [])])} for l, t in d["titles"].get(e["slug"], {}).items()}
+
+
 def main(out):
     out = pathlib.Path(out)
     meta = json.loads((out / "meta.json").read_text())
@@ -79,14 +87,14 @@ def main(out):
     body = json.dumps({
         "snippet": {"title": meta["title"], "description": meta["description"] + (more() if meta.get("kind") == "film" else ""), "tags": meta["tags"], "categoryId": meta.get("category", FILM if meta.get("kind") else "27"),
                     "defaultLanguage": "en", "defaultAudioLanguage": "en"},
-        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "license": "youtube"}}).encode()
+        "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "license": "youtube"}, "localizations": local(meta)}).encode()
     video = out / "video.mp4"
     goes = q.slot() if privacy == "public" else None  # YouTube makes it public at that minute
     if goes:
         goes = time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(goes))
         body = json.loads(body); body["status"].update(privacyStatus="private", publishAt=goes.replace("Z", ":00Z")); body = json.dumps(body).encode()
     try:
-        head = call("POST", f"{API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", body,
+        head = call("POST", f"{API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,localizations", body,
                     {**auth, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4",
                      "X-Upload-Content-Length": str(video.stat().st_size)})[1]
     except RuntimeError as exc:  # refused at the door: nothing was sent, so it can go out later
@@ -141,15 +149,17 @@ def sync():
     auth, s = {"Authorization": "Bearer " + token(), "Content-Type": "application/json"}, q.state()
     want = {s[e["slug"]]["id"]: e for e in json.loads((q.HERE.parent / "my-film/films/queue.json").read_text()) if s.get(e["slug"], {}).get("id")}
     if not want: return
-    for v in json.loads(call("GET", f"{API}/youtube/v3/videos?part=snippet&id={','.join(list(want)[-50:])}", headers=auth)[2])["items"]:
+    ids = list(want); found = []
+    for i in range(0, len(ids), 50): found += json.loads(call("GET", f"{API}/youtube/v3/videos?part=snippet,localizations&id={','.join(ids[i:i + 50])}", headers=auth)[2])["items"]
+    for v in found:
         e, n = want[v["id"]], v["snippet"]
         # links to other films are only added at upload time, so they are kept as they are
         links = n["description"].partition("\n\nMore tiny paper wars:")
         text = e["description"] + links[1] + links[2]
-        if (n["title"], n["description"], n["categoryId"]) == (e["title"], text, e.get("category", FILM)): continue
+        if (n["title"], n["description"], n["categoryId"]) == (e["title"], text, e.get("category", FILM)) and all(v.get("localizations", {}).get(l) == t for l, t in local(e).items()): continue
         new = {"title": e["title"], "description": text, "tags": e["tags"], "categoryId": e.get("category", FILM), "defaultLanguage": "en", "defaultAudioLanguage": "en"}
-        call("PUT", f"{API}/youtube/v3/videos?part=snippet", json.dumps({"id": v["id"], "snippet": new}).encode(), auth)
-        s[e["slug"]]["title"] = e["title"]; print("renamed:", e["title"])
+        call("PUT", f"{API}/youtube/v3/videos?part=snippet,localizations", json.dumps({"id": v["id"], "snippet": new, "localizations": {**v.get("localizations", {}), **local(e)}}).encode(), auth)
+        s[e["slug"]]["title"] = e["title"]; print("updated:", e["title"], sorted(local(e)))
     q.save(s)
 
 

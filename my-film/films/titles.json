@@ -1,0 +1,246 @@
+{
+ "description": {
+  "es": [
+   "No es una historia real. Probablemente.",
+   "Mundo de papel y música hechos con código, con ayuda de IA."
+  ],
+  "pt": [
+   "Não é uma história real. Provavelmente.",
+   "Mundo de papel e música feitos com código, com ajuda de IA."
+  ],
+  "hi": [
+   "यह सच्ची कहानी नहीं है. शायद.",
+   "कागज़ की दुनिया और संगीत कोड से बने, AI की मदद से."
+  ],
+  "id": [
+   "Bukan kisah nyata. Mungkin.",
+   "Dunia kertas dan musik dibuat dengan kode, dibantu AI."
+  ],
+  "fr": [
+   "Ce n'est pas une histoire vraie. Probablement.",
+   "Monde de papier et musique créés en code, avec l'aide de l'IA."
+  ],
+  "de": [
+   "Keine wahre Geschichte. Wahrscheinlich.",
+   "Papierwelt und Musik aus Code, mit Hilfe von KI."
+  ]
+ },
+ "titles": {
+  "deep-short": {
+   "es": "¿Hasta dónde llega? 🌀",
+   "pt": "Até onde isso vai? 🌀",
+   "hi": "यह कितना गहरा है? 🌀",
+   "id": "Seberapa dalam ini? 🌀",
+   "fr": "Ça va jusqu'où ? 🌀",
+   "de": "Wie tief geht das? 🌀"
+  },
+  "cats-short": {
+   "es": "Uno de estos NO es un gato 🐈",
+   "pt": "Um destes NÃO é um gato 🐈",
+   "hi": "इनमें से एक बिल्ली नहीं है 🐈",
+   "id": "Salah satunya BUKAN kucing 🐈",
+   "fr": "L'un d'eux n'est PAS un chat 🐈",
+   "de": "Einer davon ist KEINE Katze 🐈"
+  },
+  "cups-short": {
+   "es": "¿A, B o C? 👀",
+   "pt": "A, B ou C? 👀",
+   "hi": "A, B या C? 👀",
+   "id": "A, B, atau C? 👀",
+   "fr": "A, B ou C ? 👀",
+   "de": "A, B oder C? 👀"
+  },
+  "spy-short": {
+   "es": "Encuentra al GATO 🐱",
+   "pt": "Encontre o GATO 🐱",
+   "hi": "बिल्ली को ढूंढो 🐱",
+   "id": "Temukan KUCINGNYA 🐱",
+   "fr": "Trouve le CHAT 🐱",
+   "de": "Finde die KATZE 🐱"
+  },
+  "half-short": {
+   "es": "¿Encontrará su otra mitad? 💔",
+   "pt": "Ele vai achar sua outra metade? 💔",
+   "hi": "क्या उसे अपना दूसरा आधा मिलेगा? 💔",
+   "id": "Akankah dia menemukan belahan hatinya? 💔",
+   "fr": "Va-t-il trouver sa moitié ? 💔",
+   "de": "Findet er seine andere Hälfte? 💔"
+  },
+  "wheel-short": {
+   "es": "¿Dónde EMPIEZA? 🐹",
+   "pt": "Onde COMEÇA? 🐹",
+   "hi": "यह शुरू कहाँ से होता है? 🐹",
+   "id": "Di mana MULAINYA? 🐹",
+   "fr": "Où est-ce que ça COMMENCE ? 🐹",
+   "de": "Wo FÄNGT es an? 🐹"
+  },
+  "tug-short": {
+   "es": "Hormiga vs. elefante. ¿Quién gana? 🐜🐘",
+   "pt": "Formiga vs. elefante. Quem ganha? 🐜🐘",
+   "hi": "चींटी vs हाथी. कौन जीतेगा? 🐜🐘",
+   "id": "Semut vs gajah. Siapa menang? 🐜🐘",
+   "fr": "Fourmi contre éléphant. Qui gagne ? 🐜🐘",
+   "de": "Ameise gegen Elefant. Wer gewinnt? 🐜🐘"
+  },
+  "rps-short": {
+   "es": "¿Piedra, papel o tijera? ✂️",
+   "pt": "Pedra, papel ou tesoura? ✂️",
+   "hi": "पत्थर, कागज़ या कैंची? ✂️",
+   "id": "Batu, kertas, atau gunting? ✂️",
+   "fr": "Pierre, feuille ou ciseaux ? ✂️",
+   "de": "Schere, Stein oder Papier? ✂️"
+  },
+  "sheep-short": {
+   "es": "¿Cuándo se convierte en OVEJA? ☁️🐑",
+   "pt": "Quando vira uma OVELHA? ☁️🐑",
+   "hi": "यह भेड़ कब बनता है? ☁️🐑",
+   "id": "Kapan ini jadi DOMBA? ☁️🐑",
+   "fr": "Quand devient-il un MOUTON ? ☁️🐑",
+   "de": "Ab wann ist es ein SCHAF? ☁️🐑"
+  },
+  "scare-short": {
+   "es": "¿A qué le teme el DRAGÓN? 🐲",
+   "pt": "Do que o DRAGÃO tem medo? 🐲",
+   "hi": "ड्रैगन किससे डरता है? 🐲",
+   "id": "NAGA takut sama siapa? 🐲",
+   "fr": "De quoi le DRAGON a-t-il peur ? 🐲",
+   "de": "Wovor hat der DRACHE Angst? 🐲"
+  },
+  "chase-short": {
+   "es": "¿Quién persigue a QUIÉN? 🐉",
+   "pt": "Quem persegue QUEM? 🐉",
+   "hi": "कौन किसका पीछा कर रहा है? 🐉",
+   "id": "Siapa mengejar SIAPA? 🐉",
+   "fr": "Qui poursuit QUI ? 🐉",
+   "de": "Wer jagt hier WEN? 🐉"
+  },
+  "smiles-short": {
+   "es": "La máquina de la felicidad tiene UN problema 😐",
+   "pt": "A máquina da felicidade tem UM problema 😐",
+   "hi": "खुशी की मशीन में एक दिक्कत है 😐",
+   "id": "Mesin bahagia ini punya SATU masalah 😐",
+   "fr": "La machine à bonheur a UN problème 😐",
+   "de": "Die Glücksmaschine hat EIN Problem 😐"
+  },
+  "boulder-short": {
+   "es": "La empuja PARA SIEMPRE. Mira la roca 🪨",
+   "pt": "Ele empurra PARA SEMPRE. Olhe a pedra 🪨",
+   "hi": "वह इसे हमेशा धकेलता है. पत्थर को देखो 🪨",
+   "id": "Dia mendorong SELAMANYA. Lihat batunya 🪨",
+   "fr": "Il pousse POUR TOUJOURS. Regarde le rocher 🪨",
+   "de": "Er schiebt FÜR IMMER. Schau auf den Felsen 🪨"
+  },
+  "ropes-short": {
+   "es": "¿A, B o C? Salva el queso 🧀",
+   "pt": "A, B ou C? Salve o queijo 🧀",
+   "hi": "A, B या C? चीज़ को बचाओ 🧀",
+   "id": "A, B, atau C? Selamatkan kejunya 🧀",
+   "fr": "A, B ou C ? Sauve le fromage 🧀",
+   "de": "A, B oder C? Rette den Käse 🧀"
+  },
+  "fold-short": {
+   "es": "Nunca miró hacia arriba 🌀",
+   "pt": "Ele nunca olhou para cima 🌀",
+   "hi": "उसने कभी ऊपर नहीं देखा 🌀",
+   "id": "Dia tidak pernah melihat ke atas 🌀",
+   "fr": "Il n'a jamais levé les yeux 🌀",
+   "de": "Er hat nie nach oben geschaut 🌀"
+  },
+  "eaten-short": {
+   "es": "SIEMPRE hay un pez más grande 🐟",
+   "pt": "SEMPRE há um peixe maior 🐟",
+   "hi": "हमेशा एक और बड़ी मछली होती है 🐟",
+   "id": "SELALU ada ikan yang lebih besar 🐟",
+   "fr": "Il y a TOUJOURS un plus gros poisson 🐟",
+   "de": "Es gibt IMMER einen größeren Fisch 🐟"
+  },
+  "swords-short": {
+   "es": "Saltó sobre el dragón. Mira su cuello.",
+   "pt": "Ele pulou no dragão. Olhe o pescoço.",
+   "hi": "वह ड्रैगन पर कूद गया. उसकी गर्दन देखो.",
+   "id": "Dia melompat ke naga. Lihat lehernya.",
+   "fr": "Il a sauté sur le dragon. Regarde son cou.",
+   "de": "Er sprang auf den Drachen. Schau auf den Hals."
+  },
+  "waves-short": {
+   "es": "Intenta no relajarte 🦆🌙",
+   "pt": "Tente não relaxar 🦆🌙",
+   "hi": "रिलैक्स मत होना 🦆🌙",
+   "id": "Coba jangan rileks 🦆🌙",
+   "fr": "Essaie de ne pas te détendre 🦆🌙",
+   "de": "Versuch, dich NICHT zu entspannen 🦆🌙"
+  },
+  "flock-short": {
+   "es": "¿Cuántas ovejas son REALES? 🐑",
+   "pt": "Quantas ovelhas são REAIS? 🐑",
+   "hi": "कितनी भेड़ें असली हैं? 🐑",
+   "id": "Berapa domba yang ASLI? 🐑",
+   "fr": "Combien de moutons sont VRAIS ? 🐑",
+   "de": "Wie viele Schafe sind ECHT? 🐑"
+  },
+  "pile-short": {
+   "es": "¿Viste al raro? 👀",
+   "pt": "Você viu o estranho? 👀",
+   "hi": "क्या तुमने अजीब वाले को देखा? 👀",
+   "id": "Kamu lihat yang aneh? 👀",
+   "fr": "Tu as vu le bizarre ? 👀",
+   "de": "Hast du den Komischen gesehen? 👀"
+  },
+  "fold2-short": {
+   "es": "¿QUIÉN está doblando su mundo? 🌀",
+   "pt": "QUEM está dobrando o mundo dele? 🌀",
+   "hi": "उसकी दुनिया को कौन मोड़ रहा है? 🌀",
+   "id": "SIAPA yang melipat dunianya? 🌀",
+   "fr": "QUI plie son monde ? 🌀",
+   "de": "WER faltet seine Welt? 🌀"
+  },
+  "fall-short": {
+   "es": "Espera al piso -7...",
+   "pt": "Espere o andar -7...",
+   "hi": "मंज़िल -7 का इंतज़ार करो...",
+   "id": "Tunggu lantai -7...",
+   "fr": "Attends l'étage -7...",
+   "de": "Warte auf Stockwerk -7..."
+  },
+  "run-short": {
+   "es": "¿Por qué lo persigue?",
+   "pt": "Por que ela está atrás dele?",
+   "hi": "यह उसका पीछा क्यों कर रहा है?",
+   "id": "Kenapa dia dikejar?",
+   "fr": "Pourquoi le poursuit-il ?",
+   "de": "Warum jagt es ihn?"
+  },
+  "lava-short": {
+   "es": "La lava NO es la mala",
+   "pt": "A lava NÃO é a vilã",
+   "hi": "लावा बुरा नहीं है",
+   "id": "Lavanya BUKAN penjahat",
+   "fr": "La lave n'est PAS la méchante",
+   "de": "Die Lava ist NICHT der Bösewicht"
+  },
+  "duel-short": {
+   "es": "Dos ninjas. Un corte.",
+   "pt": "Dois ninjas. Um corte.",
+   "hi": "दो निंजा. एक वार.",
+   "id": "Dua ninja. Satu tebasan.",
+   "fr": "Deux ninjas. Un seul coup.",
+   "de": "Zwei Ninjas. Ein Schnitt."
+  },
+  "dance-short": {
+   "es": "¿Quién baila mejor? Espera al último",
+   "pt": "Quem dança melhor? Espere o último",
+   "hi": "सबसे अच्छा कौन नाचता है? आखिरी वाले तक रुको",
+   "id": "Siapa paling jago menari? Tunggu yang terakhir",
+   "fr": "Qui danse le mieux ? Attends le dernier",
+   "de": "Wer tanzt am besten? Warte auf den Letzten"
+  },
+  "zoom-short": {
+   "es": "Nunca deja de alejarse",
+   "pt": "O zoom nunca para",
+   "hi": "ज़ूम कभी नहीं रुकता",
+   "id": "Zoom-nya tidak pernah berhenti",
+   "fr": "Le zoom ne s'arrête jamais",
+   "de": "Der Zoom hört nie auf"
+  }
+ }
+}
