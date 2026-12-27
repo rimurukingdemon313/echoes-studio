@@ -3,7 +3,7 @@ repository: the result is a one-day artifact. Looks for outliers, shorts with fa
 import datetime as dt, json, pathlib, re, sys, urllib.parse
 import upload as u
 
-QUERIES = ["paper animation funny", "paper cut out animation story", "stop motion animation funny", "funny animated short story", "2d animation comedy",
+QUERIES = (__import__("os").environ.get("QUERIES") or "").split(";") if __import__("os").environ.get("QUERIES") else ["paper animation funny", "paper cut out animation story", "stop motion animation funny", "funny animated short story", "2d animation comedy",
            "animated history funny", "weird history animation", "history facts animated", "napoleon animation funny", "cat animation funny story",
            "cartoon cat short", "storytime animation funny", "stickman animation story", "animated food characters funny", "animated objects talking funny",
            "ghost animation cute", "animated what if story", "wholesome animation short", "dinosaur animation funny", "war history animation short"]
@@ -21,7 +21,7 @@ AUTH = {"Authorization": "Bearer " + u.token()}
 since = lambda d: (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=d)).strftime("%Y-%m-%dT00:00:00Z")
 found = {}
 for query in QUERIES:
-    for days in (90, 400):
+    for days in ((60,) if __import__("os").environ.get("QUERIES") else (90, 400)):
         try: r = get("search", part="id", q=query, type="video", videoDuration="short", order="viewCount", maxResults=50, publishedAfter=since(days), relevanceLanguage="en")
         except RuntimeError as e: print("search stopped:", str(e)[:200]); break
         for i in r["items"]: found.setdefault(i["id"]["videoId"], set()).add(query)
@@ -35,7 +35,7 @@ rows = []
 for v in vids:
     s, st, c = v["snippet"], v["statistics"], chan.get(v["snippet"]["channelId"], {}).get("statistics", {})
     rows.append(dict(id=v["id"], title=s["title"], sec=secs(v["contentDetails"]["duration"]), views=int(st.get("viewCount", 0)), likes=int(st.get("likeCount", 0)), comments=int(st.get("commentCount", 0)),
-                     at=s["publishedAt"][:10], channel=s["channelTitle"], subs=int(c.get("subscriberCount", 0)), videos=int(c.get("videoCount", 0)), lang=s.get("defaultAudioLanguage"), description=s["description"][:300], q=sorted(found[v["id"]])))
+                     at=s["publishedAt"], category=s.get("categoryId"), tags=len(s.get("tags", [])), channel=s["channelTitle"], subs=int(c.get("subscriberCount", 0)), videos=int(c.get("videoCount", 0)), lang=s.get("defaultAudioLanguage"), description=s["description"][:300], q=sorted(found[v["id"]])))
 rows.sort(key=lambda r: -r["views"])
 # what people say under the ones a small channel managed to make big
 small = [r for r in rows if r["views"] > 500_000 and r["views"] > 5 * r["subs"] and r["sec"] <= 180][:60]

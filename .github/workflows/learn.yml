@@ -1,13 +1,14 @@
 # By hand: collects public numbers of short animations that reached many people (a one-day artifact) and prints what they share.
 # With `run`, reads the collection of that earlier run again and does not search.
 name: learn
-on: {workflow_dispatch: {inputs: {run: {default: ""}}}}
+on: {workflow_dispatch: {inputs: {run: {default: ""}, queries: {default: ""}}}}
 permissions: {contents: read, actions: read}
 jobs:
   learn:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
+      QUERIES: ${{ inputs.queries }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
