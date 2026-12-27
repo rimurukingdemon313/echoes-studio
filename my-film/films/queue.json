@@ -332,6 +332,31 @@
   "family": "puzzle"
  },
  {
+  "slug": "paint-short",
+  "comp": "Paint-short",
+  "kind": "short",
+  "family": "blocks",
+  "frames": 180,
+  "start": 0,
+  "audio": "paint",
+  "silent": true,
+  "speed": 1.0,
+  "title": "What is he painting? 🎨 #satisfying",
+  "description": "Not a true story. Probably. A boy paints a boy who paints a boy. Our own cube world.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #infinitezoom #loop #satisfying #animation",
+  "tags": [
+   "infinite zoom",
+   "painting",
+   "loop",
+   "block world",
+   "satisfying",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "What is he painting?",
+  "egg": 100,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "lag-short",
   "comp": "Lag-short",
   "kind": "short",
@@ -354,7 +379,8 @@
    "shorts"
   ],
   "ok": "27 Dec 2026",
-  "family": "blocks"
+  "family": "blocks",
+  "egg": 0
  },
  {
   "slug": "spy-short",
@@ -366,7 +392,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "Find the CAT 🐱 #puzzle",
-  "description": "Not a true story. Probably. Thirty penguins. Well, twenty-nine.\n\nPaper world and music made in code, with AI help.\n\n#shorts #puzzle #cat #penguin #animation",
+  "description": "Not a true story. Probably. Thirty penguins. Well, twenty-nine.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #puzzle #cat #penguin #animation",
   "tags": [
    "find the cat",
    "hidden object",
@@ -379,7 +405,8 @@
   ],
   "hook": "One is NOT a penguin",
   "ok": "27 Dec 2026",
-  "family": "puzzle"
+  "family": "puzzle",
+  "egg": 187
  },
  {
   "slug": "half-short",
@@ -392,7 +419,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "Will he find his other half? 💔 #love",
-  "description": "Not a true story. Probably. Half a heart, three wrong answers, and one very confusing moment.\n\nPaper world and music made in code, with AI help.\n\n#shorts #love #cute #wholesome #animation",
+  "description": "Not a true story. Probably. Half a heart, three wrong answers, and one very confusing moment.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #love #cute #wholesome #animation",
   "tags": [
    "love story",
    "half heart",
@@ -403,7 +430,8 @@
    "shorts"
   ],
   "hook": "He needs his other HALF",
-  "ok": "27 Dec 2026"
+  "ok": "27 Dec 2026",
+  "egg": 174
  },
  {
   "slug": "tower-short",
@@ -414,7 +442,7 @@
   "audio": "tower",
   "voice": "tower",
   "title": "He fell 900 times and WON",
-  "description": "Not a true story. Probably. A hundred levels, one pro, and Tim. Our own cube world.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #gaming #noob #parkour #funny",
+  "description": "Not a true story. Probably. A hundred levels, one pro, and Tim. Our own cube world.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #gaming #noob #parkour #funny",
   "tags": [
    "noob vs pro",
    "parkour",
@@ -429,7 +457,33 @@
   "hook": "100 levels. NOBODY wins",
   "speed": 1.2,
   "ok": "27 Dec 2026",
-  "family": "blocks"
+  "family": "blocks",
+  "egg": 529
+ },
+ {
+  "slug": "hole-short",
+  "comp": "Hole-short",
+  "kind": "short",
+  "family": "blocks",
+  "frames": 320,
+  "start": 0,
+  "audio": "hole",
+  "silent": true,
+  "speed": 1.0,
+  "title": "He fell into his own hole 🕳️ #gaming",
+  "description": "Not a true story. Probably. In at the bottom, out at the top. You get used to it. Our own cube world.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #gaming #loop #funny #animation",
+  "tags": [
+   "infinite fall",
+   "block world",
+   "gaming animation",
+   "loop",
+   "chicken",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "He will fall FOREVER",
+  "egg": 146,
+  "ok": "27 Dec 2026"
  },
  {
   "slug": "wheel-short",
@@ -441,7 +495,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "Where does it START? 🐹 #satisfying",
-  "description": "Not a true story. Probably. Hamster, glove, cloud, rain, carrot, hamster. Find the first one.\n\nPaper world and music made in code, with AI help.\n\n#shorts #satisfying #hamster #loop #animation",
+  "description": "Not a true story. Probably. Hamster, glove, cloud, rain, carrot, hamster. Find the first one.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #satisfying #hamster #loop #animation",
   "tags": [
    "hamster",
    "chain reaction",
@@ -455,7 +509,8 @@
   ],
   "hook": "Where does it START?",
   "ok": "27 Dec 2026",
-  "family": "loop"
+  "family": "loop",
+  "egg": 104
  },
  {
   "slug": "earth-short",
@@ -468,7 +523,7 @@
   "speed": 1.1,
   "hook": "STRONGEST vs. STRONGEST",
   "title": "They split the Earth 🌍💥",
-  "description": "Not a true story. Probably. The two strongest men alive finally fight. Then one of them gets hungry.\n\nPaper world made in code, with AI help.\n\n#shorts #strongest #fight #epic #funny",
+  "description": "Not a true story. Probably. The two strongest men alive finally fight. Then one of them gets hungry.\n\nPaper world made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #strongest #fight #epic #funny",
   "tags": [
    "strongest",
    "one vs one",
@@ -480,7 +535,8 @@
    "shorts"
   ],
   "ok": "27 Dec 2026",
-  "family": "epic"
+  "family": "epic",
+  "egg": 652
  },
  {
   "slug": "tug-short",
@@ -493,7 +549,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "Ant vs. Elephant. Who wins? 🐜🐘 #funny",
-  "description": "Not a true story. Probably. The strongest ant in the world. He really believes it.\n\nPaper world and music made in code, with AI help.\n\n#shorts #ant #elephant #funny #animation",
+  "description": "Not a true story. Probably. The strongest ant in the world. He really believes it.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #ant #elephant #funny #animation",
   "tags": [
    "ant",
    "elephant",
@@ -504,7 +560,8 @@
    "shorts"
   ],
   "hook": "Ant vs. Elephant. Bet?",
-  "ok": "27 Dec 2026"
+  "ok": "27 Dec 2026",
+  "egg": 237
  },
  {
   "slug": "round-short",
@@ -517,7 +574,7 @@
   "speed": 1.15,
   "hook": "Round is ILLEGAL",
   "title": "The king banned everything ROUND 👑 #animation",
-  "description": "Not a true story. Probably. A square world, a thousand balls and one royal secret.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #king #gaming #funny #animation",
+  "description": "Not a true story. Probably. A square world, a thousand balls and one royal secret.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #king #gaming #funny #animation",
   "tags": [
    "square world",
    "king",
@@ -529,7 +586,33 @@
    "shorts"
   ],
   "ok": "27 Dec 2026",
-  "family": "blocks"
+  "family": "blocks",
+  "egg": 391
+ },
+ {
+  "slug": "copy-short",
+  "comp": "Copy-short",
+  "kind": "short",
+  "family": "blocks",
+  "frames": 450,
+  "start": 0,
+  "audio": "clones",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Who is the REAL one? 👥 #puzzle",
+  "description": "Not a true story. Probably. He pressed COPY five times. One of them wears the star. Our own cube world.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #puzzle #gaming #clone #animation",
+  "tags": [
+   "clone",
+   "copy",
+   "find the real one",
+   "block world",
+   "puzzle",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Do NOT press COPY",
+  "egg": 225,
+  "ok": "27 Dec 2026"
  },
  {
   "slug": "rps-short",
@@ -541,7 +624,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "Rock, paper or scissors? ✂️ #loop",
-  "description": "Not a true story. Probably. The oldest fight in the world, and nobody has won it yet.\n\nPaper world and music made in code, with AI help.\n\n#shorts #rockpaperscissors #fight #loop #animation",
+  "description": "Not a true story. Probably. The oldest fight in the world, and nobody has won it yet.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #rockpaperscissors #fight #loop #animation",
   "tags": [
    "rock paper scissors",
    "fight",
@@ -554,7 +637,8 @@
   ],
   "hook": "Who would you PICK?",
   "ok": "27 Dec 2026",
-  "family": "loop"
+  "family": "loop",
+  "egg": 176
  },
  {
   "slug": "sheep-short",
@@ -566,7 +650,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "When does it become a SHEEP? ☁️🐑 #animation",
-  "description": "Not a true story. Probably. Tell us your number.\n\nPaper world and music made in code, with AI help.\n\n#shorts #sheep #riddle #funny #animation",
+  "description": "Not a true story. Probably. Tell us your number.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #sheep #riddle #funny #animation",
   "tags": [
    "sheep",
    "cloud",
@@ -580,7 +664,8 @@
   ],
   "hook": "When is it a SHEEP?",
   "ok": "27 Dec 2026",
-  "family": "puzzle"
+  "family": "puzzle",
+  "egg": 340
  },
  {
   "slug": "scare-short",
@@ -593,7 +678,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "What is the DRAGON scared of? 🐲 #funny",
-  "description": "Not a true story. Probably. Everybody is scared of somebody. The last one is the best.\n\nPaper world and music made in code, with AI help.\n\n#shorts #dragon #funny #loop #animation",
+  "description": "Not a true story. Probably. Everybody is scared of somebody. The last one is the best.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #dragon #funny #loop #animation",
   "tags": [
    "dragon",
    "mouse",
@@ -604,7 +689,8 @@
    "shorts"
   ],
   "hook": "Who scares the DRAGON?",
-  "ok": "27 Dec 2026"
+  "ok": "27 Dec 2026",
+  "egg": 186
  },
  {
   "slug": "chase-short",
@@ -616,7 +702,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "Who is chasing WHO? 🐉 #loop",
-  "description": "Not a true story. Probably. The dragon wants the knight, the knight wants the chicken, the chicken wants the dragon.\n\nPaper world and music made in code, with AI help.\n\n#shorts #dragon #knight #satisfying #animation",
+  "description": "Not a true story. Probably. The dragon wants the knight, the knight wants the chicken, the chicken wants the dragon.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #dragon #knight #satisfying #animation",
   "tags": [
    "dragon",
    "knight",
@@ -629,7 +715,8 @@
   ],
   "hook": "Who is chasing WHO?",
   "ok": "27 Dec 2026",
-  "family": "loop"
+  "family": "loop",
+  "egg": 126
  },
  {
   "slug": "npc-short",
@@ -640,7 +727,7 @@
   "audio": "npc",
   "voice": "npc",
   "title": "He can only say TWO words",
-  "description": "Not a true story. Probably. The same line for ten years. Then the dragon came. Our own cube world.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #npc #gaming #dragon #funny",
+  "description": "Not a true story. Probably. The same line for ten years. Then the dragon came. Our own cube world.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #npc #gaming #dragon #funny",
   "tags": [
    "npc",
    "gaming",
@@ -655,7 +742,8 @@
   "hook": "He can say ONE thing",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "blocks"
+  "family": "blocks",
+  "egg": 337
  },
  {
   "slug": "smiles-short",
@@ -667,7 +755,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "The happiness machine has ONE problem 😐 #funny",
-  "description": "Not a true story. Probably. Everybody goes in sad and comes out happy. Almost everybody.\n\nPaper world and music made in code, with AI help.\n\n#shorts #mood #funny #loop #animation",
+  "description": "Not a true story. Probably. Everybody goes in sad and comes out happy. Almost everybody.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #mood #funny #loop #animation",
   "tags": [
    "machine",
    "factory",
@@ -681,7 +769,8 @@
   ],
   "hook": "One of them says NO",
   "ok": "27 Dec 2026",
-  "family": "loop"
+  "family": "loop",
+  "egg": 146
  },
  {
   "slug": "boulder-short",
@@ -694,7 +783,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "He pushes it FOREVER. Watch the rock 🪨 #loop",
-  "description": "Not a true story. Probably. Sisyphus has one job. The rock has other plans.\n\nPaper world and music made in code, with AI help.\n\n#shorts #mythology #sisyphus #loop #animation",
+  "description": "Not a true story. Probably. Sisyphus has one job. The rock has other plans.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #mythology #sisyphus #loop #animation",
   "tags": [
    "sisyphus",
    "greek mythology",
@@ -705,7 +794,8 @@
    "shorts"
   ],
   "hook": "Do NOT let it go...",
-  "ok": "27 Dec 2026"
+  "ok": "27 Dec 2026",
+  "egg": 215
  },
  {
   "slug": "ropes-short",
@@ -717,7 +807,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "A, B or C? Save the cheese 🧀 #puzzle",
-  "description": "Not a true story. Probably. Three ropes, one cheese, one hungry mouse.\n\nPaper world and music made in code, with AI help.\n\n#shorts #puzzle #braingame #mouse #animation",
+  "description": "Not a true story. Probably. Three ropes, one cheese, one hungry mouse.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #puzzle #braingame #mouse #animation",
   "tags": [
    "rope puzzle",
    "brain game",
@@ -730,7 +820,8 @@
   ],
   "hook": "Which rope is it?",
   "ok": "27 Dec 2026",
-  "family": "puzzle"
+  "family": "puzzle",
+  "egg": 163
  },
  {
   "slug": "fold-short",
@@ -738,7 +829,7 @@
   "frames": 609,
   "audio": "fold",
   "title": "He never looked up 🌀",
-  "description": "Not a true story. Probably. A giant, an army and one boy with a sheet of paper. Part 1.\n\nPaper world made in code, with AI help.\n\n#shorts #aura #anime #epic #animation",
+  "description": "Not a true story. Probably. A giant, an army and one boy with a sheet of paper. Part 1.\n\nPaper world made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #aura #anime #epic #animation",
   "tags": [
    "aura",
    "true aura",
@@ -755,7 +846,8 @@
   "silent": true,
   "speed": 1.0,
   "ok": "27 Dec 2026",
-  "family": "loop"
+  "family": "loop",
+  "egg": 237
  },
  {
   "slug": "eaten-short",
@@ -767,7 +859,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "There is ALWAYS a bigger fish 🐟 #satisfying",
-  "description": "Not a true story. Probably. Lunch, and lunch's lunch.\n\nPaper world and music made in code, with AI help.\n\n#shorts #fish #ocean #satisfying #animation",
+  "description": "Not a true story. Probably. Lunch, and lunch's lunch.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #fish #ocean #satisfying #animation",
   "tags": [
    "fish",
    "ocean",
@@ -780,7 +872,8 @@
   ],
   "hook": "ALWAYS a bigger one",
   "ok": "27 Dec 2026",
-  "family": "loop"
+  "family": "loop",
+  "egg": 113
  },
  {
   "slug": "swords-short",
@@ -791,7 +884,7 @@
   "audio": "swords",
   "silent": true,
   "title": "He jumped on the dragon. Look at its neck.",
-  "description": "Not a true story. Probably. One runner, two swords, one very long dragon. Did you see what was on its neck?\n\nPaper world made in code, with AI help.\n\n#shorts #dragon #fight #animation #epic",
+  "description": "Not a true story. Probably. One runner, two swords, one very long dragon. Did you see what was on its neck?\n\nPaper world made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #dragon #fight #animation #epic",
   "tags": [
    "dragon",
    "sword fight",
@@ -804,7 +897,8 @@
   ],
   "speed": 1.0,
   "ok": "27 Dec 2026",
-  "family": "epic"
+  "family": "epic",
+  "egg": 308
  },
  {
   "slug": "boss-short",
@@ -815,7 +909,7 @@
   "audio": "boss",
   "voice": "boss",
   "title": "The final boss has a daughter",
-  "description": "Not a true story. Probably. He loses every single day. Then somebody small came to work with him. Our own cube world.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #gaming #boss #funny #animation",
+  "description": "Not a true story. Probably. He loses every single day. Then somebody small came to work with him. Our own cube world.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #gaming #boss #funny #animation",
   "tags": [
    "final boss",
    "boss fight",
@@ -830,7 +924,8 @@
   "hook": "He LOSES every day",
   "speed": 1.2,
   "ok": "27 Dec 2026",
-  "family": "blocks"
+  "family": "blocks",
+  "egg": 590
  },
  {
   "slug": "waves-short",
@@ -842,7 +937,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "Try not to relax 🦆🌙 #satisfying",
-  "description": "Not a true story. Probably. One duck, one moon, seven sheets of sea.\n\nPaper world and music made in code, with AI help.\n\n#shorts #satisfying #duck #relaxing #animation",
+  "description": "Not a true story. Probably. One duck, one moon, seven sheets of sea.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #satisfying #duck #relaxing #animation",
   "tags": [
    "duck",
    "ocean",
@@ -855,7 +950,8 @@
    "shorts"
   ],
   "ok": "27 Dec 2026",
-  "family": "loop"
+  "family": "loop",
+  "egg": 165
  },
  {
   "slug": "air",
@@ -954,7 +1050,7 @@
   "frames": 699,
   "audio": "flock",
   "title": "How many sheep are REAL? 🐑",
-  "description": "Not a true story. Probably. Look at the feet. Did you get it right the first time?\n\nPaper world made in code, with AI help.\n\n#shorts #riddle #wolf #funny #animation",
+  "description": "Not a true story. Probably. Look at the feet. Did you get it right the first time?\n\nPaper world made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #riddle #wolf #funny #animation",
   "tags": [
    "riddle",
    "sheep",
@@ -970,7 +1066,8 @@
   "silent": true,
   "speed": 1.0,
   "ok": "27 Dec 2026",
-  "family": "puzzle"
+  "family": "puzzle",
+  "egg": 349
  },
  {
   "slug": "moon",
@@ -1004,7 +1101,7 @@
   "silent": true,
   "speed": 1.0,
   "title": "Did you see the weird one? 👀 #loop",
-  "description": "Not a true story. Probably. Everybody stands on somebody. One of them has questions.\n\nPaper world and music made in code, with AI help.\n\n#shorts #gaming #puzzle #satisfying #animation",
+  "description": "Not a true story. Probably. Everybody stands on somebody. One of them has questions.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #gaming #puzzle #satisfying #animation",
   "tags": [
    "spot the odd one",
    "blocky world",
@@ -1017,7 +1114,8 @@
   ],
   "hook": "One is doing it WRONG",
   "ok": "27 Dec 2026",
-  "family": "loop"
+  "family": "loop",
+  "egg": 162
  },
  {
   "slug": "fold2-short",
@@ -1025,7 +1123,7 @@
   "frames": 570,
   "audio": "fold2",
   "title": "WHO is folding his world? 🌀",
-  "description": "Not a true story. Probably. Part 2: somebody is folding his world, so he folds it himself.\n\nPaper world made in code, with AI help.\n\n#shorts #aura #anime #plottwist #animation",
+  "description": "Not a true story. Probably. Part 2: somebody is folding his world, so he folds it himself.\n\nPaper world made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #aura #anime #plottwist #animation",
   "tags": [
    "aura",
    "plot twist",
@@ -1042,7 +1140,8 @@
   "silent": true,
   "speed": 1.0,
   "ok": "27 Dec 2026",
-  "family": "loop"
+  "family": "loop",
+  "egg": 351
  },
  {
   "slug": "fall-short",
@@ -1053,7 +1152,7 @@
   "audio": "fall",
   "silent": true,
   "title": "Wait for floor -7...",
-  "description": "Not a true story. Probably. One sleepy cat, twelve floors, and no way to stop.\n\nPaper world and music made in code, with AI help.\n\n#shorts #cat #loop #funny #satisfying",
+  "description": "Not a true story. Probably. One sleepy cat, twelve floors, and no way to stop.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #cat #loop #funny #satisfying",
   "tags": [
    "cat",
    "falling cat",
@@ -1066,7 +1165,8 @@
   ],
   "speed": 1.0,
   "ok": "27 Dec 2026",
-  "family": "loop"
+  "family": "loop",
+  "egg": 226
  },
  {
   "slug": "catspy-short",
@@ -1077,7 +1177,7 @@
   "audio": "catspy",
   "voice": "catspy",
   "title": "The CIA really hired a CAT.",
-  "description": "A true story. In the 1960s the CIA really tried to turn a cat into a listening device. The cost is an estimate from later writers, and the jokes are ours.\n\nSources:\nhttps://www.smithsonianmag.com/smart-news/cia-experimented-animals-1960s-too-just-ask-acoustic-kitty-180964313/\nhttps://en.wikipedia.org/wiki/Acoustic_Kitty\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #cat #spy #cia #history",
+  "description": "A true story. In the 1960s the CIA really tried to turn a cat into a listening device. The cost is an estimate from later writers, and the jokes are ours.\n\nSources:\nhttps://www.smithsonianmag.com/smart-news/cia-experimented-animals-1960s-too-just-ask-acoustic-kitty-180964313/\nhttps://en.wikipedia.org/wiki/Acoustic_Kitty\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #cat #spy #cia #history",
   "tags": [
    "cat",
    "cia",
@@ -1092,7 +1192,8 @@
   "hook": "The CIA hired a CAT",
   "speed": 1.2,
   "ok": "27 Dec 2026",
-  "family": "history"
+  "family": "history",
+  "egg": 567
  },
  {
   "slug": "chip-short",
@@ -1103,7 +1204,7 @@
   "audio": "chip",
   "voice": "chip",
   "title": "He has 20 seconds to live...",
-  "description": "Not a true story. Probably. He was the last chip in the bag, and the hand came back.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #food #chips #funny #animation",
+  "description": "Not a true story. Probably. He was the last chip in the bag, and the hand came back.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #food #chips #funny #animation",
   "tags": [
    "talking food",
    "chips",
@@ -1117,7 +1218,8 @@
   "speed": 1.075,
   "timer": 20,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 277
  },
  {
   "slug": "wifi-short",
@@ -1128,7 +1230,7 @@
   "audio": "wifi",
   "voice": "wifi",
   "title": "The Wi-Fi died. Then this happened.",
-  "description": "Not a true story. Probably. And strange people came out of the rooms.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #wifi #family #funny #relatable",
+  "description": "Not a true story. Probably. And strange people came out of the rooms.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #wifi #family #funny #relatable",
   "tags": [
    "wifi",
    "family",
@@ -1142,7 +1244,8 @@
   "hook": "The Wi-Fi died...",
   "speed": 1.167,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 514
  },
  {
   "slug": "run-short",
@@ -1153,7 +1256,7 @@
   "audio": "run",
   "silent": true,
   "title": "Why is it chasing him?",
-  "description": "Not a true story. Probably. Watch to the end to see what the chicken wanted. Our own cube world.\n\nPaper world made in code, with AI help.\n\n#shorts #gaming #chicken #funny #animation",
+  "description": "Not a true story. Probably. Watch to the end to see what the chicken wanted. Our own cube world.\n\nPaper world made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #gaming #chicken #funny #animation",
   "tags": [
    "chase",
    "runner game",
@@ -1167,7 +1270,8 @@
   ],
   "speed": 1.0,
   "ok": "27 Dec 2026",
-  "family": "blocks"
+  "family": "blocks",
+  "egg": 340
  },
  {
   "slug": "aura-short",
@@ -1178,7 +1282,7 @@
   "audio": "aura",
   "voice": "aura",
   "title": "1,000,000 aura vs. Grandma",
-  "description": "Not a true story. Probably. The dragon beat everybody. Then a little old lady opened the door.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #aura #dragon #grandma #funny",
+  "description": "Not a true story. Probably. The dragon beat everybody. Then a little old lady opened the door.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #aura #dragon #grandma #funny",
   "tags": [
    "aura",
    "aura points",
@@ -1193,7 +1297,8 @@
   "hook": "1,000,000 AURA vs. ZERO",
   "speed": 1.148,
   "ok": "27 Dec 2026",
-  "family": "epic"
+  "family": "epic",
+  "egg": 550
  },
  {
   "slug": "ghost-short",
@@ -1204,7 +1309,7 @@
   "audio": "ghost",
   "voice": "ghost",
   "title": "This ghost just wants to sleep.",
-  "description": "Not a true story. Probably. He lived alone for 300 years. Then the baby came.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #ghost #baby #funny #animation",
+  "description": "Not a true story. Probably. He lived alone for 300 years. Then the baby came.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #ghost #baby #funny #animation",
   "tags": [
    "ghost",
    "baby",
@@ -1218,7 +1323,8 @@
   "hook": "This ghost can't sleep",
   "speed": 1.2,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 583
  },
  {
   "slug": "lava-short",
@@ -1229,7 +1335,7 @@
   "audio": "lava",
   "silent": true,
   "title": "The lava is NOT the bad guy",
-  "description": "Not a true story. Probably. 190 metres up, and all it wanted was this. Our own cube world.\n\nPaper world made in code, with AI help.\n\n#shorts #lava #parkour #gaming #funny",
+  "description": "Not a true story. Probably. 190 metres up, and all it wanted was this. Our own cube world.\n\nPaper world made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #lava #parkour #gaming #funny",
   "tags": [
    "the floor is lava",
    "parkour",
@@ -1243,7 +1349,8 @@
   ],
   "speed": 1.0,
   "ok": "27 Dec 2026",
-  "family": "blocks"
+  "family": "blocks",
+  "egg": 372
  },
  {
   "slug": "battery-short",
@@ -1254,7 +1361,7 @@
   "audio": "battery",
   "voice": "battery",
   "title": "What really happens at 2%",
-  "description": "Not a true story. Probably. Be nice to Gary. Charge your phone.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #phone #battery #relatable #funny",
+  "description": "Not a true story. Probably. Be nice to Gary. Charge your phone.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #phone #battery #relatable #funny",
   "tags": [
    "phone",
    "battery",
@@ -1268,7 +1375,8 @@
   "hook": "Inside your phone...",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 446
  },
  {
   "slug": "pencil-short",
@@ -1279,7 +1387,7 @@
   "audio": "pencil",
   "voice": "pencil",
   "title": "Eraser vs. PEN",
-  "description": "Not a true story. Probably. There is a war in your pencil case.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #school #homework #funny #animation",
+  "description": "Not a true story. Probably. There is a war in your pencil case.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #school #homework #funny #animation",
   "tags": [
    "school",
    "pencil",
@@ -1293,7 +1401,8 @@
   "hook": "Eraser vs. PEN",
   "speed": 1.2,
   "ok": "27 Dec 2026",
-  "family": "epic"
+  "family": "epic",
+  "egg": 416
  },
  {
   "slug": "eclipse-short",
@@ -1304,7 +1413,7 @@
   "audio": "eclipse",
   "voice": "eclipse",
   "title": "The Moon loves the Sun. One problem...",
-  "description": "Not a true story. Probably. (Eclipses are real, though: the Moon passes right in front of the Sun.)\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #love #moon #sun #animation",
+  "description": "Not a true story. Probably. (Eclipses are real, though: the Moon passes right in front of the Sun.)\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #love #moon #sun #animation",
   "tags": [
    "love story",
    "moon",
@@ -1319,7 +1428,8 @@
   "hook": "The MOON is in LOVE",
   "speed": 1.13,
   "ok": "27 Dec 2026",
-  "family": "love"
+  "family": "love",
+  "egg": 509
  },
  {
   "slug": "rabbits-short",
@@ -1330,7 +1440,7 @@
   "audio": "rabbits",
   "voice": "rabbits",
   "title": "Napoleon vs. 100s of rabbits",
-  "description": "The story comes from the memoirs of General Thiebault, who did not like the man who planned the hunt. So enjoy it with a little salt.\n\nSources:\nhttps://www.mentalfloss.com/article/51364/time-napoleon-was-attacked-rabbits\nhttps://curiousrambler.com/when-napoleon-met-his-bunnyloo/\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #napoleon #rabbit #history #funny",
+  "description": "The story comes from the memoirs of General Thiebault, who did not like the man who planned the hunt. So enjoy it with a little salt.\n\nSources:\nhttps://www.mentalfloss.com/article/51364/time-napoleon-was-attacked-rabbits\nhttps://curiousrambler.com/when-napoleon-met-his-bunnyloo/\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #napoleon #rabbit #history #funny",
   "tags": [
    "napoleon",
    "rabbits",
@@ -1345,7 +1455,8 @@
   "hook": "Napoleon vs. RABBITS",
   "speed": 1.13,
   "ok": "27 Dec 2026",
-  "family": "history"
+  "family": "history",
+  "egg": 386
  },
  {
   "slug": "duel-short",
@@ -1356,7 +1467,7 @@
   "audio": "duel",
   "silent": true,
   "title": "Two ninjas. One slice.",
-  "description": "Not a true story. Probably. Nobody blinked, and nobody saw the old lady.\n\nPaper world made in code, with AI help.\n\n#shorts #ninja #pizza #fight #funny",
+  "description": "Not a true story. Probably. Nobody blinked, and nobody saw the old lady.\n\nPaper world made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #ninja #pizza #fight #funny",
   "tags": [
    "ninja",
    "ninja fight",
@@ -1370,7 +1481,8 @@
   ],
   "speed": 1.0,
   "ok": "27 Dec 2026",
-  "family": "epic"
+  "family": "epic",
+  "egg": 272
  },
  {
   "slug": "plane-short",
@@ -1381,7 +1493,7 @@
   "audio": "plane",
   "voice": "plane",
   "title": "Why plane windows have a tiny hole",
-  "description": "The hole is real: it lets the air pressure even out, so the strong outer window carries the load, and it helps to keep the glass clear. Hank is invented.\n\nSource: https://www.mentalfloss.com/transportation/planes-airports/why-airplane-windows-have-tiny-holes\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #airplane #facts #didyouknow #funny",
+  "description": "The hole is real: it lets the air pressure even out, so the strong outer window carries the load, and it helps to keep the glass clear. Hank is invented.\n\nSource: https://www.mentalfloss.com/transportation/planes-airports/why-airplane-windows-have-tiny-holes\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #airplane #facts #didyouknow #funny",
   "tags": [
    "airplane",
    "plane window",
@@ -1396,7 +1508,8 @@
   "hook": "WHY is there a HOLE?",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "facts"
+  "family": "facts",
+  "egg": 400
  },
  {
   "slug": "dino-short",
@@ -1407,7 +1520,7 @@
   "audio": "dino",
   "voice": "dino",
   "title": "Why T. rex was always angry",
-  "description": "Not a true story. Probably. The scariest animal in history can't reach his own back.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #dinosaur #trex #funny #animation",
+  "description": "Not a true story. Probably. The scariest animal in history can't reach his own back.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #dinosaur #trex #funny #animation",
   "tags": [
    "dinosaur",
    "t rex",
@@ -1421,7 +1534,8 @@
   "hook": "Why T. rex is angry",
   "speed": 1.2,
   "ok": "27 Dec 2026",
-  "family": "facts"
+  "family": "facts",
+  "egg": 761
  },
  {
   "slug": "horse-short",
@@ -1432,7 +1546,7 @@
   "audio": "horse",
   "voice": "horse",
   "title": "The Trojan Horse had ONE problem",
-  "description": "Not a true story. Probably. A very old Greek legend, plus one can of beans. Kevin is our addition.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #trojanhorse #greekmythology #funny #comedy",
+  "description": "Not a true story. Probably. A very old Greek legend, plus one can of beans. Kevin is our addition.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #trojanhorse #greekmythology #funny #comedy",
   "tags": [
    "trojan horse",
    "greek mythology",
@@ -1447,7 +1561,8 @@
   "hook": "Do NOT eat beans",
   "speed": 1.111,
   "ok": "27 Dec 2026",
-  "family": "history"
+  "family": "history",
+  "egg": 328
  },
  {
   "slug": "mars-short",
@@ -1458,7 +1573,7 @@
   "audio": "mars",
   "voice": "mars",
   "title": "This robot sang to itself. On Mars.",
-  "description": "A true story. In August 2013 the Curiosity rover hummed Happy Birthday on Mars, with a machine made for shaking soil samples.\n\nSources:\nhttps://svs.gsfc.nasa.gov/11331\nhttps://science.nasa.gov/resource/happy-birthday-curiosity/\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #mars #nasa #space #wholesome",
+  "description": "A true story. In August 2013 the Curiosity rover hummed Happy Birthday on Mars, with a machine made for shaking soil samples.\n\nSources:\nhttps://svs.gsfc.nasa.gov/11331\nhttps://science.nasa.gov/resource/happy-birthday-curiosity/\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #mars #nasa #space #wholesome",
   "tags": [
    "mars",
    "curiosity rover",
@@ -1473,7 +1588,8 @@
   "hook": "Alone on Mars",
   "speed": 1.18,
   "ok": "27 Dec 2026",
-  "family": "facts"
+  "family": "facts",
+  "egg": 449
  },
  {
   "slug": "dance-short",
@@ -1484,7 +1600,7 @@
   "audio": "dance",
   "silent": true,
   "title": "Who dances best? Wait for the last one",
-  "description": "Not a true story. Probably. Eight dancers, one winner. Who gets your ten?\n\nPaper world made in code, with AI help.\n\n#shorts #dance #funny #animation #music",
+  "description": "Not a true story. Probably. Eight dancers, one winner. Who gets your ten?\n\nPaper world made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #dance #funny #animation #music",
   "tags": [
    "dance battle",
    "dancing",
@@ -1498,7 +1614,8 @@
   ],
   "speed": 1.0,
   "ok": "27 Dec 2026",
-  "family": "puzzle"
+  "family": "puzzle",
+  "egg": 338
  },
  {
   "slug": "nobody-short",
@@ -1509,7 +1626,7 @@
   "audio": "nobody",
   "voice": "nobody",
   "title": "The best fake name EVER",
-  "description": "Not a true story. Probably. (It is one of the oldest jokes in the world: Odysseus and the Cyclops, told our way. In our version he only takes the cheese.)\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #mythology #giant #funny #animation",
+  "description": "Not a true story. Probably. (It is one of the oldest jokes in the world: Odysseus and the Cyclops, told our way. In our version he only takes the cheese.)\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #mythology #giant #funny #animation",
   "tags": [
    "greek mythology",
    "cyclops",
@@ -1524,7 +1641,8 @@
   "hook": "ONE eye. Eats sailors.",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "facts"
+  "family": "facts",
+  "egg": 435
  },
  {
   "slug": "snail-short",
@@ -1535,7 +1653,7 @@
   "audio": "snail",
   "voice": "snail",
   "title": "The slowest race in history",
-  "description": "Not a true story. Probably. Three snails. One meter. Twenty days.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #snail #race #funny #animation",
+  "description": "Not a true story. Probably. Three snails. One meter. Twenty days.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #snail #race #funny #animation",
   "tags": [
    "snail",
    "race",
@@ -1549,7 +1667,8 @@
   "hook": "World's SLOWEST race",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 522
  },
  {
   "slug": "zoom-short",
@@ -1560,7 +1679,7 @@
   "audio": "zoom",
   "silent": true,
   "title": "It never stops zooming out",
-  "description": "Not a true story. Probably. Every world is inside a bigger one. Can you find where it starts?\n\nPaper world and music made in code, with AI help.\n\n#shorts #loop #satisfying #zoom #animation",
+  "description": "Not a true story. Probably. Every world is inside a bigger one. Can you find where it starts?\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #loop #satisfying #zoom #animation",
   "tags": [
    "infinite zoom",
    "zoom out",
@@ -1573,7 +1692,8 @@
   ],
   "speed": 1.0,
   "ok": "27 Dec 2026",
-  "family": "loop"
+  "family": "loop",
+  "egg": 299
  },
  {
   "slug": "coin-short",
@@ -1584,7 +1704,7 @@
   "audio": "coin",
   "voice": "coin",
   "title": "He gave his last coin to a dragon",
-  "description": "Not a true story. Probably. One coin, one freezing dragon, and one very big thank you.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #dragon #heartwarming #story #animation",
+  "description": "Not a true story. Probably. One coin, one freezing dragon, and one very big thank you.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #dragon #heartwarming #story #animation",
   "tags": [
    "dragon",
    "kindness",
@@ -1599,7 +1719,8 @@
   "hook": "He had ONE coin",
   "speed": 1.2,
   "ok": "27 Dec 2026",
-  "family": "blocks"
+  "family": "blocks",
+  "egg": 543
  },
  {
   "slug": "pizza-short",
@@ -1610,7 +1731,7 @@
   "audio": "pizza",
   "voice": "pizza",
   "title": "Pineapple tries to enter Pizza Country",
-  "description": "Not a true story. Probably. Everybody can enter Pizza Country. Almost everybody.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #pizza #pineapplepizza #food #funny",
+  "description": "Not a true story. Probably. Everybody can enter Pizza Country. Almost everybody.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #pizza #pineapplepizza #food #funny",
   "tags": [
    "pizza",
    "pineapple pizza",
@@ -1624,7 +1745,8 @@
   "hook": "Pineapple vs. PIZZA",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 596
  },
  {
   "slug": "magnet-short",
@@ -1635,7 +1757,7 @@
   "audio": "magnet",
   "voice": "magnet",
   "title": "He was just facing the wrong way",
-  "description": "Not a true story. Probably. The magnets are right, though: equal ends push, opposite ends pull.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #love #funny #science #animation",
+  "description": "Not a true story. Probably. The magnets are right, though: equal ends push, opposite ends pull.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #love #funny #science #animation",
   "tags": [
    "love story",
    "magnets",
@@ -1649,7 +1771,8 @@
   "hook": "She keeps flying AWAY",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "love"
+  "family": "love",
+  "egg": 518
  },
  {
   "slug": "midas-short",
@@ -1660,7 +1783,7 @@
   "audio": "midas",
   "voice": "midas",
   "title": "Everything he touches turns to gold...",
-  "description": "Not a true story. Probably. The old Greek legend of King Midas, with a burger and an itchy nose.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #gold #kingmidas #greekmythology #funny",
+  "description": "Not a true story. Probably. The old Greek legend of King Midas, with a burger and an itchy nose.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #gold #kingmidas #greekmythology #funny",
   "tags": [
    "king midas",
    "gold",
@@ -1674,7 +1797,8 @@
   "hook": "The GOLD touch",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "myth"
+  "family": "myth",
+  "egg": 338
  },
  {
   "slug": "alarm-short",
@@ -1685,7 +1809,7 @@
   "audio": "alarm",
   "voice": "alarm",
   "title": "You vs. your alarm",
-  "description": "Not a true story. Probably. Three rounds. One pillow. One window.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #relatable #funny #morning #animation",
+  "description": "Not a true story. Probably. Three rounds. One pillow. One window.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #relatable #funny #morning #animation",
   "tags": [
    "alarm clock",
    "morning",
@@ -1699,7 +1823,8 @@
   "hook": "You vs. 6 AM",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 480
  },
  {
   "slug": "toast-short",
@@ -1710,7 +1835,7 @@
   "audio": "toast",
   "voice": "toast",
   "title": "Bread. Then the DARK. Then...",
-  "description": "Not a true story. Probably. Every morning, two go in. This time it was his turn.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #food #toast #funny #animation",
+  "description": "Not a true story. Probably. Every morning, two go in. This time it was his turn.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #food #toast #funny #animation",
   "tags": [
    "toast",
    "talking food",
@@ -1725,7 +1850,8 @@
   "hook": "Into the DARK...",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 486
  },
  {
   "slug": "thief-short",
@@ -1736,7 +1862,7 @@
   "audio": "thief",
   "voice": "thief",
   "title": "The robbery was perfect. Until...",
-  "description": "Not a true story. Probably. The best thief in the world has one weak spot. His nose.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #heist #funny #comedy #animation",
+  "description": "Not a true story. Probably. The best thief in the world has one weak spot. His nose.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #heist #funny #comedy #animation",
   "tags": [
    "thief",
    "heist",
@@ -1751,7 +1877,8 @@
   "hook": "The perfect robbery",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 428
  },
  {
   "slug": "pigeons-short",
@@ -1762,7 +1889,7 @@
   "audio": "pigeons",
   "voice": "pigeons",
   "title": "What pigeons say about you",
-  "description": "Not a true story. Probably. The Monday meeting has three points.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #pigeons #funny #animals #animation",
+  "description": "Not a true story. Probably. The Monday meeting has three points.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #pigeons #funny #animals #animation",
   "tags": [
    "pigeons",
    "birds",
@@ -1776,7 +1903,8 @@
   "hook": "What pigeons say",
   "speed": 1.11,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 435
  },
  {
   "slug": "egg-short",
@@ -1787,7 +1915,7 @@
   "audio": "egg",
   "voice": "egg",
   "title": "POV: you are the last egg",
-  "description": "Not a true story. Probably. He lived on the edge. Then came the lamp.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #egg #pov #funny #animation",
+  "description": "Not a true story. Probably. He lived on the edge. Then came the lamp.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #egg #pov #funny #animation",
   "tags": [
    "egg",
    "pov",
@@ -1802,7 +1930,8 @@
   "hook": "The LAST egg",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "love"
+  "family": "love",
+  "egg": 326
  },
  {
   "slug": "icarus-short",
@@ -1813,7 +1942,7 @@
   "audio": "icarus",
   "voice": "icarus",
   "title": "ONE rule. He had ONE rule.",
-  "description": "Not a true story. Probably. (It is the Greek legend of Icarus, told our way. In our version he can swim.)\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #mythology #icarus #funny #animation",
+  "description": "Not a true story. Probably. (It is the Greek legend of Icarus, told our way. In our version he can swim.)\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #mythology #icarus #funny #animation",
   "tags": [
    "icarus",
    "greek mythology",
@@ -1828,7 +1957,8 @@
   "hook": "Do NOT fly near the SUN",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "myth"
+  "family": "myth",
+  "egg": 391
  },
  {
   "slug": "fridge-short",
@@ -1839,7 +1969,7 @@
   "audio": "fridge",
   "voice": "fridge",
   "title": "Your fridge at 2 AM",
-  "description": "Not a true story. Probably. Vegetables against cake. Somebody always loses.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #food #animation #midnightsnack",
+  "description": "Not a true story. Probably. Vegetables against cake. Somebody always loses.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #funny #food #animation #midnightsnack",
   "tags": [
    "fridge",
    "food animation",
@@ -1853,7 +1983,8 @@
   "hook": "Your fridge at 2 AM",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 614
  },
  {
   "slug": "medusa-short",
@@ -1864,7 +1995,7 @@
   "audio": "medusa",
   "voice": "medusa",
   "title": "Who would date Medusa?",
-  "description": "Not a true story. Probably. The old Greek legend of Medusa, and one very nice mole.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #medusa #greekmythology #love #funny",
+  "description": "Not a true story. Probably. The old Greek legend of Medusa, and one very nice mole.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #medusa #greekmythology #love #funny",
   "tags": [
    "medusa",
    "greek mythology",
@@ -1878,7 +2009,8 @@
   "hook": "Do NOT look at her",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "myth"
+  "family": "myth",
+  "egg": 444
  },
  {
   "slug": "robotvac-short",
@@ -1889,7 +2021,7 @@
   "audio": "robotvac",
   "voice": "robotvac",
   "title": "Dog vs. Robot. Day 4 changed everything",
-  "description": "Not a true story. Probably. It started with mud. It ended with a taxi.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #dog #robot #funny #pets",
+  "description": "Not a true story. Probably. It started with mud. It ended with a taxi.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #dog #robot #funny #pets",
   "tags": [
    "dog",
    "robot vacuum",
@@ -1904,7 +2036,8 @@
   "hook": "DOG vs. ROBOT",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 285
  },
  {
   "slug": "parrot-short",
@@ -1915,7 +2048,7 @@
   "audio": "parrot",
   "voice": "parrot",
   "title": "Never tell a parrot a secret",
-  "description": "Not a true story. Probably. A pirate, a secret, and a very loud bird.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #pirate #parrot #funny #animation",
+  "description": "Not a true story. Probably. A pirate, a secret, and a very loud bird.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #pirate #parrot #funny #animation",
   "tags": [
    "pirate",
    "parrot",
@@ -1929,7 +2062,8 @@
   "hook": "NEVER trust a parrot",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 671
  },
  {
   "slug": "redship-short",
@@ -1940,7 +2074,7 @@
   "audio": "redship",
   "voice": "redship",
   "title": "Why ships are red underneath",
-  "description": "The paint is real. Ship bottoms are often red because for a long time the paint carried copper, and copper keeps barnacles and weed away. A dirty hull is a slow hull. Today the paint can be any colour, and red is mostly tradition.\n\nCaptain Bob, the barbecue and the duck are made up.\n\nSources:\nhttps://en.wikipedia.org/wiki/Anti-fouling_paint\nhttps://www.mentalfloss.com/article/596317/why-ships-are-often-red-on-bottom\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #ships #facts #ocean #funny",
+  "description": "The paint is real. Ship bottoms are often red because for a long time the paint carried copper, and copper keeps barnacles and weed away. A dirty hull is a slow hull. Today the paint can be any colour, and red is mostly tradition.\n\nCaptain Bob, the barbecue and the duck are made up.\n\nSources:\nhttps://en.wikipedia.org/wiki/Anti-fouling_paint\nhttps://www.mentalfloss.com/article/596317/why-ships-are-often-red-on-bottom\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #ships #facts #ocean #funny",
   "tags": [
    "ships",
    "why ships are red",
@@ -1955,7 +2089,8 @@
   "hook": "Why is it RED?",
   "speed": 1.2,
   "ok": "27 Dec 2026",
-  "family": "facts"
+  "family": "facts",
+  "egg": 490
  },
  {
   "slug": "volcano-short",
@@ -1966,7 +2101,7 @@
   "audio": "volcano",
   "voice": "volcano",
   "title": "Nobody was scared of him. Until...",
-  "description": "Not a true story. Probably. They dried their socks on him. Then the pirates came.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #volcano #pirates #funny #animation",
+  "description": "Not a true story. Probably. They dried their socks on him. Then the pirates came.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #volcano #pirates #funny #animation",
   "tags": [
    "volcano",
    "pirates",
@@ -1980,7 +2115,8 @@
   "hook": "The tiniest volcano",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 512
  },
  {
   "slug": "air-strong-short",
@@ -1990,7 +2126,7 @@
   "start": 639,
   "audio": "air",
   "title": "4 guys lifted a TANK?!",
-  "description": "Two Frenchmen on bicycles saw it happen. True story, 1944.\n\nSources:\nhttps://ghostarmy.org/about/history\nhttps://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/\nhttps://www.history.com/articles/ghost-army-world-war-ii\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #ww2 #tank",
+  "description": "Two Frenchmen on bicycles saw it happen. True story, 1944.\n\nSources:\nhttps://ghostarmy.org/about/history\nhttps://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/\nhttps://www.history.com/articles/ghost-army-world-war-ii\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #history #funny #ww2 #tank",
   "tags": [
    "ghost army",
    "ww2",
@@ -2007,7 +2143,8 @@
   "hook": "4 guys lift a TANK",
   "speed": 1.19,
   "ok": "27 Dec 2026",
-  "family": "history"
+  "family": "history",
+  "egg": 294
  },
  {
   "slug": "snowman-short",
@@ -2018,7 +2155,7 @@
   "audio": "snowman",
   "voice": "snowman",
   "title": "He fell in love with a heater",
-  "description": "Not a true story. Probably. He knew he would melt. He went anyway.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #snowman #love #winter #animation",
+  "description": "Not a true story. Probably. He knew he would melt. He went anyway.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #snowman #love #winter #animation",
   "tags": [
    "snowman",
    "love story",
@@ -2032,7 +2169,8 @@
   "hook": "A very bad crush",
   "speed": 1.08,
   "ok": "27 Dec 2026",
-  "family": "love"
+  "family": "love",
+  "egg": 461
  },
  {
   "slug": "general-job-short",
@@ -2041,7 +2179,7 @@
   "frames": 780,
   "start": 480,
   "title": "This penguin is a real general",
-  "description": "Norway made a penguin a soldier. Then he kept getting promoted. Sir Nils Olav, Edinburgh Zoo, since 1972.\n\nSources:\nhttps://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands\nhttps://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192\nhttps://en.wikipedia.org/wiki/Nils_Olav\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #penguin #funny #history #norway",
+  "description": "Norway made a penguin a soldier. Then he kept getting promoted. Sir Nils Olav, Edinburgh Zoo, since 1972.\n\nSources:\nhttps://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands\nhttps://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192\nhttps://en.wikipedia.org/wiki/Nils_Olav\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #penguin #funny #history #norway",
   "audio": "general",
   "voice": "general",
   "tags": [
@@ -2059,7 +2197,8 @@
   "hook": "A REAL general",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "history"
+  "family": "history",
+  "egg": 444
  },
  {
   "slug": "plusone-short",
@@ -2070,7 +2209,7 @@
   "audio": "plusone",
   "voice": "plusone",
   "title": "80 soldiers left. 81 came back.",
-  "description": "Liechtenstein, 1866. Eighty soldiers guarded a mountain pass, had no battle, and are said to have come home with one extra friend. The friend is part legend: stories disagree about who he was.\n\nRead more:\nhttps://en.wikipedia.org/wiki/Military_history_of_Liechtenstein\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #liechtenstein #animation",
+  "description": "Liechtenstein, 1866. Eighty soldiers guarded a mountain pass, had no battle, and are said to have come home with one extra friend. The friend is part legend: stories disagree about who he was.\n\nRead more:\nhttps://en.wikipedia.org/wiki/Military_history_of_Liechtenstein\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #history #funny #liechtenstein #animation",
   "tags": [
    "liechtenstein",
    "1866",
@@ -2084,7 +2223,8 @@
   "hook": "80 left. 81 came back.",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "history"
+  "family": "history",
+  "egg": 468
  },
  {
   "slug": "socks-drawer-short",
@@ -2093,7 +2233,7 @@
   "frames": 705,
   "start": 360,
   "title": "Left sock vs. right sock",
-  "description": "Not a true story. Probably. Left sock against right sock, one dresser, no mercy.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #socks #animation #comedy",
+  "description": "Not a true story. Probably. Left sock against right sock, one dresser, no mercy.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #funny #socks #animation #comedy",
   "audio": "socks",
   "voice": "socks",
   "tags": [
@@ -2110,7 +2250,8 @@
   "hook": "LEFT vs. RIGHT sock",
   "speed": 1.21,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 443
  },
  {
   "slug": "moon-follows-short",
@@ -2121,7 +2262,7 @@
   "audio": "moon",
   "voice": "moon",
   "title": "Why does the Moon follow you?",
-  "description": "Not a true story. Probably. A king, a tree, and a thousand arrows.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #moon #funny #king #animation",
+  "description": "Not a true story. Probably. A king, a tree, and a thousand arrows.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #moon #funny #king #animation",
   "tags": [
    "moon",
    "king",
@@ -2134,7 +2275,8 @@
   "hook": "The Moon follows him",
   "speed": 1.12,
   "ok": "27 Dec 2026",
-  "family": "facts"
+  "family": "facts",
+  "egg": 315
  },
  {
   "slug": "chair-short",
@@ -2145,7 +2287,7 @@
   "audio": "chair",
   "voice": "chair",
   "title": "2 countries. 1 chair. 100 years.",
-  "description": "Not a true story. Probably. Two countries want to sit down.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #war #goose #animation",
+  "description": "Not a true story. Probably. Two countries want to sit down.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #funny #war #goose #animation",
   "tags": [
    "chair",
    "tiny war",
@@ -2159,7 +2301,8 @@
   "hook": "100 years for 1 chair",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 500
  },
  {
   "slug": "cake-leg-short",
@@ -2169,7 +2312,7 @@
   "start": 1425,
   "audio": "cake",
   "title": "He gave his LEG a funeral",
-  "description": "A general lost his leg. Then it got more famous than him. Mexico, 1838 to 1847.\n\nThe cakes were only one item on France's list, but they gave the war its name. People were hurt in the real one.\n\nSources:\nhttps://www.history.com/articles/pastry-war-france-mexico\nhttps://www.mentalfloss.com/history/military/pastries-cost-santa-anna-his-leg\nhttps://en.wikipedia.org/wiki/Pastry_War\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #mexico #weird",
+  "description": "A general lost his leg. Then it got more famous than him. Mexico, 1838 to 1847.\n\nThe cakes were only one item on France's list, but they gave the war its name. People were hurt in the real one.\n\nSources:\nhttps://www.history.com/articles/pastry-war-france-mexico\nhttps://www.mentalfloss.com/history/military/pastries-cost-santa-anna-his-leg\nhttps://en.wikipedia.org/wiki/Pastry_War\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #history #funny #mexico #weird",
   "tags": [
    "pastry war",
    "funny history",
@@ -2186,7 +2329,8 @@
   "hook": "A funeral for a LEG",
   "speed": 1.13,
   "ok": "27 Dec 2026",
-  "family": "history"
+  "family": "history",
+  "egg": 613
  },
  {
   "slug": "oops-short",
@@ -2197,7 +2341,7 @@
   "audio": "oops",
   "voice": "oops",
   "title": "They forgot this war for 335 years",
-  "description": "The Three Hundred and Thirty Five Years' War: the Netherlands and the Isles of Scilly, 1651 to 1986. The peace of 1986 is real. Historians doubt that the war was ever properly declared, which makes it even better.\n\nRead more:\nhttps://en.wikipedia.org/wiki/Three_Hundred_and_Thirty_Five_Years%27_War\nhttps://historic-uk.com/HistoryUK/HistoryofEngland/The-335-Year-War-the-Longest-War-in-History\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #netherlands #animation",
+  "description": "The Three Hundred and Thirty Five Years' War: the Netherlands and the Isles of Scilly, 1651 to 1986. The peace of 1986 is real. Historians doubt that the war was ever properly declared, which makes it even better.\n\nRead more:\nhttps://en.wikipedia.org/wiki/Three_Hundred_and_Thirty_Five_Years%27_War\nhttps://historic-uk.com/HistoryUK/HistoryofEngland/The-335-Year-War-the-Longest-War-in-History\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #history #funny #netherlands #animation",
   "tags": [
    "335 years war",
    "isles of scilly",
@@ -2212,7 +2356,8 @@
   "hook": "They FORGOT the war",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "history"
+  "family": "history",
+  "egg": 574
  },
  {
   "slug": "soup-war-short",
@@ -2222,7 +2367,7 @@
   "start": 2760,
   "audio": "soup",
   "title": "He started a war over SOUP",
-  "description": "An emperor hears about the soup. He takes it badly. The Kettle War, 1784.\n\nSources:\nhttps://en.wikipedia.org/wiki/Kettle_War\nhttps://www.amusingplanet.com/2020/03/the-kettle-war.html\nhttps://en.wikipedia.org/wiki/Treaty_of_Fontainebleau_(1785)\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #soup #food",
+  "description": "An emperor hears about the soup. He takes it badly. The Kettle War, 1784.\n\nSources:\nhttps://en.wikipedia.org/wiki/Kettle_War\nhttps://www.amusingplanet.com/2020/03/the-kettle-war.html\nhttps://en.wikipedia.org/wiki/Treaty_of_Fontainebleau_(1785)\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #history #funny #soup #food",
   "tags": [
    "kettle war",
    "kettle war 1784",
@@ -2239,7 +2384,8 @@
   "hook": "A war over SOUP",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "history"
+  "family": "history",
+  "egg": 373
  },
  {
   "slug": "cake-wreck-short",
@@ -2249,7 +2395,7 @@
   "start": 246,
   "audio": "cake",
   "title": "Never steal a man's cake",
-  "description": "One pastry shop. One very angry king. The Pastry War, 1838.\n\nThe cakes were only one item on France's list, but they gave the war its name. People were hurt in the real one.\n\nSources:\nhttps://www.history.com/articles/pastry-war-france-mexico\nhttps://www.mentalfloss.com/history/military/pastries-cost-santa-anna-his-leg\nhttps://en.wikipedia.org/wiki/Pastry_War\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #cake #mexico",
+  "description": "One pastry shop. One very angry king. The Pastry War, 1838.\n\nThe cakes were only one item on France's list, but they gave the war its name. People were hurt in the real one.\n\nSources:\nhttps://www.history.com/articles/pastry-war-france-mexico\nhttps://www.mentalfloss.com/history/military/pastries-cost-santa-anna-his-leg\nhttps://en.wikipedia.org/wiki/Pastry_War\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #history #funny #cake #mexico",
   "tags": [
    "pastry war",
    "funny history",
@@ -2266,7 +2412,8 @@
   "hook": "NEVER steal his cake",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "history"
+  "family": "history",
+  "egg": 570
  },
  {
   "slug": "general-line-short",
@@ -2275,7 +2422,7 @@
   "frames": 704,
   "start": 1800,
   "title": "Do NOT laugh at the general",
-  "description": "Real soldiers. Real inspection. Real penguin. Sir Nils Olav, 21 August 2023.\n\nSources:\nhttps://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands\nhttps://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192\nhttps://en.wikipedia.org/wiki/Nils_Olav\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #penguin #funny #army #norway",
+  "description": "Real soldiers. Real inspection. Real penguin. Sir Nils Olav, 21 August 2023.\n\nSources:\nhttps://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands\nhttps://www.guinnessworldrecords.com/news/2023/10/worlds-highest-ranking-penguin-sir-nils-olav-promoted-to-major-general-759192\nhttps://en.wikipedia.org/wiki/Nils_Olav\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #penguin #funny #army #norway",
   "audio": "general",
   "voice": "general",
   "tags": [
@@ -2293,7 +2440,8 @@
   "hook": "Do NOT laugh",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "history"
+  "family": "history",
+  "egg": 408
  },
  {
   "slug": "moon-dark-short",
@@ -2304,7 +2452,7 @@
   "audio": "moon",
   "voice": "moon",
   "title": "What if we beat the Moon?",
-  "description": "Not a true story. Probably. The king wins. Then it gets really dark.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #moon #wholesome #funny #animation",
+  "description": "Not a true story. Probably. The king wins. Then it gets really dark.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #moon #wholesome #funny #animation",
   "tags": [
    "moon",
    "king",
@@ -2318,7 +2466,8 @@
   "hook": "He beat the MOON",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 705
  },
  {
   "slug": "air-hole-short",
@@ -2328,7 +2477,7 @@
   "start": 1590,
   "audio": "air",
   "title": "Do NOT pop the tank",
-  "description": "1,100 men had to look like 30,000. They used balloons. The Ghost Army, March 1945.\n\nSources:\nhttps://ghostarmy.org/about/history\nhttps://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/\nhttps://www.history.com/articles/ghost-army-world-war-ii\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #history #funny #ww2 #balloon",
+  "description": "1,100 men had to look like 30,000. They used balloons. The Ghost Army, March 1945.\n\nSources:\nhttps://ghostarmy.org/about/history\nhttps://www.smithsonianmag.com/history/when-an-army-of-artists-fooled-hitler-71563360/\nhttps://www.history.com/articles/ghost-army-world-war-ii\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #history #funny #ww2 #balloon",
   "tags": [
    "ghost army",
    "ww2",
@@ -2345,7 +2494,8 @@
   "hook": "Do NOT pop the tank",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "history"
+  "family": "history",
+  "egg": 676
  },
  {
   "slug": "socks-tunnel-short",
@@ -2354,7 +2504,7 @@
   "frames": 1145,
   "start": 1065,
   "title": "Where your lost socks go",
-  "description": "Not a true story. Probably. Four brave socks, one very bad idea.\n\nPaper world made in code, with AI help and an AI voice.\n\n#shorts #funny #socks #laundry #animation",
+  "description": "Not a true story. Probably. Four brave socks, one very bad idea.\n\nPaper world made in code, with AI help and an AI voice.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #funny #socks #laundry #animation",
   "audio": "socks",
   "voice": "socks",
   "tags": [
@@ -2371,6 +2521,7 @@
   "hook": "Where lost socks go",
   "speed": 1.22,
   "ok": "27 Dec 2026",
-  "family": "comedy"
+  "family": "comedy",
+  "egg": 458
  }
 ]

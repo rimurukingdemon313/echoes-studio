@@ -3,7 +3,7 @@ import json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).parent; ROOT = HERE.parent; bad = []
 sys.path.insert(0, str(ROOT.parent / "studio")); from adapt import FAMILIES
-root = "".join(p.read_text() for p in (ROOT / "src").glob("*.tsx")); seen = set()
+root = "".join(p.read_text() for p in (ROOT / "src").glob("*.tsx")); seen = set(); out = json.loads((ROOT.parent / "studio/published.json").read_text())
 for e in json.loads((HERE / "queue.json").read_text()):
     def no(why): bad.append(f"{e.get('slug')}: {why}")
     miss = {"slug", "comp", "kind", "frames", "audio", "title", "description", "tags"} - set(e)
@@ -17,6 +17,8 @@ for e in json.loads((HERE / "queue.json").read_text()):
     if e["kind"] == "short" and e.get("family") not in FAMILIES: no(f"family must be one of {FAMILIES}")
     if e["kind"] == "short" and e["frames"] > 1770: no("a short must be under 59 seconds")
     if e["kind"] == "short" and not 1 <= len(e.get("hook", "ok")) <= 24: no("the hook, the words on screen at the start, must be 1 to 24 letters")
+    if e["kind"] == "short" and e["slug"] not in out and "egg" not in e: no('a short needs "egg", the frame at which the golden egg looks in (0 for none)')
+    if e.get("egg") and not (90 <= e["egg"] <= e["frames"] - 60 and "golden egg" in e["description"]): no("the egg must come after frame 90, end before the last second, and be in the description")
     if "timer" in e and abs(e["frames"] / 30 / e.get("speed", 1) - e["timer"]) > 0.35: no("the countdown must match the length")
     if not 1 <= e.get("speed", 1) <= 1.25: no("speed must be 1 to 1.25")
     if not (ROOT / "sound" / f"{e['audio']}.py").exists(): no("its sound file is missing")

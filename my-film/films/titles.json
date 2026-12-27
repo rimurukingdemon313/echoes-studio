@@ -241,6 +241,38 @@
    "id": "Zoom-nya tidak pernah berhenti",
    "fr": "Le zoom ne s'arrête jamais",
    "de": "Der Zoom hört nie auf"
+  },
+  "paint-short": {
+   "es": "¿Qué está pintando? 🎨",
+   "pt": "O que ele está pintando? 🎨",
+   "hi": "वह क्या बना रहा है? 🎨",
+   "id": "Dia melukis apa? 🎨",
+   "fr": "Qu'est-ce qu'il peint ? 🎨",
+   "de": "Was malt er da? 🎨"
+  },
+  "hole-short": {
+   "es": "Cayó en su propio agujero 🕳️",
+   "pt": "Ele caiu no próprio buraco 🕳️",
+   "hi": "वह अपने ही गड्ढे में गिर गया 🕳️",
+   "id": "Dia jatuh ke lubangnya sendiri 🕳️",
+   "fr": "Il est tombé dans son propre trou 🕳️",
+   "de": "Er fiel in sein eigenes Loch 🕳️"
+  },
+  "copy-short": {
+   "es": "¿Quién es el VERDADERO? 👥",
+   "pt": "Quem é o VERDADEIRO? 👥",
+   "hi": "असली कौन है? 👥",
+   "id": "Yang ASLI yang mana? 👥",
+   "fr": "Qui est le VRAI ? 👥",
+   "de": "Wer ist der ECHTE? 👥"
   }
+ },
+ "egg": {
+  "es": "🥚 Un huevo dorado se esconde en cada short nuevo. ¿Lo encontraste?",
+  "pt": "🥚 Um ovo dourado se esconde em cada short novo. Você achou?",
+  "hi": "🥚 हर नए शॉर्ट में एक सुनहरा अंडा छिपा है. क्या तुमने उसे देखा?",
+  "id": "🥚 Ada telur emas tersembunyi di setiap short baru. Kamu lihat?",
+  "fr": "🥚 Un œuf doré se cache dans chaque nouveau short. Tu l'as trouvé ?",
+  "de": "🥚 In jedem neuen Short versteckt sich ein goldenes Ei. Hast du es gefunden?"
  }
 }

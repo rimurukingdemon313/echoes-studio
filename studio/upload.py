@@ -74,7 +74,7 @@ def local(e):
     try: d = json.loads((q.HERE.parent / "my-film/films/titles.json").read_text())
     except FileNotFoundError: return {}
     tags = re.search(r"(\s#\w+)*$", e["title"]).group(); last = e["description"].strip().split("\n")[-1]
-    return {l: {"title": t + tags, "description": "\n\n".join([*d["description"][l], *([last] if last.startswith("#") else [])])} for l, t in d["titles"].get(e["slug"], {}).items()}
+    return {l: {"title": t + tags, "description": "\n\n".join([*d["description"][l], *([d["egg"][l]] if e.get("egg") else []), *([last] if last.startswith("#") else [])])} for l, t in d["titles"].get(e["slug"], {}).items()}
 
 
 def main(out):

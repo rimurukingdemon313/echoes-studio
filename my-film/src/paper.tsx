@@ -208,5 +208,14 @@ const Hook: React.FC = () => {
     <Cut><path d={`M${-w / 2} ${-h}L${-w / 5} ${-h - 7}L${w / 4} ${-h + 2}L${w / 2} ${-h - 5}L${w / 2 + 6} ${h * 0.2}L${w / 2 - 4} ${h}L${w / 6} ${h + 5}L${-w / 4} ${h - 2}L${-w / 2 - 5} ${h + 3}Z`} fill="#FFD23F" /></Cut>
     <text y={z * 0.34} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={z} fill="#2A0F0C">{t}</text></g></svg></AbsoluteFill>);
 };
+/** A golden egg looks round the edge for a second in every short, at the frame queue.json calls "egg". Finding it is a game across the whole channel. */
+const GoldenEgg: React.FC = () => {
+  const f = useCurrentFrame(), { id } = useVideoConfig(), at = (queue as { comp: string; egg?: number }[]).find((e) => e.comp === id)?.egg, g = f - (at ?? 0);
+  if (!at || g < 0 || g > 38) return null;
+  const n = [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7), left = n % 5 < 3, y = left ? 640 + (n % 500) : 560 + (n % 270), u = Math.min(1, g / 6, (38 - g) / 6), out = u * u * (3 - 2 * u);
+  return (<AbsoluteFill><svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}><g transform={`translate(${left ? -70 + out * 96 : 1150 - out * 96} ${y}) rotate(${left ? 24 : -24})`}>
+    <Cut><path d="M-46 14Q-46 -70 0 -76Q46 -70 46 14Q42 62 0 62Q-42 62 -46 14Z" fill="#FFC93C" stroke="#FFF0B0" strokeWidth={5} /></Cut><path d="M-24 -30Q-18 -50 -2 -56" stroke="#FFF6D0" strokeWidth={9} strokeLinecap="round" fill="none" />
+    {[-15, 17].map((x) => <g key={x}><circle cx={x} cy={2} r={11} fill="#fff" /><circle cx={x + (left ? 3 : -3)} cy={2} r={g > 18 && g < 22 ? 0 : 6} fill="#2A0F0C" /></g>)}<path d="M-8 24Q1 33 10 24" stroke="#2A0F0C" strokeWidth={5} strokeLinecap="round" fill="none" /></g></svg></AbsoluteFill>);
+};
 /** A film as a vertical short, starting at frame `start`. Put the same number in queue.json as "start". */
-export const Tall: React.FC<{ children: React.ReactNode; start?: number }> = ({ children, start = 0 }) => <View.Provider value={{ tall: true, from: start }}><Sequence from={-start} layout="none">{children}</Sequence><Hook /></View.Provider>;
+export const Tall: React.FC<{ children: React.ReactNode; start?: number }> = ({ children, start = 0 }) => <View.Provider value={{ tall: true, from: start }}><Sequence from={-start} layout="none">{children}</Sequence><GoldenEgg /><Hook /></View.Provider>;

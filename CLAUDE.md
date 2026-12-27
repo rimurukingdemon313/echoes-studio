@@ -121,6 +121,15 @@ German in `my-film/films/titles.json`: natural and short, as a native speaker wo
 their own language. Spoken shorts get none, because a foreign title on an English story disappoints. Keep words out of the pictures of silent shorts;
 the yellow hook strip stays English. If a country shows up strongly in the Analytics, make more silent shorts and add its language.
 
+## The golden egg, and other honest tricks
+
+Every new short hides a golden egg that looks round the edge for about a second (`"egg"` in `queue.json`: the frame, somewhere in the middle; drawn by `GoldenEgg` in
+`paper.tsx`), and the description asks whether you found it. It gives a reason to watch again, to comment and to open the next video. Keep it rare on screen: one egg, never at a
+moment that explains the story, never announced in the picture. Use 0 only when it would spoil a short.
+Other tricks worth using: the question is on screen from the first frame; the last frame runs into the first; a puzzle people can argue about; a detail only seen
+the second time; an ending that turns the story round. What we never do: bought or fake views, bots, sub4sub, begging for likes, a title the video does not keep.
+YouTube removes channels for that, and the owner would lose everything.
+
 ## When one short takes off
 
 "Takes off" means at least five times the middle views of the shorts that are equally old. Then, the same day:
