@@ -1,4 +1,7 @@
-{"lines": [
+{"at": [3, 155, 245, 320, 395, 440, 515, 605],
+ "len": [150, 90, 75, 75, 45, 75, 90, 75],
+ "hide": [],
+ "lines": [
   ["This mole army has one plan. Dig to the kitchen.", "gruff commander"],
   ["One problem. Moles can't see.", "flat"],
   ["Left! No, the other left!", "shouting, panicking"],

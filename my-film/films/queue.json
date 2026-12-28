@@ -459,6 +459,32 @@
   "ok": "27 Dec 2026"
  },
  {
+  "slug": "king-short",
+  "comp": "King-short",
+  "kind": "short",
+  "family": "comedy",
+  "frames": 1170,
+  "start": 0,
+  "audio": "king",
+  "voice": "king",
+  "speed": 1.2,
+  "title": "A 5-year-old makes the LAWS 👑",
+  "description": "Not a true story. Probably. He is five, he is king, and the floor is lava.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #funny #king #floorislava #animation",
+  "tags": [
+   "king",
+   "the floor is lava",
+   "funny",
+   "kids",
+   "war",
+   "paper animation",
+   "story",
+   "shorts"
+  ],
+  "hook": "This king is FIVE",
+  "egg": 487,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "respawn-short",
   "comp": "Respawn-short",
   "kind": "short",
@@ -508,6 +534,32 @@
   ],
   "hook": "His shadow wakes up",
   "egg": 318,
+  "ok": "27 Dec 2026"
+ },
+ {
+  "slug": "moles-short",
+  "comp": "Moles-short",
+  "kind": "short",
+  "family": "comedy",
+  "frames": 675,
+  "start": 0,
+  "audio": "moles",
+  "voice": "moles",
+  "speed": 1.15,
+  "title": "The WORST army in the world ⚽",
+  "description": "Not a true story. Probably. A mole army digs to the kitchen. It is not the kitchen.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #funny #football #goal #animation",
+  "tags": [
+   "moles",
+   "football",
+   "goal",
+   "funny",
+   "army",
+   "paper animation",
+   "story",
+   "shorts"
+  ],
+  "hook": "They can't see anything",
+  "egg": 340,
   "ok": "27 Dec 2026"
  },
  {
@@ -589,6 +641,32 @@
   "ok": "27 Dec 2026"
  },
  {
+  "slug": "cart-short",
+  "comp": "Cart-short",
+  "kind": "short",
+  "family": "comedy",
+  "frames": 810,
+  "start": 0,
+  "audio": "cart",
+  "voice": "cart",
+  "speed": 1.15,
+  "title": "The cart that only goes LEFT 🛒",
+  "description": "Not a true story. Probably. You have pushed this cart. He has dreams.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #relatable #funny #cute #animation",
+  "tags": [
+   "shopping cart",
+   "funny",
+   "relatable",
+   "supermarket",
+   "moon",
+   "paper animation",
+   "story",
+   "shorts"
+  ],
+  "hook": "This one ONLY goes left",
+  "egg": 426,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "hole-short",
   "comp": "Hole-short",
   "kind": "short",
@@ -637,6 +715,32 @@
   ],
   "hook": "Don't lie to this sword",
   "egg": 651,
+  "ok": "27 Dec 2026"
+ },
+ {
+  "slug": "umbrella-short",
+  "comp": "Umbrella-short",
+  "kind": "short",
+  "family": "comedy",
+  "frames": 690,
+  "start": 0,
+  "audio": "umbrella",
+  "voice": "umbrella",
+  "speed": 1.15,
+  "title": "He thinks the rain is HIS fault ☔",
+  "description": "Not a true story. Probably. An umbrella only goes out when it rains.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #cute #wholesome #story #animation",
+  "tags": [
+   "umbrella",
+   "cute",
+   "sad",
+   "wholesome",
+   "story",
+   "paper animation",
+   "story",
+   "shorts"
+  ],
+  "hook": "He never saw the sun",
+  "egg": 384,
   "ok": "27 Dec 2026"
  },
  {

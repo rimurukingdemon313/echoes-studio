@@ -1,4 +1,7 @@
-{"lines": [
+{"at": [3, 140, 290, 440, 515, 635, 710],
+ "len": [135, 150, 150, 75, 120, 75, 105],
+ "hide": [],
+ "lines": [
   ["Every supermarket has one shopping cart that goes left.", "deadpan documentary"],
   ["Bread? Left. Milk? Left. Exit? LEFT.", "faster, annoyed"],
   ["Nobody wants him. He just wants to know: what IS on the left?", "quiet, touching"],

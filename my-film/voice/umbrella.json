@@ -1,4 +1,7 @@
-{"lines": [
+{"at": [3, 95, 260, 395, 530, 605],
+ "len": [90, 165, 135, 135, 75, 90],
+ "hide": [],
+ "lines": [
   ["This umbrella has never seen the sun.", "soft, sad storyteller"],
   ["He only goes out when it rains. And he thinks: maybe it's me.", "gentle, guilty"],
   ["One day it rains... and then it stops.", "slow, hopeful"],
