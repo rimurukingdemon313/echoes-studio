@@ -1,6 +1,6 @@
 """Score for LOOK: something roars in, the music stops, one look, and it tiptoes out. Run: python sound/look.py"""
 from phonk import *
-N = 504; put = ring(N); EV = (14, 88, 160, 232); H = 34; YOU, BEE, RUN = 306, 392, 446
+N = 484; put = ring(N); EV = (6, 88, 160, 232); H = 34; YOU, BEE, RUN = 306, 392, 446
 put(0, slide(33, .8, 0), .8); put(2, bell(69), .7)
 for n, e in enumerate(EV):
     x = t(1.05); put(e, low(rng.normal(size=len(x)), 500 + n * 200) * (x / 1.05) ** 2 * .9, 1.4); put(e, whistle(40 + n * 3, 1.0, 64 + n * 3), .3); [put(e + 4 + i * 5, thump(120, 40, .12), .5 + i * .16) for i in range(6)]
