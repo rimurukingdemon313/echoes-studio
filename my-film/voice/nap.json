@@ -1,45 +1,17 @@
-{"speaker": "Algenib",
+{"at": [3, 155, 185, 350, 410, 485, 605, 680, 785, 920],
+ "len": [150, 30, 165, 60, 75, 120, 75, 105, 135, 120],
+ "speaker": "Algenib",
  "tone": "Read this like an epic fight announcer with a deep voice. Tense, then enormous, then completely flat for the joke at the end",
+ "hide": [],
  "lines": [
-  [
-   "The strongest man on Earth wants one thing.",
-   "deep, epic, slow"
-  ],
-  [
-   "A nap.",
-   "tiny and dry"
-  ],
-  [
-   "At noon, ten thousand soldiers wake him up.",
-   "tense, growing"
-  ],
-  [
-   "He breathes out.",
-   "very quiet"
-  ],
-  [
-   "Now there are no soldiers.",
-   "flat, matter of fact"
-  ],
-  [
-   "At one, a dragon lands on his house!",
-   "loud, urgent"
-  ],
-  [
-   "He opens ONE eye.",
-   "slow, menacing"
-  ],
-  [
-   "The dragon says sorry. And fixes the roof.",
-   "amused, gentle"
-  ],
-  [
-   "At two, finally... silence.",
-   "whisper, blissful"
-  ],
-  [
-   "Then a fly comes in.",
-   "slow, terrible doom"
-  ]
- ]
-}
+  ["The strongest man on Earth wants one thing.", "deep, epic, slow"],
+  ["A nap.", "tiny and dry"],
+  ["At noon, ten thousand soldiers wake him up.", "tense, growing"],
+  ["He breathes out.", "very quiet"],
+  ["Now there are no soldiers.", "flat, matter of fact"],
+  ["At one, a dragon lands on his house!", "loud, urgent"],
+  ["He opens ONE eye.", "slow, menacing"],
+  ["The dragon says sorry. And fixes the roof.", "amused, gentle"],
+  ["At two, finally... silence.", "whisper, blissful"],
+  ["Then a fly comes in.", "slow, terrible doom"]
+]}

@@ -459,6 +459,32 @@
   "ok": "27 Dec 2026"
  },
  {
+  "slug": "shadow-short",
+  "comp": "Shadow-short",
+  "kind": "short",
+  "family": "epic",
+  "frames": 825,
+  "start": 0,
+  "audio": "shadow",
+  "voice": "shadow",
+  "speed": 1.15,
+  "title": "What does your SHADOW do at night? 🌑",
+  "description": "Not a true story. Probably. Every night his shadow gets up and goes to war.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #epic #anime #shadow #story",
+  "tags": [
+   "shadow",
+   "epic story",
+   "demon",
+   "overpowered",
+   "anime",
+   "paper animation",
+   "story",
+   "shorts"
+  ],
+  "hook": "His shadow wakes up",
+  "egg": 318,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "half-short",
   "comp": "Half-short",
   "kind": "short",
@@ -536,6 +562,32 @@
   "ok": "27 Dec 2026"
  },
  {
+  "slug": "heavy-short",
+  "comp": "Heavy-short",
+  "kind": "short",
+  "family": "epic",
+  "frames": 1065,
+  "start": 0,
+  "audio": "heavy",
+  "voice": "heavy",
+  "speed": 1.15,
+  "title": "This sword KNOWS you're lying ⚔️",
+  "description": "Not a true story. Probably. A sword that weighs nothing, until you tell a lie.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #sword #epic #funny #story",
+  "tags": [
+   "sword",
+   "epic story",
+   "legend",
+   "funny",
+   "anime",
+   "paper animation",
+   "story",
+   "shorts"
+  ],
+  "hook": "Don't lie to this sword",
+  "egg": 651,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "rush-short",
   "comp": "Rush-short",
   "kind": "short",
@@ -583,6 +635,32 @@
   ],
   "hook": "He can only look once",
   "egg": 226,
+  "ok": "27 Dec 2026"
+ },
+ {
+  "slug": "nap-short",
+  "comp": "Nap-short",
+  "kind": "short",
+  "family": "epic",
+  "frames": 1035,
+  "start": 0,
+  "audio": "nap",
+  "voice": "nap",
+  "speed": 1.15,
+  "title": "Never wake up the STRONGEST man 😴",
+  "description": "Not a true story. Probably. The strongest man on Earth only wants a nap.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #epic #dragon #funny #anime",
+  "tags": [
+   "strongest",
+   "epic story",
+   "dragon",
+   "overpowered",
+   "funny",
+   "paper animation",
+   "story",
+   "shorts"
+  ],
+  "hook": "Do NOT wake him up",
+  "egg": 449,
   "ok": "27 Dec 2026"
  },
  {

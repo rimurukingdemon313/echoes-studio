@@ -1,45 +1,17 @@
-{"speaker": "Algenib",
+{"at": [3, 80, 185, 335, 395, 530, 635, 800, 860, 965],
+ "len": [75, 105, 150, 60, 135, 105, 165, 60, 105, 105],
+ "speaker": "Algenib",
  "tone": "Read this like the deep, gravelly narrator of an epic film trailer. Slow and quiet at first, then huge. Leave silence before the big words",
+ "hide": [],
  "lines": [
-  [
-   "This sword weighs nothing.",
-   "low, calm, mysterious"
-  ],
-  [
-   "Until you tell a lie.",
-   "quieter, a warning"
-  ],
-  [
-   "The king picks it up. I am brave, he says.",
-   "pompous on the king's words"
-  ],
-  [
-   "The floor breaks!",
-   "shouted, sudden"
-  ],
-  [
-   "The general tries. I am never afraid!",
-   "boastful"
-  ],
-  [
-   "They are still looking for the general.",
-   "very dry, very slow"
-  ],
-  [
-   "Then a small boy lifts it with one finger.",
-   "amazed whisper"
-  ],
-  [
-   "Who are you? they ask.",
-   "hushed"
-  ],
-  [
-   "Nobody, he says. I'm just hungry.",
-   "simple, soft, honest"
-  ],
-  [
-   "And the sword flew.",
-   "slow, powerful, full of wonder"
-  ]
- ]
-}
+  ["This sword weighs nothing.", "low, calm, mysterious"],
+  ["Until you tell a lie.", "quieter, a warning"],
+  ["The king picks it up. I am brave, he says.", "pompous on the king's words"],
+  ["The floor breaks!", "shouted, sudden"],
+  ["The general tries. I am never afraid!", "boastful"],
+  ["They are still looking for the general.", "very dry, very slow"],
+  ["Then a small boy lifts it with one finger.", "amazed whisper"],
+  ["Who are you? they ask.", "hushed"],
+  ["Nobody, he says. I'm just hungry.", "simple, soft, honest"],
+  ["And the sword flew.", "slow, powerful, full of wonder"]
+]}

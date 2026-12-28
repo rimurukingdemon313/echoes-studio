@@ -1,45 +1,17 @@
-{"speaker": "Algenib",
+{"at": [3, 155, 215, 275, 350, 425, 500, 605, 680, 725],
+ "len": [150, 60, 60, 75, 75, 75, 105, 75, 45, 105],
+ "speaker": "Algenib",
  "tone": "Read this like the deep, gravelly narrator of an epic film trailer. Slow and quiet at first, then huge. Leave silence before the big words",
+ "hide": [],
  "lines": [
-  [
-   "Every night, when he falls asleep... his shadow gets up.",
-   "very low, hushed, secretive"
-  ],
-  [
-   "And it goes to war.",
-   "one breath, dark and proud"
-  ],
-  [
-   "It cuts down a hundred demons.",
-   "fast and fierce, building up"
-  ],
-  [
-   "It breaks their king with one hand!",
-   "loud, triumphant"
-  ],
-  [
-   "Then the sun comes up. It runs!",
-   "sudden panic, very fast"
-  ],
-  [
-   "It is back in bed at six fifty-nine.",
-   "quiet relief, out of breath"
-  ],
-  [
-   "The boy wakes up. Tired. Again.",
-   "dry, slow, amused"
-  ],
-  [
-   "Mom says: you sleep too much.",
-   "deadpan, tiny pause before the last words"
-  ],
-  [
-   "The shadow says nothing.",
-   "slow and heavy"
-  ],
-  [
-   "But today... it holds his bag.",
-   "warm, soft, a smile in the voice"
-  ]
- ]
-}
+  ["Every night, when he falls asleep... his shadow gets up.", "very low, hushed, secretive"],
+  ["And it goes to war.", "one breath, dark and proud"],
+  ["It cuts down a hundred demons.", "fast and fierce, building up"],
+  ["It breaks their king with one hand!", "loud, triumphant"],
+  ["Then the sun comes up. It runs!", "sudden panic, very fast"],
+  ["It is back in bed at six fifty-nine.", "quiet relief, out of breath"],
+  ["The boy wakes up. Tired. Again.", "dry, slow, amused"],
+  ["Mom says: you sleep too much.", "deadpan, tiny pause before the last words"],
+  ["The shadow says nothing.", "slow and heavy"],
+  ["But today... it holds his bag.", "warm, soft, a smile in the voice"]
+]}
