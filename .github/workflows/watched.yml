@@ -2,6 +2,8 @@
 name: watched
 on: {workflow_dispatch: {inputs: {reader: {required: true}}}}
 permissions: {contents: read}
+# a download from GitHub that stalls is dropped after 25 seconds, and checkout tries again
+env: {GIT_HTTP_LOW_SPEED_LIMIT: 1000, GIT_HTTP_LOW_SPEED_TIME: 25}
 jobs:
   watched:
     runs-on: ubuntu-latest
