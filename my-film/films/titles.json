@@ -345,6 +345,38 @@
    "id": "Salah satunya HIDUP 👀",
    "fr": "L'un d'eux est VIVANT 👀",
    "de": "Einer von ihnen LEBT 👀"
+  },
+  "hall-short": {
+   "es": "¿A o B? Tus ojos MIENTEN 👹",
+   "pt": "A ou B? Seus olhos MENTEM 👹",
+   "hi": "A या B? आपकी आँखें झूठ बोल रही हैं 👹",
+   "id": "A atau B? Matamu BOHONG 👹",
+   "fr": "A ou B ? Tes yeux MENTENT 👹",
+   "de": "A oder B? Deine Augen LÜGEN 👹"
+  },
+  "pause-short": {
+   "es": "Pausa en el momento PERFECTO ⏸️👑",
+   "pt": "Pause no momento PERFEITO ⏸️👑",
+   "hi": "सही समय पर रोको ⏸️👑",
+   "id": "Pause di saat yang PAS ⏸️👑",
+   "fr": "Mets pause au moment PARFAIT ⏸️👑",
+   "de": "Pausiere im PERFEKTEN Moment ⏸️👑"
+  },
+  "domino-short": {
+   "es": "5 mm derriban 426 METROS 🤯",
+   "pt": "5 mm derrubam 426 METROS 🤯",
+   "hi": "5 mm गिराता है 426 मीटर 🤯",
+   "id": "5 mm merobohkan 426 METER 🤯",
+   "fr": "5 mm font tomber 426 MÈTRES 🤯",
+   "de": "5 mm werfen 426 METER um 🤯"
+  },
+  "gray-short": {
+   "es": "Este gato NUNCA cambia de color 🐈",
+   "pt": "Este gato NUNCA muda de cor 🐈",
+   "hi": "यह बिल्ली रंग नहीं बदलती 🐈",
+   "id": "Kucing ini TIDAK berubah warna 🐈",
+   "fr": "Ce chat ne change JAMAIS de couleur 🐈",
+   "de": "Diese Katze ändert NIE die Farbe 🐈"
   }
  },
  "egg": {
