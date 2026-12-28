@@ -321,6 +321,30 @@
    "id": "Tunggu yang TERAKHIR 🎵🐔",
    "fr": "Attends le DERNIER 🎵🐔",
    "de": "Warte auf den LETZTEN 🎵🐔"
+  },
+  "pipes-short": {
+   "es": "¿Cuál se llena PRIMERO? 💧",
+   "pt": "Qual enche PRIMEIRO? 💧",
+   "hi": "सबसे पहले कौन सा भरेगा? 💧",
+   "id": "Mana yang penuh DULUAN? 💧",
+   "fr": "Lequel se remplit en PREMIER ? 💧",
+   "de": "Welcher wird ZUERST voll? 💧"
+  },
+  "holes-short": {
+   "es": "¿Cuántos agujeros hay? NO son 6 👕",
+   "pt": "Quantos buracos? NÃO são 6 👕",
+   "hi": "कितने छेद हैं? 6 नहीं! 👕",
+   "id": "Ada berapa lubang? BUKAN 6 👕",
+   "fr": "Combien de trous ? PAS 6 👕",
+   "de": "Wie viele Löcher? NICHT 6 👕"
+  },
+  "gnomes-short": {
+   "es": "Uno de ellos está VIVO 👀",
+   "pt": "Um deles está VIVO 👀",
+   "hi": "इनमें से एक ज़िंदा है 👀",
+   "id": "Salah satunya HIDUP 👀",
+   "fr": "L'un d'eux est VIVANT 👀",
+   "de": "Einer von ihnen LEBT 👀"
   }
  },
  "egg": {
