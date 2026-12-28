@@ -613,7 +613,7 @@
   "comp": "Walk-short",
   "kind": "short",
   "family": "aura",
-  "frames": 456,
+  "frames": 432,
   "start": 0,
   "audio": "walk",
   "silent": true,
