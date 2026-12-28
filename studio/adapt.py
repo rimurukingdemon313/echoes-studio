@@ -8,7 +8,7 @@ own judgement) breaks near ties. Whatever wins, the last ten never hold more tha
 import json, math, pathlib, time
 
 HERE = pathlib.Path(__file__).parent
-FAMILIES = ("history", "facts", "blocks", "epic", "loop", "puzzle", "love", "myth", "comedy")
+FAMILIES = ("history", "facts", "blocks", "epic", "loop", "puzzle", "love", "myth", "comedy", "mind")
 MOST, OF = 4, 10
 
 
