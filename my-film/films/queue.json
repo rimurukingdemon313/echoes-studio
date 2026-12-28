@@ -459,6 +459,32 @@
   "ok": "27 Dec 2026"
  },
  {
+  "slug": "respawn-short",
+  "comp": "Respawn-short",
+  "kind": "short",
+  "family": "blocks",
+  "frames": 1125,
+  "start": 0,
+  "audio": "respawn",
+  "voice": "respawn",
+  "speed": 1.2,
+  "title": "100 lives. ONE pebble. 💀 #gaming",
+  "description": "Not a true story. Probably. A hundred lives, one dragon, one boss and one pebble. Our own cube world.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #gaming #respawn #funny #animation",
+  "tags": [
+   "respawn",
+   "gaming",
+   "boss fight",
+   "block world",
+   "funny",
+   "paper animation",
+   "story",
+   "shorts"
+  ],
+  "hook": "He has 100 LIVES",
+  "egg": 766,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "shadow-short",
   "comp": "Shadow-short",
   "kind": "short",
@@ -537,6 +563,32 @@
   "egg": 529
  },
  {
+  "slug": "dig-short",
+  "comp": "Dig-short",
+  "kind": "short",
+  "family": "blocks",
+  "frames": 810,
+  "start": 0,
+  "audio": "dig",
+  "voice": "dig",
+  "speed": 1.15,
+  "title": "What's at the BOTTOM? ⛏️ #gaming",
+  "description": "Not a true story. Probably. Never dig straight down. He did. Our own cube world.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #gaming #digging #funny #animation",
+  "tags": [
+   "digging",
+   "gaming",
+   "block world",
+   "funny",
+   "mining",
+   "paper animation",
+   "story",
+   "shorts"
+  ],
+  "hook": "NEVER dig straight down",
+  "egg": 318,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "hole-short",
   "comp": "Hole-short",
   "kind": "short",
@@ -588,6 +640,32 @@
   "ok": "27 Dec 2026"
  },
  {
+  "slug": "elbows-short",
+  "comp": "Elbows-short",
+  "kind": "short",
+  "family": "blocks",
+  "frames": 825,
+  "start": 0,
+  "audio": "elbows",
+  "voice": "elbows",
+  "speed": 1.15,
+  "title": "The update nobody asked for 💪 #gaming",
+  "description": "Not a true story. Probably. The square world gets elbows. They are not free. Our own cube world.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #gaming #update #funny #animation",
+  "tags": [
+   "gaming",
+   "update",
+   "block world",
+   "funny",
+   "microtransactions",
+   "paper animation",
+   "story",
+   "shorts"
+  ],
+  "hook": "This update has ELBOWS",
+  "egg": 423,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "rush-short",
   "comp": "Rush-short",
   "kind": "short",
@@ -635,6 +713,32 @@
   ],
   "hook": "He can only look once",
   "egg": 226,
+  "ok": "27 Dec 2026"
+ },
+ {
+  "slug": "button-short",
+  "comp": "Button-short",
+  "kind": "short",
+  "family": "blocks",
+  "frames": 690,
+  "start": 0,
+  "audio": "button",
+  "voice": "button",
+  "speed": 1.15,
+  "title": "He pressed it 100 TIMES 🔴 #gaming",
+  "description": "Not a true story. Probably. Nothing happened. Here. Our own cube world.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #button #gaming #funny #animation",
+  "tags": [
+   "button",
+   "do not press",
+   "block world",
+   "giant",
+   "funny",
+   "paper animation",
+   "story",
+   "shorts"
+  ],
+  "hook": "Do NOT press it",
+  "egg": 367,
   "ok": "27 Dec 2026"
  },
  {

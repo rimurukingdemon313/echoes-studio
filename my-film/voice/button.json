@@ -1,40 +1,14 @@
-{
+{"at": [3, 80, 185, 230, 305, 335, 470, 575, 635],
+ "len": [75, 105, 45, 75, 30, 135, 105, 60, 60],
+ "hide": [],
  "lines": [
-  [
-   "DO NOT press this button!",
-   "loud warning, half laughing"
-  ],
-  [
-   "So of course, he presses it.",
-   "cheeky, resigned"
-  ],
-  [
-   "Nothing happens.",
-   "flat, disappointed"
-  ],
-  [
-   "He presses it a HUNDRED times!",
-   "faster and faster, manic"
-  ],
-  [
-   "Still nothing.",
-   "bored"
-  ],
-  [
-   "But far away, in a tiny house...",
-   "hushed, storybook"
-  ],
-  [
-   "a doorbell rings a hundred times.",
-   "slow, horrified delight"
-  ],
-  [
-   "A giant puts on his shoes.",
-   "very slow, ominous"
-  ],
-  [
-   "Ding dong.",
-   "soft, sing-song, creepy"
-  ]
- ]
-}
+  ["DO NOT press this button!", "loud warning, half laughing"],
+  ["So of course, he presses it.", "cheeky, resigned"],
+  ["Nothing happens.", "flat, disappointed"],
+  ["He presses it a HUNDRED times!", "faster and faster, manic"],
+  ["Still nothing.", "bored"],
+  ["But far away, in a tiny house...", "hushed, storybook"],
+  ["a doorbell rings a hundred times.", "slow, horrified delight"],
+  ["A giant puts on his shoes.", "very slow, ominous"],
+  ["Ding dong.", "soft, sing-song, creepy"]
+]}
