@@ -297,6 +297,30 @@
    "id": "Bayangan mana yang BOHONG? 👤",
    "fr": "Quelle ombre MENT ? 👤",
    "de": "Welcher Schatten LÜGT? 👤"
+  },
+  "mirror-short": {
+   "es": "¿Cómo te ganas a TI MISMO? 🥊",
+   "pt": "Como vencer VOCÊ MESMO? 🥊",
+   "hi": "खुद को कैसे हराओगे? 🥊",
+   "id": "Gimana cara mengalahkan DIRI SENDIRI? 🥊",
+   "fr": "Comment se battre TOI-MÊME ? 🥊",
+   "de": "Wie besiegt man SICH SELBST? 🥊"
+  },
+  "rush-short": {
+   "es": "¿Cuánto puede CORRER? 🏃🔥",
+   "pt": "Quanto tempo ele aguenta CORRER? 🏃🔥",
+   "hi": "वह कब तक दौड़ सकता है? 🏃🔥",
+   "id": "Berapa lama dia bisa LARI? 🏃🔥",
+   "fr": "Combien de temps peut-il COURIR ? 🏃🔥",
+   "de": "Wie lange kann er RENNEN? 🏃🔥"
+  },
+  "band-short": {
+   "es": "Espera al ÚLTIMO 🎵🐔",
+   "pt": "Espere o ÚLTIMO 🎵🐔",
+   "hi": "आखिरी वाले का इंतज़ार करो 🎵🐔",
+   "id": "Tunggu yang TERAKHIR 🎵🐔",
+   "fr": "Attends le DERNIER 🎵🐔",
+   "de": "Warte auf den LETZTEN 🎵🐔"
   }
  },
  "egg": {

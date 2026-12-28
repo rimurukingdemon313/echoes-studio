@@ -434,6 +434,31 @@
   "egg": 187
  },
  {
+  "slug": "mirror-short",
+  "comp": "Mirror-short",
+  "kind": "short",
+  "family": "blocks",
+  "frames": 420,
+  "start": 0,
+  "audio": "mirror",
+  "silent": true,
+  "speed": 1.0,
+  "title": "How do you beat YOURSELF? 🥊 #gaming",
+  "description": "Not a true story. Probably. Every move he makes, the other one makes too. Our own cube world.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #fight #gaming #epic #animation",
+  "tags": [
+   "fight animation",
+   "block world",
+   "clone fight",
+   "epic fight",
+   "gaming animation",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "He fights HIMSELF",
+  "egg": 248,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "half-short",
   "comp": "Half-short",
   "kind": "short",
@@ -511,6 +536,31 @@
   "ok": "27 Dec 2026"
  },
  {
+  "slug": "rush-short",
+  "comp": "Rush-short",
+  "kind": "short",
+  "family": "blocks",
+  "frames": 360,
+  "start": 0,
+  "audio": "rush",
+  "silent": true,
+  "speed": 1.0,
+  "title": "How long can he RUN? 🏃🔥 #gaming",
+  "description": "Not a true story. Probably. One trick on every beat, and it never ends. Our own cube world.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #parkour #gaming #satisfying #animation",
+  "tags": [
+   "parkour",
+   "block world",
+   "chase",
+   "gaming animation",
+   "loop",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Don't blink",
+  "egg": 213,
+  "ok": "27 Dec 2026"
+ },
+ {
   "slug": "light-short",
   "comp": "Light-short",
   "kind": "short",
@@ -561,6 +611,31 @@
   "ok": "27 Dec 2026",
   "family": "loop",
   "egg": 104
+ },
+ {
+  "slug": "band-short",
+  "comp": "Band-short",
+  "kind": "short",
+  "family": "blocks",
+  "frames": 480,
+  "start": 0,
+  "audio": "band",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Wait for the LAST one 🎵🐔 #music",
+  "description": "Not a true story. Probably. Everybody brings one sound. Our own song and our own cube world.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #music #beat #dance #animation",
+  "tags": [
+   "beat",
+   "music animation",
+   "dance",
+   "block world",
+   "chicken song",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Wait for number 6",
+  "egg": 219,
+  "ok": "27 Dec 2026"
  },
  {
   "slug": "earth-short",
