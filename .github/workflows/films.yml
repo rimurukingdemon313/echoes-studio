@@ -45,7 +45,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm, cache-dependency-path: my-film/package-lock.json}
       - run: for i in 1 2 3; do timeout 150 npm ci --no-audit --no-fund && timeout 120 npx remotion browser ensure && timeout 90 pip install -q numpy && exit 0; done; exit 1
-      - run: bash ../studio/get.sh ffmpeg && python3 "sound/$AUDIO.py" && mkdir -p out
+      - run: bash ../studio/get.sh decoder && python3 "sound/$AUDIO.py" && mkdir -p out
       - run: npx remotion render src/index.ts "$COMP" "out/part-$I.mp4" --frames=$((N * I / PARTS))-$((N * (I + 1) / PARTS - 1)) --muted --crf=17 --concurrency=4 --log=error
       - if: matrix.part == 0
         run: cp "public/$AUDIO.wav" out/audio.wav; if [ -n "$THUMB" ]; then npx remotion still src/index.ts "$THUMB" out/thumb.jpg --image-format=jpeg --jpeg-quality=92 --log=error; fi
