@@ -12,15 +12,15 @@ const wool = (rx: number, ry: number, n: number, cy = 0, q = 0.62) => { const p 
 export const Sky: React.FC<{ c: string }> = ({ c }) => <rect x={-300} y={-900} width={2520} height={3200} fill={c} filter="url(#disc)" />;
 
 // ---------- 1. SHEEP: a cloud becomes a sheep in ten steps. Which number is the first sheep?
-export const SHEEP_LEN = 600; const ST = 54;
+export const SHEEP_LEN = 510; const ST = 44;
 const Sheepy: React.FC<{ f: number }> = ({ f }) => {
-  const n = Math.min(9, Math.floor(f / ST)), g = f - n * ST, on = (i: number) => (f >= i * ST ? Math.max(0, pop(f, i * ST)) : 0), back = clamp((f - 566) / 30), up = 1 - ease(back), low = ease(clamp((f - 2 * ST) / 20)) * up;
+  const n = Math.min(9, Math.floor(f / ST)), g = f - n * ST, on = (i: number) => (f >= i * ST ? Math.max(0, pop(f, i * ST)) : 0), back = clamp((f - 476) / 30), up = 1 - ease(back), low = ease(clamp((f - 2 * ST) / 20)) * up;
   const v = (i: number) => on(i) * (back > 0 ? clamp(1 - back * 2.2) : 1), y = 560 + low * 225 - (1 - low) * w(f, SHEEP_LEN, 10) * 12, bark = f > 9 * ST + 14 && back === 0;
   return <g><Sky c="#5CC0F2" /><Cut><circle cx={1210} cy={200} r={95} fill={GOLD} /></Cut>
     {[0, 1, 2].map((i) => { const x = 420 + mod(i * 370 + (f / SHEEP_LEN) * 1110, 1110); return <Cut key={i} t={`translate(${x} ${[330, 470, 250][i]}) scale(0.5)`}><path d={wool(190, 78, 11)} fill="#EAF8FF" /></Cut>; })}
     <g filter="url(#sheet)"><path d="M-300 1010Q300 900 960 985T2300 950V2300H-300Z" fill="#7ED45A" /></g><g filter="url(#sheet)"><path d="M-300 1170Q500 1110 1060 1165T2300 1130V2300H-300Z" fill="#4DB84E" /></g>
     {v(2) > 0 && <ellipse cx={960} cy={1062} rx={230 * v(2)} ry={26} fill="#1E5A34" opacity={0.35} />}
-    <Put x={960} y={y} s={1.12} sq={1 + (back || !n ? 0 : hit(f, n * ST, 12) * 0.12)}>
+    <Put x={960} y={y} s={1.12} sq={1 + (back ? 0 : hit(f, n * ST, 12) * 0.12)}>
       {v(3) > 0 && <Cut>{[-110, -50, 50, 110].map((x) => <path key={x} d={`M${x} 60V${60 + 140 * v(3)}`} stroke="#F2AE98" strokeWidth={30} strokeLinecap="round" />)}</Cut>}{v(4) > 0 && <Cut>{[-110, -50, 50, 110].map((x) => <path key={x} d="M-21 -20H21L27 12H-27Z" transform={`translate(${x} 212) scale(${v(4)})`} fill={INK} />)}</Cut>}
       {v(5) > 0 && <Cut t={`translate(-222 -20) scale(${v(5)}) rotate(${w(f, SHEEP_LEN, 30) * 16})`}><path d={wool(44, 38, 7)} fill="#FFFFFF" /></Cut>}
       <Cut><path d={wool(230, 118 + low * 22, 13)} fill="#FFFFFF" stroke="#BFE0F4" strokeWidth={6} /></Cut>
