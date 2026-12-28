@@ -377,6 +377,14 @@
    "id": "Kucing ini TIDAK berubah warna 🐈",
    "fr": "Ce chat ne change JAMAIS de couleur 🐈",
    "de": "Diese Katze ändert NIE die Farbe 🐈"
+  },
+  "levels-short": {
+   "es": "Nadie supera el NIVEL 10 ⚔️",
+   "pt": "Ninguém vence o NÍVEL 10 ⚔️",
+   "hi": "लेवल 10 को कोई नहीं हरा सकता ⚔️",
+   "id": "Tak ada yang bisa kalahkan LEVEL 10 ⚔️",
+   "fr": "Personne ne bat le NIVEAU 10 ⚔️",
+   "de": "Niemand schafft LEVEL 10 ⚔️"
   }
  },
  "egg": {
