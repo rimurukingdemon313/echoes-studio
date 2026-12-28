@@ -385,6 +385,30 @@
    "id": "Tak ada yang bisa kalahkan LEVEL 10 ⚔️",
    "fr": "Personne ne bat le NIVEAU 10 ⚔️",
    "de": "Niemand schafft LEVEL 10 ⚔️"
+  },
+  "look-short": {
+   "es": "Le basta UNA mirada 👁️",
+   "pt": "Ele só precisa de UM olhar 👁️",
+   "hi": "बस एक नज़र काफ़ी है 👁️",
+   "id": "Cukup SATU tatapan 👁️",
+   "fr": "UN seul regard suffit 👁️",
+   "de": "EIN Blick genügt 👁️"
+  },
+  "month-short": {
+   "es": "Tu mes = tu AURA 🔥 Abril... 💀",
+   "pt": "Seu mês = sua AURA 🔥 Abril... 💀",
+   "hi": "आपका जन्म महीना = आपका AURA 🔥",
+   "id": "Bulan lahirmu = AURA kamu 🔥 April... 💀",
+   "fr": "Ton mois = ton AURA 🔥 Avril... 💀",
+   "de": "Dein Monat = deine AURA 🔥 April... 💀"
+  },
+  "walk-short": {
+   "es": "Los tipos cool NUNCA miran atrás 😎💥",
+   "pt": "Cara estiloso NUNCA olha pra trás 😎💥",
+   "hi": "असली हीरो पीछे नहीं देखता 😎💥",
+   "id": "Cowok keren TAK PERNAH menoleh 😎💥",
+   "fr": "Les vrais ne se retournent JAMAIS 😎💥",
+   "de": "Coole Typen drehen sich NIE um 😎💥"
   }
  },
  "egg": {

@@ -559,6 +559,81 @@
   "ok": "28 Dec 2026"
  },
  {
+  "slug": "look-short",
+  "comp": "Look-short",
+  "kind": "short",
+  "family": "aura",
+  "frames": 504,
+  "start": 0,
+  "audio": "look",
+  "silent": true,
+  "speed": 1.0,
+  "title": "He only needs ONE look 👁️ #aura",
+  "description": "Not a true story. Probably. A fist, a lion, a meteor and Death himself. Nobody is ready for the last visitor.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #aura #aurafarming #boss #funny",
+  "tags": [
+   "aura",
+   "infinite aura",
+   "aura farming",
+   "boss",
+   "funny animation",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Do NOT make him LOOK",
+  "egg": 350,
+  "ok": "28 Dec 2026"
+ },
+ {
+  "slug": "month-short",
+  "comp": "Month-short",
+  "kind": "short",
+  "family": "aura",
+  "frames": 444,
+  "start": 0,
+  "audio": "month",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Your birth month = your AURA 🔥 April... 💀",
+  "description": "Not a true story. Probably. Twelve months, twelve kinds of aura. Sorry, April. Which one are you?\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #aura #birthmonth #month #funny",
+  "tags": [
+   "birth month",
+   "your month your aura",
+   "aura",
+   "zodiac",
+   "which one are you",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Your MONTH = your AURA",
+  "egg": 160,
+  "ok": "28 Dec 2026"
+ },
+ {
+  "slug": "walk-short",
+  "comp": "Walk-short",
+  "kind": "short",
+  "family": "aura",
+  "frames": 456,
+  "start": 0,
+  "audio": "walk",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Cool guys NEVER look back 😎💥 #aura",
+  "description": "Not a true story. Probably. Five bangs and he did not turn around. Then somebody said peep.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #aura #cool #duck #funny",
+  "tags": [
+   "aura",
+   "cool guys",
+   "explosion",
+   "never look back",
+   "duck",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "He NEVER looks back",
+  "egg": 230,
+  "ok": "28 Dec 2026"
+ },
+ {
   "slug": "levels-short",
   "comp": "Levels-short",
   "kind": "short",
@@ -1582,7 +1657,7 @@
   "silent": true,
   "speed": 1.0,
   "ok": "27 Dec 2026",
-  "family": "loop",
+  "family": "aura",
   "egg": 237
  },
  {
@@ -1876,7 +1951,7 @@
   "silent": true,
   "speed": 1.0,
   "ok": "27 Dec 2026",
-  "family": "loop",
+  "family": "aura",
   "egg": 351
  },
  {
@@ -2033,7 +2108,7 @@
   "hook": "1,000,000 AURA vs. ZERO",
   "speed": 1.148,
   "ok": "27 Dec 2026",
-  "family": "epic",
+  "family": "aura",
   "egg": 550
  },
  {

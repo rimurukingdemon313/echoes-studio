@@ -107,7 +107,7 @@ It only shows what winners share, not what guarantees a win, so check it against
 ## The channel adapts by itself
 
 `studio/adapt.py` picks the next short before every upload: it compares our own published shorts at the same age, by family
-(`history facts blocks epic loop puzzle love myth comedy mind`), silent or spoken, and length. What is watched goes up more often,
+(`history facts blocks epic loop puzzle love myth comedy mind aura`), silent or spoken, and length. What is watched goes up more often,
 at most four of any ten and never two in a row; kinds tried seldom get a small bonus. Every new short needs a `family` in
 `queue.json`; the order there only breaks near ties. **Every working day starts with `python studio/adapt.py`:** it prints
 what people watch, what comes next and every `LEAP`. Of the day's new shorts make about half from the two best families, a
@@ -116,6 +116,9 @@ gets no new shorts for a week. The numbers are few and noisy: trust a family onl
 
 **mind** is a trick that happens to the viewer: an afterimage, something they fail to notice, a card trick (`my-film/src/Mind.tsx`).
 Only effects that really work, with a source in the description; an old stage trick is called a trick. No flashing pictures.
+
+**aura** is presence: somebody so calm that everything else gives way, with cowbell and bass (`my-film/src/Presence.tsx`, `sound/phonk.py`; the owner asked for it on
+28 December). The hero is cool to the end, and then something tiny breaks him: the joke is on him, never on a real person or group.
 
 ## The whole world, not only English
 
