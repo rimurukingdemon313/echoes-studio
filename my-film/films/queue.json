@@ -663,7 +663,7 @@
   "comp": "Hall-short",
   "kind": "short",
   "family": "mind",
-  "frames": 450,
+  "frames": 416,
   "start": 0,
   "audio": "hall",
   "silent": true,
@@ -680,7 +680,7 @@
    "shorts"
   ],
   "hook": "Which one is BIGGER?",
-  "egg": 310,
+  "egg": 276,
   "ok": "28 Dec 2026"
  },
  {
@@ -713,7 +713,7 @@
   "comp": "Domino-short",
   "kind": "short",
   "family": "loop",
-  "frames": 510,
+  "frames": 494,
   "start": 0,
   "audio": "domino",
   "silent": true,
@@ -730,7 +730,7 @@
    "shorts"
   ],
   "hook": "How BIG does it get?",
-  "egg": 300,
+  "egg": 284,
   "ok": "28 Dec 2026"
  },
  {

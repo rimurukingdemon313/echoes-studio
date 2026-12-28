@@ -144,6 +144,17 @@ every story's own source and score, never reuse a finished video, never describe
 When the channel comes near the threshold, prepare for the owner: a short making-of video (drawing, frame, finished film), a list of ten very different videos, and the text of an
 appeal in simple English. Tell the owner through the phone alert when it is time to apply; only the owner can apply or appeal.
 
+## The first second decides (29 December)
+
+First watch-time figures, from only four spoken shorts of the first day: the short that kept most of its viewers also travelled further than the two that lost half of
+them early. Four videos prove nothing, but the advice of others says the same. So:
+
+- Something HAPPENS before frame 15: a bang, a fist, a push, a jump. Nobody stands still and waits for the title to be read.
+- Look at frames 0, 14, 30 and 50 of every new short side by side before `ok`. If they look the same, cut the start (puzzles may hold still, their clock moves).
+- No scene stays after its joke has landed. The end runs into the beginning.
+- Many of ours slow down near 1,000 views. There is no published limit there; the answer is another subject or another form, not more of the same.
+- Read `bash studio/watched.sh <private folder>` in the weekly look and correct this section with real numbers.
+
 ## When one short takes off
 
 "Takes off" means at least five times the middle views of the shorts that are equally old. Then, the same day:

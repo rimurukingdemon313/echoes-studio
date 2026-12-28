@@ -1,6 +1,6 @@
 """Score for WALK: heavy steps, five bangs, each one bigger, and a duckling. Run: python sound/walk.py"""
 from phonk import *
-N = 432; put = ring(N); B = (34, 82, 130, 190, 256); DUCK, TURN = 322, 352
+N = 432; put = ring(N); B = (6, 60, 130, 190, 256); DUCK, TURN = 322, 352
 ride(put, 0, 312, 55, .85, 6.0); [put(i * 12, thump(90, 45, .1), .9) for i in range(26)]
 for i, b in enumerate(B): put(b, thump(150 - i * 14, 20, .5 + i * .2), 1.5 + i * .25); x = t(.6 + i * .25); put(b, low(rng.normal(size=len(x)), 1800 - i * 200) * np.exp(-x * (6 - i * .8)), .8 + i * .22); put(b, crash(.8), .3)
 put(312, slide(31, .5, -7), .9)
