@@ -884,6 +884,31 @@
   "ok": "28 Dec 2026"
  },
  {
+  "slug": "waves-short",
+  "comp": "Waves-short",
+  "kind": "short",
+  "frames": 390,
+  "start": 0,
+  "audio": "waves",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Don't look behind you 🦆🦈 #loop",
+  "description": "Not a true story. Probably. One duck. One moon. One fin that keeps getting closer.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #shark #duck #funny #animation",
+  "tags": [
+   "shark",
+   "duck",
+   "plot twist",
+   "cute",
+   "loop",
+   "paper animation",
+   "shorts"
+  ],
+  "ok": "29 Dec 2026",
+  "family": "loop",
+  "egg": 290,
+  "hook": "He has NOT seen it yet"
+ },
+ {
   "slug": "domino-short",
   "comp": "Domino-short",
   "kind": "short",
@@ -1912,32 +1937,6 @@
   "ok": "27 Dec 2026",
   "family": "blocks",
   "egg": 590
- },
- {
-  "slug": "waves-short",
-  "comp": "Waves-short",
-  "kind": "short",
-  "frames": 300,
-  "start": 0,
-  "audio": "waves",
-  "silent": true,
-  "speed": 1.0,
-  "title": "Try not to relax 🦆🌙 #satisfying",
-  "description": "Not a true story. Probably. One duck, one moon, seven sheets of sea.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #satisfying #duck #relaxing #animation",
-  "tags": [
-   "duck",
-   "ocean",
-   "relaxing",
-   "calm",
-   "sleep",
-   "loop",
-   "paper animation",
-   "satisfying",
-   "shorts"
-  ],
-  "ok": "27 Dec 2026",
-  "family": "loop",
-  "egg": 165
  },
  {
   "slug": "air",

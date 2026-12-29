@@ -29,6 +29,9 @@ const Rps: React.FC<{ f: number }> = ({ f }) => { const n = Math.floor(f / RD), 
     {on && v < 14 && <Pow x={810} y={700} s={2.3 * pop(f, n * RD + HIT)} f={f} />}
     <g transform={`translate(${on ? bx : 790} ${(on ? by : y0) - [290, 322, 385][on ? b : a] * 1.3}) scale(${on ? pop(f, n * RD + HIT + 34) * (v > 34 ? 1 : 0) || 0.001 : 1})`}><Cut><path d="M-62 0V-74L-30 -36L0 -88L30 -36L62 -74V0Z" fill={GOLD} stroke="#FFF0A8" strokeWidth={5} /></Cut></g></g>; };
 
+/** It starts as the paper is already in the air: the first slap falls within the first second. */
+const RpsNow: React.FC<{ f: number }> = ({ f }) => <Rps f={(f + 24) % RPS_LEN} />;
+
 // ---------- 2. SPY: thirty penguins, one of them purrs
 export const SPY_LEN = 390; const SP = [3, 4], ASK = 270;
 const Pen: React.FC<{ f: number; i: number; cat: boolean; out: number; stare: number; at: number[] }> = ({ f, i, cat, out, stare, at }) => { const look: [number, number] = stare > 0 ? [at[0] * stare, at[1] * stare] : [w(f, SPY_LEN, 3, i * 0.37), 0.2 * w(f, SPY_LEN, 2, i * 0.21)]; return <g>{cat && <Cut><path d={`M50 -20Q${112 + w(f, SPY_LEN, 13) * 12} -30 92 -86`} stroke="#F08A3A" strokeWidth={15} fill="none" strokeLinecap="round" /></Cut>}<Cut><path d="M-40 0Q-20 -14 0 0Q20 -14 40 0L30 10H-30Z" fill="#FF9A2E" /></Cut><Cut><path d="M-66 -20Q-80 -170 0 -178Q80 -170 66 -20Q0 6 -66 -20Z" fill="#2A3352" stroke="#5A668E" strokeWidth={4} />{[-1, 1].map((d) => <path key={d} d={`M${d * 58} -112Q${d * 92} -70 ${d * 74} -34L${d * 56} -52Z`} fill="#1E2540" />)}</Cut><path d="M-46 -20Q-56 -146 0 -148Q56 -146 46 -20Q0 -4 -46 -20Z" fill="#FFFFFF" />
@@ -56,4 +59,4 @@ const Ropes: React.FC<{ f: number }> = ({ f }) => { const P = THINK, tr = clamp(
     {fall > 0 && f < 367 && <g transform={`translate(960 ${190 + fall * 960}) rotate(${fall * 14}) scale(${1 - ease(clamp((f - P - 90) / 56)) * 0.96})`}>{cheese}</g>}{eat && f < P + 146 && [0, 1, 2, 3, 4, 5].map((i) => { const t = (f / 9 + i / 6) % 1; return <circle key={i} cx={960 + (i - 2.5) * 34 * (1 + t * 2)} cy={1120 - Math.sin(t * Math.PI) * 60 + t * 70} r={9} fill="#FFD23F" opacity={1 - t} />; })}
     <Clock y={-46} u={clamp((f - 6) / (P - 6))} c="#FFD23F" /></g>; };
 
-export const RIDDLES: [string, React.FC, number][] = [["Rps-short", one(RPS_LEN, Rps, "rps"), RPS_LEN], ["Spy-short", one(SPY_LEN, Spy, "spy"), SPY_LEN], ["Ropes-short", one(ROPE_LEN, Ropes, "ropes"), ROPE_LEN]];
+export const RIDDLES: [string, React.FC, number][] = [["Rps-short", one(RPS_LEN, RpsNow, "rps"), RPS_LEN], ["Spy-short", one(SPY_LEN, Spy, "spy"), SPY_LEN], ["Ropes-short", one(ROPE_LEN, Ropes, "ropes"), ROPE_LEN]];

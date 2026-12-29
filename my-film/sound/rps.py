@@ -1,6 +1,6 @@
 """Score for RPS: three rounds of a fight that never ends. Run: python sound/rps.py"""
 from loop import *
-N, R = 360, 120; put = ring(N)
+N, R = 360, 120; put = ring(N, 24)
 for n in range(3):
     o, root = n * R, (45, 48, 43)[n]
     for i in range(16):
