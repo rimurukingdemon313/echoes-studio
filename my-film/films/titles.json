@@ -417,6 +417,38 @@
    "id": "Siapa yang mengawasi KAMU? 👁️📱",
    "fr": "Qui TE regarde ? 👁️📱",
    "de": "Wer schaut DIR zu? 👁️📱"
+  },
+  "fix-short": {
+   "es": "¿Se puede arreglar un corazón roto? 💔",
+   "pt": "Dá para consertar um coração partido? 💔",
+   "hi": "क्या टूटा दिल जुड़ सकता है? 💔",
+   "id": "Bisakah hati yang patah diperbaiki? 💔",
+   "fr": "Peut-on réparer un cœur brisé ? 💔",
+   "de": "Kann man ein gebrochenes Herz reparieren? 💔"
+  },
+  "wall-short": {
+   "es": "Tan cerca... pero hay un MURO 💔",
+   "pt": "Tão perto... mas tem um MURO 💔",
+   "hi": "इतने पास... पर बीच में दीवार 💔",
+   "id": "Begitu dekat... tapi ada TEMBOK 💔",
+   "fr": "Si proches... mais il y a un MUR 💔",
+   "de": "So nah... aber da ist eine MAUER 💔"
+  },
+  "hug-short": {
+   "es": "¿Quién abrazará al cactus? 🌵💔",
+   "pt": "Quem vai abraçar o cacto? 🌵💔",
+   "hi": "कैक्टस को गले कौन लगाएगा? 🌵💔",
+   "id": "Siapa yang mau memeluk kaktus? 🌵💔",
+   "fr": "Qui fera un câlin au cactus ? 🌵💔",
+   "de": "Wer umarmt den Kaktus? 🌵💔"
+  },
+  "piece-short": {
+   "es": "¿Encajará algún día? 🧩💔",
+   "pt": "Será que ele vai se encaixar? 🧩💔",
+   "hi": "क्या वह कभी फ़िट होगा? 🧩💔",
+   "id": "Akankah dia menemukan tempatnya? 🧩💔",
+   "fr": "Trouvera-t-il sa place ? 🧩💔",
+   "de": "Wird er je dazupassen? 🧩💔"
   }
  },
  "egg": {

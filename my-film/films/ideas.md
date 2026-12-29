@@ -64,3 +64,10 @@ does not go bad, why cats land on their feet, how fast lightning is, why wombats
 - [x] FOLD part 2: the one who folds his world is himself; then that world gets a crease too (part 3 is open)
 - [x] LOOPS 2: cups (follow the ball), chase (dragon, knight, chicken), eaten (fish in fish), pile (one is upside down)
 - [ ] Written, in films/next, waiting for a voice (send after 08:00 UTC, epics first): SHADOW (it fights while he sleeps), HEAVY (a sword that weighs your lies), NAP (the strongest man only wants to sleep), DIG (straight down, out of the sky), ELBOWS (a square-world update), BUTTON (it is a doorbell)
+
+Took off on 29 December: HALF (half a heart looks for his other half), 27,994 views in 13 hours against about 1,200. What it had and others did not:
+one big simple hero, a wish that is clear in the first picture without a word, a perfect fit that is almost there (flat side to flat side), three wrong
+answers of the same rhythm with a cross, a sad breath, a last surprise (she stands the wrong way round), and a big happy end. Title: a question and one
+broken heart. Made from it the same day, each with its own hero and turn: FIX (a broken heart and a plaster), WALL (part two), HUG (cactus and hedgehog),
+PIECE (the last piece of a puzzle, seen from the wrong side). Still open in the same shape: SOCK (his other one became a famous puppet), KEY (the lock was
+never locked), PLUG, LEFT SHOE, SPOON (falls for his own reflection), SNOWFLAKE (nobody is like her).
