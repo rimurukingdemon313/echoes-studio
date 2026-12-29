@@ -70,4 +70,5 @@ one big simple hero, a wish that is clear in the first picture without a word, a
 answers of the same rhythm with a cross, a sad breath, a last surprise (she stands the wrong way round), and a big happy end. Title: a question and one
 broken heart. Made from it the same day, each with its own hero and turn: FIX (a broken heart and a plaster), WALL (part two), HUG (cactus and hedgehog),
 PIECE (the last piece of a puzzle, seen from the wrong side). Still open in the same shape: SOCK (his other one became a famous puppet), KEY (the lock was
-never locked), PLUG, LEFT SHOE, SPOON (falls for his own reflection), SNOWFLAKE (nobody is like her).
+never locked), LEFT SHOE, SPOON (falls for his own reflection), SNOWFLAKE (nobody is like her).
+Also made on 29 December: PLUG (one centimetre of cord missing) and MATCH (he can shine once, for a cold candle).
