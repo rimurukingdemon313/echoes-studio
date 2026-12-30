@@ -24,3 +24,6 @@ u.API=B; u.token=lambda:'t'; u.CHUNK=1000; u.time.sleep=lambda x:0
 d=pathlib.Path(tempfile.mkdtemp()); q.STATE=d/'p.json'; data=os.urandom(4500); T=len(data)
 (d/'video.mp4').write_bytes(data);(d/'thumb.jpg').write_bytes(b'x');(d/'meta.json').write_text(json.dumps(dict(slug='x',title='t',description='d',tags=[])))
 u.main(d); assert bytes(got)==data and n['sessions']==1; print(n,q.state())
+ok={'status':{'uploadStatus':'processed','madeForKids':False},'contentDetails':{'duration':'PT9S','contentRating':{}}}
+assert u.trouble(ok)==[] and u.trouble({'status':{'uploadStatus':'rejected','rejectionReason':'claim'}})==['rejected claim']
+bad=u.trouble({'status':{'uploadStatus':'processed','madeForKids':True},'contentDetails':{'contentRating':{'ytRating':'ytAgeRestricted'},'regionRestriction':{'blocked':['US','DE']}}}); assert len(bad)==3 and 'blocked in 2' in bad[2],bad

@@ -144,6 +144,19 @@ every story's own source and score, never reuse a finished video, never describe
 When the channel comes near the threshold, prepare for the owner: a short making-of video (drawing, frame, finished film), a list of ten very different videos, and the text of an
 appeal in simple English. Tell the owner through the phone alert when it is time to apply; only the owner can apply or appeal.
 
+What can still cost us the money, and who looks after it (30 December 2026; look the rules up again before the owner applies):
+
+- Every daily count also asks YouTube whether a video was rejected, blocked in some countries (a claim), age restricted or treated as made for kids
+  (`trouble()` in studio/upload.py). `python3 studio/adapt.py` prints a TROUBLE line for each. Repair it the same day: a claimed or rejected video is replaced by a new
+  one, never uploaded again unchanged.
+- We are for everybody, not for children: a video YouTube calls "made for kids" earns much less and loses its comments. So no nursery rhymes, no toys or school as
+  the subject, no "kids", "toy" or "for children" in titles and tags (films/check.py refuses them), and jokes that grown-ups laugh at.
+- The policy on inauthentic content is about generic, repetitive, template-made videos, whoever or whatever made them. The half hearts are characters with new stories, not a
+  template: a new episode needs its own place, problem and ending. When two waiting shorts could be mistaken for one another, drop the weaker one.
+- No music, voice, character or picture from anybody else, no famous names in titles or tags, no bought views, no begging for views from other people's comments.
+- The payout side is the owner's: 2-step verification on the Google account, their real name as in the bank and on the identity card, an address where post arrives (the PIN letter
+  has a time limit and only three tries), the US tax form, an Iraqi bank that accepts dollar wires by SWIFT. Remind them when the channel nears the threshold, not every day.
+
 ## The first second decides (29 December)
 
 Watch-time figures of the first twelve shorts (read on 30 December; the numbers themselves stay out of this public repository):

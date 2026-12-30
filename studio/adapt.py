@@ -78,4 +78,6 @@ if __name__ == "__main__":
     mid = sorted(v for _, v in res)[len(res) // 2] if res else 0
     for e, v in sorted(res, key=lambda r: -r[1]):
         if len(res) >= 5 and v >= 3 * max(mid, 30): print(f"LEAP: {e['slug']} ({e.get('family')}), about {v:.0f} a day against {mid:.0f}: make three more of its kind")
+    for k, v in T.items():
+        if isinstance(v, dict) and v.get("trouble"): print("TROUBLE:", k, v["trouble"], "- see 'Ready for the Partner Program review' in CLAUDE.md")
     print("NEXT:", ", ".join(f"{e['slug'][:-6]} ({e.get('family')})" for e in order(Q, S, T) if q.voiced(e))[:900])

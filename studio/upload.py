@@ -178,6 +178,16 @@ def brand():
     print("after:", json.dumps(now, ensure_ascii=False)[:1500])
 
 
+def trouble(v):
+    """What YouTube holds against one of our videos, as far as the API tells: anything here can cost us the Partner Program."""
+    s, c = v["status"], v.get("contentDetails", {}); out = []
+    if s.get("uploadStatus") in ("rejected", "failed", "deleted"): out.append(s["uploadStatus"] + " " + s.get("rejectionReason", s.get("failureReason", "")))
+    if s.get("madeForKids"): out.append("YouTube calls it made for kids: no personal ads, no comments")
+    if c.get("contentRating", {}).get("ytRating") == "ytAgeRestricted": out.append("age restricted")
+    if c.get("regionRestriction", {}).get("blocked"): out.append("blocked in %d countries" % len(c["regionRestriction"]["blocked"]))
+    return out
+
+
 def stats():
     """Views of everything published, kept in stats.json: what works decides which stories come next."""
     auth, s = {"Authorization": "Bearer " + token()}, q.state()
@@ -185,10 +195,12 @@ def stats():
     old = json.loads(path.read_text()) if path.exists() else {}
     day = time.strftime("%Y-%m-%d", time.gmtime())
     for i in range(0, len(ids), 50):
-        got = json.loads(call("GET", f"{API}/youtube/v3/videos?part=statistics,status&id={','.join(list(ids)[i:i + 50])}", headers=auth)[2])["items"]
+        got = json.loads(call("GET", f"{API}/youtube/v3/videos?part=statistics,status,contentDetails&id={','.join(list(ids)[i:i + 50])}", headers=auth)[2])["items"]
         for v in got:
             k, n = ids[v["id"]], v["statistics"]
             r = old.setdefault(k, {"title": s[k]["title"], "days": {}}); r["privacy"] = v["status"]["privacyStatus"]; r["upload"] = v["status"]["uploadStatus"] + (" " + v["status"]["rejectionReason"] if "rejectionReason" in v["status"] else "")
+            r.pop("trouble", None); bad = trouble(v)
+            if bad: r["trouble"] = bad; print("::warning::this could cost us the Partner Program:", k, bad)
             if s[k].get("privacy") == "scheduled" and r["privacy"] == "public": s[k]["privacy"] = "public"
             r["seen"] = int(time.time())
             r["days"][day] = [int(n.get("viewCount", 0)), int(n.get("likeCount", 0)), int(n.get("commentCount", 0))]

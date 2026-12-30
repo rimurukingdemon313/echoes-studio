@@ -28,6 +28,7 @@ for e in json.loads((HERE / "queue.json").read_text()):
     if len(e["description"].encode()) > 4900 or not ("http" in e["description"] or e["description"].startswith("Not a true story.")): no("description too long, or neither sourced nor marked as invented")
     if re.search(r"[\u0600-\u06ff]", e["title"] + e["description"] + "".join(e["tags"])): no("public text must be English")
     if sum(len(t) + 3 for t in e["tags"]) > 480: no("too many tags")
+    if m := re.search(r"\b(kids?|children|toddlers?|nursery|toys?|preschool|roblox|minecraft|disney|pixar|marvel|pok[eé]mon|lego|gojo|sukuna|naruto|mrbeast)\b", " ".join([e["title"], e.get("hook", ""), *e["tags"]]), re.I): no(f"{m[0]!r} in the title, hook or tags: not for children, no famous names")
 loc = json.loads((HERE / "titles.json").read_text())
 for s, t in loc["titles"].items():
     if s not in seen: bad.append(f"titles.json: {s} is not in the queue")
