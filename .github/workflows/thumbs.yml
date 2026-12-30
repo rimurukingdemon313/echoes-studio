@@ -3,7 +3,7 @@ name: thumbs
 on:
   schedule:
     - cron: "47 11 * * *"
-  push: {branches: [main], paths: ["my-film/brand/*", "my-film/films/queue.json", "my-film/films/titles.json"]}
+  push: {branches: [main], paths: ["my-film/brand/*", "my-film/films/queue.json", "my-film/films/titles.json", "studio/series.json"]}
   workflow_dispatch:
 permissions: {contents: write}
 concurrency: {group: video, cancel-in-progress: false}
@@ -30,6 +30,7 @@ jobs:
           python studio/upload.py sync
           if [ "$(git log -1 --format=%H -- my-film/brand)" = "$(git log -1 --format=%H)" ]; then python studio/upload.py brand; fi
           python studio/upload.py stats | tee -a "$GITHUB_STEP_SUMMARY"
+          python studio/series.py || echo "::warning::the playlists were not updated"
           git config user.name echoes-bot
           git config user.email echoes-bot@users.noreply.github.com
           git add studio/published.json studio/stats.json studio/channel.json

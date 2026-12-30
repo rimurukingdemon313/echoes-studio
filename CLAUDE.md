@@ -161,6 +161,14 @@ The red half and the pink half of one heart (HALF 28,000 views, WALL 4,300 in a 
 from the list at the end of my-film/films/ideas.md: no words, 13 to 17 seconds, the problem visible in the first picture, three beats, one sad breath, a turn nobody
 expected, the big heart at the end. New place, new colours, new tune each time. At most two episodes on one day, so that the channel stays a mix.
 
+## Playlists (30 December)
+
+`studio/series.py` runs with the daily `thumbs` job and keeps the playlists of `studio/series.json` complete by itself. A new episode of the two halves must be
+added to `slugs` there on the day it is queued; everything else sorts itself by `family`. Test: `python studio/test_series.py`.
+
+Before a short's turn comes, look at it once more with its opening words and golden egg on it (ten frames are enough). Usual finds: a word that pops wider than the
+screen (keep text inside x 575 to 1345 at its biggest), a sign behind the opening words, a tail or an arm cut off by the edge.
+
 ## When one short takes off
 
 "Takes off" means at least five times the middle views of the shorts that are equally old. Then, the same day:
