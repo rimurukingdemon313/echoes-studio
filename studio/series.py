@@ -5,7 +5,7 @@
 "slugs" are named one by one, "families" take everything of that family (queue.json) which no other list names.
 YouTube itself is asked what is there already, so nothing is made or added twice, even if a run is cut off half way.
 """
-import json, os, pathlib, sys
+import json, pathlib, sys, time
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import queue_state as q
@@ -20,6 +20,23 @@ def everything(auth, what, **ask):
         r = json.loads(u.call("GET", f"{u.API}/youtube/v3/{what}?maxResults=50&" + "&".join(f"{k}={v}" for k, v in ask.items()) + (f"&pageToken={page}" if page else ""), headers=auth)[2])
         out += r.get("items", []); page = r.get("nextPageToken")
         if not page: return out
+
+
+def videos(auth, id): return {i["contentDetails"]["videoId"] for i in everything(auth, "playlistItems", part="contentDetails", playlistId=id)}
+
+
+def add(auth, id, video):
+    """One video into one list. YouTube sometimes answers 409 "already exists" to the second of two quick additions: wait, look whether it went in after all, and only then ask again."""
+    body = json.dumps({"snippet": {"playlistId": id, "resourceId": {"kind": "youtube#video", "videoId": video}}}).encode()
+    for wait in (4, 8, 16, 0):
+        time.sleep(1.5)
+        try: return u.call("POST", f"{u.API}/youtube/v3/playlistItems?part=snippet", body, auth)
+        except RuntimeError as e:
+            if not wait or not str(e).startswith(("HTTP 409", "HTTP 404", "HTTP 5")): raise
+            time.sleep(wait)
+            try:
+                if video in videos(auth, id): return
+            except RuntimeError as e: print("not there yet:", str(e)[:60])
 
 
 def members(lists, s, family):
@@ -39,10 +56,9 @@ def main():
         if l["title"] not in have:
             body = {"snippet": {"title": l["title"], "description": l["description"], "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}
             have[l["title"]] = json.loads(u.call("POST", f"{u.API}/youtube/v3/playlists?part=snippet,status", json.dumps(body).encode(), auth)[2])["id"]; left -= 1; there = set()
-        else: there = {i["contentDetails"]["videoId"] for i in everything(auth, "playlistItems", part="contentDetails", playlistId=have[l["title"]])}
+        else: there = videos(auth, have[l["title"]])
         new = [k for k in want if s[k]["id"] not in there][:max(0, left)]
-        for k in new:
-            u.call("POST", f"{u.API}/youtube/v3/playlistItems?part=snippet", json.dumps({"snippet": {"playlistId": have[l["title"]], "resourceId": {"kind": "youtube#video", "videoId": s[k]["id"]}}}).encode(), auth); left -= 1
+        for k in new: add(auth, have[l["title"]], s[k]["id"]); left -= 1
         print(f"{l['title']}: {len(there) + len(new)} of {len(want)} videos, new: {', '.join(new) or 'none'}  https://www.youtube.com/playlist?list={have[l['title']]}")
 
 

@@ -10,7 +10,8 @@ F = {"a": "love", "b": "love", "c": "love", "d": "loop", "e": "loop", "f": "love
 (d / "my-film/films/queue.json").write_text(json.dumps([{"slug": k, "family": v} for k, v in F.items()]))
 (q.HERE / "series.json").write_text(json.dumps([{"title": "Halves", "description": "x", "slugs": ["a", "b"]}, {"title": "Love", "description": "x", "families": ["love"]}, {"title": "Loops", "description": "x", "families": ["loop"]}]))
 q.STATE.write_text(json.dumps({k: {"status": "done", "id": "v" + k, "privacy": "scheduled" if k == "g" else "public", "goes": f"2026-12-{30 - i}T10:00Z"} for i, k in enumerate(F)}))
-names, items, posts = {}, {}, 0
+names, items, posts, busy = {}, {}, 0, {"ve": "refused", "vc": "went in, but the answer was an error"}  # each once
+series.time.sleep = lambda x: 0
 
 
 def call(method, url, body=None, headers=None, ok=(200, 201)):
@@ -22,11 +23,15 @@ def call(method, url, body=None, headers=None, ok=(200, 201)):
     else:
         posts += 1; b = json.loads(body)["snippet"]
         if n == "playlists": names[b["title"]] = r_id = f"PL{len(names)}"; items[r_id] = []; r = {"id": r_id}
-        else: items[b["playlistId"]].append(b["resourceId"]["videoId"]); r = {}
+        else:
+            v = b["resourceId"]["videoId"]; how = busy.pop(v, "")
+            if how != "refused": items[b["playlistId"]].append(v)
+            if how: raise RuntimeError("HTTP 409 from /youtube/v3/playlistItems: aborted")
+            r = {}
     return 200, {}, json.dumps(r).encode()
 
 
-u.call = call; series.MOST = 4; series.main(); assert posts <= 4, posts
+u.call = call; series.MOST = 4; series.main(); assert posts <= 6, posts
 series.MOST = 25; series.main(); before = posts; series.main(); assert posts == before, "the third run changed something"
-got = {t: items[i] for t, i in names.items()}; print(got)
+got = {t: items[i] for t, i in names.items()}; print(got); assert not busy and all(len(x) == len(set(x)) for x in items.values())
 assert sorted(got["Halves"]) == ["va", "vb"] and sorted(got["Love"]) == ["vc", "vf"] and got["Loops"] == ["ve", "vd"]; print("OK")
