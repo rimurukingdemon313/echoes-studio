@@ -88,3 +88,5 @@ DESERT (an umbrella where it never rains; keep it days away from the older UMBRE
 to be a full stop, the last crayon in the box, a snowman in July.
 - LIQUID (30 Dec, `src/Liquid.tsx`): one cat pours through a whole kitchen and out of the tap again. If it does well: liquid cat in an office, in a hospital drip, in an hourglass.
 - RESCUE (30 Dec, `src/Rescue.tsx`): half a heart with a dragon; the door said OPEN all along. If it does well: the dragon moves in with them.
+- WHITE (30 Dec, `src/Crayon.tsx`, has a crayon actor `Cr` and one-line drawings): the white crayon nobody uses, until the paper is black. If it does well: the eraser everybody fears, the pencil who is only 2 cm long, the glue stick who gets attached.
+- FITS (30 Dec, `src/Boxes.tsx`): the orange cat in ever smaller boxes, and then in your phone.
