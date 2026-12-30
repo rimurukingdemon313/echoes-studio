@@ -15,7 +15,7 @@ def report(**p):
 
 names = {v["id"]: k for k, v in q.state().items() if v.get("id")}
 out = {"names": names, "days": report(metrics="views,estimatedMinutesWatched,subscribersGained", dimensions="day"),
-       "videos": report(metrics="views,engagedViews,averageViewDuration,averageViewPercentage,likes,shares,subscribersGained", dimensions="video", sort="-views", maxResults=50),
+       "videos": report(metrics="views,engagedViews,averageViewDuration,averageViewPercentage,likes,shares,subscribersGained", dimensions="video", sort="-views", maxResults=200),
        "sources": report(metrics="views", dimensions="insightTrafficSourceType", sort="-views"), "countries": report(metrics="views", dimensions="country", sort="-views", maxResults=15)}
 if isinstance(out["videos"], list):
     out["curves"] = {names.get(r[0], r[0]): report(metrics="audienceWatchRatio", dimensions="elapsedVideoTimeRatio", filters="video==" + r[0]) for r in out["videos"][:25]}
