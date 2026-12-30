@@ -136,6 +136,17 @@ Other tricks worth using: the question is on screen from the first frame; the la
 the second time; an ending that turns the story round. What we never do: bought or fake views, bots, sub4sub, begging for likes, a title the video does not keep.
 YouTube removes channels for that, and the owner would lose everything.
 
+## The goal (the owner, 30 December 2026)
+
+Ads: 1,000 subscribers and 20 million engaged Shorts views within 90 days, if possible by the end of February 2027. `python3 studio/adapt.py` prints a GOAL line every day:
+where we are and how many times more we need. An ordinary short brings 1,000 to 1,500 views, so this is reached by a few very big ones and not by many ordinary ones:
+
+- Big tries first. Before drawing, ask of every idea: would a stranger who does not know us send it to a friend? If not, take the next idea.
+- When a short leaps, its next episode is made the same day and goes up first, while people are still looking for more.
+- Engaged views are what counts: they grow when fewer people swipe away in the first two seconds. Compare the openings of the best and the worst every week and copy the best.
+- A story that has room for a next one ends with a reason to come back; a reason to come back is what makes subscribers.
+- Tell the owner the true distance, never a promised date.
+
 ## Ready for the Partner Program review
 
 Channels made with AI help are sometimes refused at first for "reused" or "inauthentic" content, and some win the appeal. Our answer is that everything here is drawn,

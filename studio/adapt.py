@@ -47,6 +47,17 @@ def learn(res):
     return {t: (sum(x) / (len(x) + 1.5), len(x)) for t, x in by.items()}
 
 
+GOAL, SUBS, BY, REAL = 20_000_000, 1000, "2027-02-28", 0.41  # the owner's goal: ads. REAL: the share of public views that counts (engaged views, read in Analytics)
+
+
+def goal(stats, channel, now):
+    """How far the ads are, in public views: (views a day now, views a day needed, subscribers, subscribers a day needed)."""
+    day = lambda n: time.strftime("%Y-%m-%d", time.gmtime(now - n * 86400))
+    def total(d): return sum(v["days"][max(x for x in v["days"] if x <= d)][0] for v in stats.values() if isinstance(v, dict) and any(x <= d for x in v.get("days", {})))
+    left = max(1, (time.mktime(time.strptime(BY, "%Y-%m-%d")) - now) / 86400); subs = channel[max(channel)]["subscriberCount"] if channel else 0
+    return (total(day(0)) - total(day(3))) / 3, (GOAL / REAL - total(day(0))) / left, subs, (SUBS - subs) / left
+
+
 def score(e, known, place):
     fam, voice, size = (known.get(t, (0, 0)) for t in traits(e))
     return fam[0] + 0.5 / math.sqrt(fam[1] + 1) + 0.4 * voice[0] + 0.4 * size[0] - 0.02 * place
@@ -78,6 +89,8 @@ if __name__ == "__main__":
     mid = sorted(v for _, v in res)[len(res) // 2] if res else 0
     for e, v in sorted(res, key=lambda r: -r[1]):
         if len(res) >= 5 and v >= 3 * max(mid, 30): print(f"LEAP: {e['slug']} ({e.get('family')}), about {v:.0f} a day against {mid:.0f}: make three more of its kind")
+    a, b, c, d = goal(T, json.loads((HERE / "channel.json").read_text()), time.time())
+    print(f"GOAL by {BY}: {a:,.0f} public views a day of the {b:,.0f} needed ({b / max(a, 1):.0f} times more); {c} of {SUBS} subscribers, {max(d, 0):.0f} a day needed")
     for k, v in T.items():
         if isinstance(v, dict) and v.get("trouble"): print("TROUBLE:", k, v["trouble"], "- see 'Ready for the Partner Program review' in CLAUDE.md")
     print("NEXT:", ", ".join(f"{e['slug'][:-6]} ({e.get('family')})" for e in order(Q, S, T) if q.voiced(e))[:900])
