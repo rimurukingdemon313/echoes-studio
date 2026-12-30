@@ -521,6 +521,30 @@
    "id": "Kucing ini menjatuhkan SEMUANYA 🐈🌍",
    "fr": "Ce chat fait TOUT tomber 🐈🌍",
    "de": "Diese Katze wirft ALLES runter 🐈🌍"
+  },
+  "zero-short": {
+   "es": "No vale NADA... ¿o sí? 💔",
+   "pt": "Ele não vale NADA... ou vale? 💔",
+   "hi": "उसकी कोई कीमत नहीं... या है? 💔",
+   "id": "Dia tidak berharga... atau iya? 💔",
+   "fr": "Il ne vaut RIEN... ou si ? 💔",
+   "de": "Er ist NICHTS wert... oder doch? 💔"
+  },
+  "key-short": {
+   "es": "Ninguna cerradura lo quiere 🔑💔",
+   "pt": "Nenhuma fechadura quer ele 🔑💔",
+   "hi": "कोई ताला उसे नहीं चाहता 🔑💔",
+   "id": "Tidak ada gembok yang mau dia 🔑💔",
+   "fr": "Aucune serrure ne veut de lui 🔑💔",
+   "de": "Kein Schloss will ihn 🔑💔"
+  },
+  "desert-short": {
+   "es": "Un paraguas en el DESIERTO ☂️🌵",
+   "pt": "Um guarda-chuva no DESERTO ☂️🌵",
+   "hi": "रेगिस्तान में एक छाता ☂️🌵",
+   "id": "Payung di tengah GURUN ☂️🌵",
+   "fr": "Un parapluie dans le DÉSERT ☂️🌵",
+   "de": "Ein Regenschirm in der WÜSTE ☂️🌵"
   }
  },
  "egg": {

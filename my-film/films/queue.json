@@ -684,6 +684,31 @@
   "ok": "30 Dec 2026"
  },
  {
+  "slug": "zero-short",
+  "comp": "Zero-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 450,
+  "start": 0,
+  "audio": "zero",
+  "silent": true,
+  "speed": 1.0,
+  "title": "He is worth NOTHING... or is he? 💔 #cute",
+  "description": "Not a true story. Probably. Seven laughs at him, three runs into him, and then somebody stands on his left.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #cute #numbers #love #animation",
+  "tags": [
+   "zero",
+   "numbers",
+   "math",
+   "cute",
+   "love story",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "He is worth NOTHING",
+  "egg": 200,
+  "ok": "30 Dec 2026"
+ },
+ {
   "slug": "push-short",
   "comp": "Push-short",
   "kind": "short",
@@ -731,6 +756,31 @@
   ],
   "hook": "How long will it last?",
   "egg": 336,
+  "ok": "30 Dec 2026"
+ },
+ {
+  "slug": "key-short",
+  "comp": "Key-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 450,
+  "start": 0,
+  "audio": "key",
+  "silent": true,
+  "speed": 1.0,
+  "title": "No lock wants him 🔑💔 #cute",
+  "description": "Not a true story. Probably. A chest, a door and a safe say no. He was never that kind of key.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #cute #love #robot #animation",
+  "tags": [
+   "key",
+   "lock",
+   "toy",
+   "robot",
+   "cute",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "He opens NOTHING",
+  "egg": 244,
   "ok": "30 Dec 2026"
  },
  {
@@ -782,6 +832,31 @@
   "hook": "He can only shine ONCE",
   "egg": 286,
   "ok": "29 Dec 2026"
+ },
+ {
+  "slug": "desert-short",
+  "comp": "Desert-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 444,
+  "start": 0,
+  "audio": "desert",
+  "silent": true,
+  "speed": 1.0,
+  "title": "An umbrella in the DESERT ☂️🌵 #cat",
+  "description": "Not a true story. Probably. No rain, no customers, too much wind. And then a cat falls out of the sky.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #cat #cute #funny #animation",
+  "tags": [
+   "umbrella",
+   "desert",
+   "cat",
+   "cute",
+   "funny",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "It NEVER rains here",
+  "egg": 110,
+  "ok": "30 Dec 2026"
  },
  {
   "slug": "far-short",

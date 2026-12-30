@@ -82,3 +82,7 @@ is the one who fights).
 
 The orange cat has his own short now: PUSH (src/Push.tsx), he pushes a ball, a glass, a vase, a lighthouse and the Earth, which is the ball. If it does well,
 give him a series: he sits in every box, he wakes them at 5 in the morning, he fights his own reflection, he delivers the wrong parcels.
+
+PIECE (the puzzle piece who fits nowhere) made 3,331 views in its first 13 hours, so src/Fit.tsx has three more small heroes who do not fit in: ZERO, KEY and
+DESERT (an umbrella where it never rains; keep it days away from the older UMBRELLA). More of them: a left glove, a candle on a cake for nobody, a comma who wants
+to be a full stop, the last crayon in the box, a snowman in July.
