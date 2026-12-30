@@ -156,6 +156,10 @@ What can still cost us the money, and who looks after it (30 December 2026; look
 - No music, voice, character or picture from anybody else, no famous names in titles or tags, no bought views, no begging for views from other people's comments.
 - The payout side is the owner's: 2-step verification on the Google account, their real name as in the bank and on the identity card, an address where post arrives (the PIN letter
   has a time limit and only three tries), the US tax form, an Iraqi bank that accepts dollar wires by SWIFT. Remind them when the channel nears the threshold, not every day.
+- Other places that pay (searched 30 December 2026, mostly third-party guides, so check Meta's own page first): Facebook Content Monetization lists Iraq, asks for no
+  number of followers, is by invitation, and wants original reels of at least 10 seconds. Its Reels API lets an app post to its owner's own Page, up to 30 a day; whether
+  such posts are public without App Review is not confirmed. TikTok's rewards do not list Iraq. Nothing found says that Instagram pays in Iraq. So Facebook comes first, once the
+  owner has opened a Page; a loop shorter than 10 seconds goes there played twice.
 
 ## The first second decides (29 December)
 
