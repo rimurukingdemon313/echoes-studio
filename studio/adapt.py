@@ -4,7 +4,7 @@ Every short has a "family" in queue.json. A family's score is how its published 
 age, pulled towards the middle while there are few of them, plus a small bonus for families tried seldom, so that new
 kinds keep getting a chance. Silent or spoken and short or long count a little too. The order of queue.json (the editor's
 own judgement) breaks near ties. Whatever wins, the last ten never hold more than four of one family, nor two in a row, nor (while wordless ones are
-waiting) more than two long spoken ones.
+waiting) more than two long spoken ones, unless a long spoken one of that family has leapt.
 """
 import json, math, pathlib, time
 
@@ -71,10 +71,11 @@ def order(queue, state, stats, now=None):
     talk = {e["slug"]: talks(e) for e in queue}
     past = [k for k, v in sorted(((k, v) for k, v in state.items() if k in fam and v.get("at")), key=lambda kv: when(kv[1].get("goes") or kv[1]["at"]))]
     gone, said = [fam[k] for k in past], [talk[k] for k in past]
-    known = learn(results(queue, state, stats, now))
+    res = results(queue, state, stats, now); known = learn(res); mid = sorted(v for _, v in res)[len(res) // 2] if res else 0
+    loud = {e.get("family") for e, v in res if talks(e) and v >= 3 * max(mid, 30)}  # a long spoken one leapt: its family may talk as much as people like
     left = sorted(((score(e, known, i), e) for i, e in enumerate([e for e in queue if e["kind"] == "short" and e["slug"] not in state])), key=lambda x: -x[0]); out = []
     while left:
-        def free(e): f = e.get("family"); return gone[-1:] != [f] and gone[-(OF - 1):].count(f) < MOST and not (talks(e) and sum(said[-(OF - 1):]) >= TALK)
+        def free(e): f = e.get("family"); return gone[-1:] != [f] and gone[-(OF - 1):].count(f) < MOST and not (talks(e) and f not in loud and sum(said[-(OF - 1):]) >= TALK)
         n = next((x for x in left if free(x[1])), None) or next((x for x in left if gone[-1:] != [x[1].get("family")]), left[0])
         left.remove(n); out.append(n[1]); gone.append(n[1].get("family")); said.append(talks(n[1]))
     return out

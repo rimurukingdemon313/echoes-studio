@@ -178,7 +178,7 @@ Watch-time figures of the first twelve shorts (read on 30 December; the numbers 
 
 - Wordless shorts under 20 seconds are watched to the end, and endless ones two or three times over. Spoken ones of 25 to 50 seconds lose about half of their
   viewers before the middle. The five shorts with the most views are all wordless and under 20 seconds. So: new work is wordless and short first, the picker lets at
-  most two long spoken shorts into any ten (`TALK` in studio/adapt.py), and a spoken story worth telling is told in under 20 seconds.
+  most two long spoken shorts into any ten (`TALK` in studio/adapt.py; a family whose long spoken short leaps is freed from it), and a spoken story worth telling is told in under 20 seconds.
 - The strongest mix we know: our own characters + one question + an end that is the beginning + something new to notice in every round. STOLEN (src/Stolen.tsx) is
   made that way: five worlds inside each other, and he wears something from the world before. Make more like it if it does well.
 - "Views" count every start and every replay. For the Partner Program only engaged views count, and those were roughly a third to a half of ours. Use engaged views
