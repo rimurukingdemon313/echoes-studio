@@ -465,6 +465,30 @@
    "id": "Dia hanya bisa bersinar SEKALI 🔥💔",
    "fr": "Il ne peut briller qu'UNE fois 🔥💔",
    "de": "Er kann nur EINMAL leuchten 🔥💔"
+  },
+  "rival-short": {
+   "es": "¿Oro o amor de verdad? 👑💔",
+   "pt": "Ouro ou amor de verdade? 👑💔",
+   "hi": "सोना या सच्चा प्यार? 👑💔",
+   "id": "Emas atau cinta sejati? 👑💔",
+   "fr": "L'or ou le vrai amour ? 👑💔",
+   "de": "Gold oder wahre Liebe? 👑💔"
+  },
+  "years-short": {
+   "es": "¿Cuánto dura el amor? ❤️",
+   "pt": "Quanto tempo dura o amor? ❤️",
+   "hi": "प्यार कितने दिन चलता है? ❤️",
+   "id": "Berapa lama cinta bertahan? ❤️",
+   "fr": "Combien de temps dure l'amour ? ❤️",
+   "de": "Wie lange hält die Liebe? ❤️"
+  },
+  "far-short": {
+   "es": "Ella vive en la LUNA 🌙💔",
+   "pt": "Ela mora na LUA 🌙💔",
+   "hi": "वह चाँद पर रहती है 🌙💔",
+   "id": "Dia tinggal di BULAN 🌙💔",
+   "fr": "Elle habite sur la LUNE 🌙💔",
+   "de": "Sie wohnt auf dem MOND 🌙💔"
   }
  },
  "egg": {

@@ -155,6 +155,12 @@ them early. Four videos prove nothing, but the advice of others says the same. S
 - Many of ours slow down near 1,000 views. There is no published limit there; the answer is another subject or another form, not more of the same.
 - Read `bash studio/watched.sh <private folder>` in the weekly look and correct this section with real numbers.
 
+## Our stars: the two halves (30 December)
+
+The red half and the pink half of one heart (HALF 28,000 views, WALL 4,300 in a night) are what people come back for. Give them a new episode every day or two,
+from the list at the end of my-film/films/ideas.md: no words, 13 to 17 seconds, the problem visible in the first picture, three beats, one sad breath, a turn nobody
+expected, the big heart at the end. New place, new colours, new tune each time. At most two episodes on one day, so that the channel stays a mix.
+
 ## When one short takes off
 
 "Takes off" means at least five times the middle views of the shorts that are equally old. Then, the same day:
