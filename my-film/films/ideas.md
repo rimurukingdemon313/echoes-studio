@@ -86,3 +86,5 @@ give him a series: he sits in every box, he wakes them at 5 in the morning, he f
 PIECE (the puzzle piece who fits nowhere) made 3,331 views in its first 13 hours, so src/Fit.tsx has three more small heroes who do not fit in: ZERO, KEY and
 DESERT (an umbrella where it never rains; keep it days away from the older UMBRELLA). More of them: a left glove, a candle on a cake for nobody, a comma who wants
 to be a full stop, the last crayon in the box, a snowman in July.
+- LIQUID (30 Dec, `src/Liquid.tsx`): one cat pours through a whole kitchen and out of the tap again. If it does well: liquid cat in an office, in a hospital drip, in an hourglass.
+- RESCUE (30 Dec, `src/Rescue.tsx`): half a heart with a dragon; the door said OPEN all along. If it does well: the dragon moves in with them.

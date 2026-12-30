@@ -709,6 +709,31 @@
   "ok": "30 Dec 2026"
  },
  {
+  "slug": "liquid-short",
+  "comp": "Liquid-short",
+  "kind": "short",
+  "family": "loop",
+  "frames": 360,
+  "start": 0,
+  "audio": "liquid",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Cats are LIQUID 🐈💧 #cat",
+  "description": "Not a true story. Probably. Tap, glass, teapot, bath, drain, tap. He has been going round since Tuesday. The fish has questions.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #cat #loop",
+  "tags": [
+   "cat",
+   "cats are liquid",
+   "funny cat",
+   "satisfying loop",
+   "endless loop",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Cats are LIQUID",
+  "egg": 212,
+  "ok": "30 Dec 2026"
+ },
+ {
   "slug": "push-short",
   "comp": "Push-short",
   "kind": "short",
@@ -1207,6 +1232,32 @@
   "hook": "SAME color or not?",
   "egg": 100,
   "ok": "28 Dec 2026"
+ },
+ {
+  "slug": "rescue-short",
+  "comp": "Rescue-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 446,
+  "start": 0,
+  "audio": "rescue",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Who saves WHO? 🐉❤️ #love",
+  "description": "Not a true story. Probably. He brought a wooden sword. The dragon brought fire. She used the door.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #love #dragon",
+  "tags": [
+   "love",
+   "dragon",
+   "knight",
+   "princess",
+   "half a heart",
+   "funny love story",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Who needs saving?",
+  "egg": 134,
+  "ok": "30 Dec 2026"
  },
  {
   "slug": "gnomes-short",
