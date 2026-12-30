@@ -2,7 +2,7 @@
 
     python studio/series.py          make the lists of series.json and add every public video that belongs in them
 
-"slugs" are named one by one, "families" take everything of that family (queue.json) which no other list names.
+"slugs" are named one by one, "families" take everything of that family (queue.json) which no other list names. "was" is the name a list had before.
 YouTube itself is asked what is there already, so nothing is made or added twice, even if a run is cut off half way.
 """
 import json, pathlib, sys, time
@@ -53,6 +53,10 @@ def main():
     have = {p["snippet"]["title"]: p["id"] for p in everything(auth, "playlists", part="snippet", mine="true")}
     for l, want in zip(lists, members(lists, s, family)):
         if len(want) < 2 or left < 1: continue
+        if l["title"] not in have and l.get("was") in have:  # a list that got a new name stays the same list
+            id = have[l["title"]] = have.pop(l["was"]); left -= 1
+            u.call("PUT", f"{u.API}/youtube/v3/playlists?part=snippet", json.dumps({"id": id, "snippet": {"title": l["title"], "description": l["description"], "defaultLanguage": "en"}}).encode(), auth)
+            print("renamed:", l["was"], "->", l["title"])
         if l["title"] not in have:
             body = {"snippet": {"title": l["title"], "description": l["description"], "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}
             have[l["title"]] = json.loads(u.call("POST", f"{u.API}/youtube/v3/playlists?part=snippet,status", json.dumps(body).encode(), auth)[2])["id"]; left -= 1; there = set()

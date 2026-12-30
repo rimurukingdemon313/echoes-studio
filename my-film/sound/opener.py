@@ -10,11 +10,24 @@ import numpy as np
 HERE = pathlib.Path(__file__).parent.parent
 
 
-def cut(pcm, sr, line, before, after):
-    """One line out of the recording: from the middle of the pause before it to the middle of the pause after it, without the silence."""
-    a, b = int(sr * (before + line[0]) / 2), int(sr * (line[1] + after) / 2); x = pcm[a:b]; n = sr // 100
-    loud = np.array([np.abs(x[i:i + n]).max() for i in range(0, len(x) - n, n)]) > .03 * np.abs(x).max()
-    i = np.flatnonzero(loud); x = x[max(0, i[0] - 2) * n:(i[-1] + 6) * n].copy(); f = min(len(x) // 4, 2 * n); x[:n // 2] *= np.linspace(0, 1, n // 2); x[-f:] *= np.linspace(1, 0, f); return x / np.abs(x).max()
+def pauses(pcm, sr):
+    """The silences of the recording, as (middle, length) in seconds."""
+    n = sr // 100; quiet = np.array([np.abs(pcm[i:i + n]).max() for i in range(0, len(pcm) - n, n)]) < .03 * np.abs(pcm).max()
+    edge = np.flatnonzero(np.diff(np.r_[0, quiet.astype(int), 0])); return [((a + b) / 200, (b - a) / 100) for a, b in zip(edge[::2], edge[1::2]) if b - a >= 15]
+
+
+def border(quiet, end, start):
+    """Where one line ends and the next begins: the longest silence near the place the word timings give, which can be half a word off."""
+    at = (end + start) / 2; near = [(l, m) for m, l in quiet if abs(m - at) < .75]; assert near, f"no silence near {at:.2f} s"; return max(near)[1]
+
+
+def cut(pcm, sr, a, b):
+    """One line without its silences. A pause inside it shrinks to a tenth of a second: the first second has no time for silence. A long line is said quicker."""
+    x = pcm[int(sr * a):int(sr * b)]; n = sr // 100; loud = np.array([np.abs(x[i:i + n]).max() for i in range(0, len(x) - n, n)]) > .03 * np.abs(x).max(); keep = np.zeros(len(loud) + 7, bool)
+    for j in np.flatnonzero(loud): keep[max(0, j - 2):j + 7] = True
+    x = np.concatenate([x[j * n:(j + 1) * n] for j in np.flatnonzero(keep)]); fast = min(1.3, max(1.08, len(x) / sr / 2.1))
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", f"atempo={fast:.3f}", "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32).copy()
+    x[:n // 2] *= np.linspace(0, 1, n // 2); x[-2 * n:] *= np.linspace(1, 0, 2 * n); return x / np.abs(x).max()
 
 
 def mix(music, voice, sr, at=.05, duck=.36):
@@ -31,8 +44,8 @@ def main(slug, voice=HERE / "voice", public=HERE / "public"):
     e = next(e for e in json.loads((HERE / "films/queue.json").read_text()) if e["slug"] == slug); path = public / f"{e['audio']}.wav"
     with wave.open(str(path)) as w: sr, ch, p = w.getframerate(), w.getnchannels(), np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()) / 32768
     pcm = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", voice / "openers.m4a", "-ar", str(sr), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
-    t = json.loads(times.read_text()); L, i = t["lines"], want.index(slug)
-    x = cut(pcm, sr, L[i], L[i - 1][1] if i else 0, L[i + 1][0] if i + 1 < len(L) else len(pcm) / sr); assert .4 < len(x) / sr < 3.6, len(x) / sr
+    L, i, quiet = json.loads(times.read_text())["lines"], want.index(slug), pauses(pcm, sr)
+    x = cut(pcm, sr, border(quiet, L[i - 1][1], L[i][0]) if i else 0, border(quiet, L[i][1], L[i + 1][0]) if i + 1 < len(L) else len(pcm) / sr); assert .6 < len(x) / sr < 3, len(x) / sr
     with wave.open(str(path), "wb") as w: w.setnchannels(ch); w.setsampwidth(2); w.setframerate(sr); w.writeframes((mix(p, x, sr) * 32767).astype(np.int16).tobytes())
     print(f"{slug}: opening line of {len(x) / sr:.2f} s mixed in")
 

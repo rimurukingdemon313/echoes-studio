@@ -147,6 +147,15 @@ where we are and how many times more we need. An ordinary short brings 1,000 to 
 - A story that has room for a next one ends with a reason to come back; a reason to come back is what makes subscribers.
 - Tell the owner the true distance, never a promised date.
 
+### Two things being tried since 31 December 2026
+
+- **A spoken first line** (`voice/openers.json`, mixed in by `sound/opener.py` when a short is made). On 26 and 27 December 47 to 54% of the views of spoken shorts were engaged, but only
+  22 to 37% of the wordless ones (cats 37, cups 37, paint 30, deep 22), although those who stayed watched the wordless ones two or three times. So twelve waiting wordless shorts begin with one
+  line of the narrator and twelve of the same families do not. When Analytics has at least six of each, compare engaged views / views (`bash studio/watched.sh`).
+  Clearly better: give every wordless short a line. No better or worse: empty the "slugs" list. Few videos and two days are a hint, not a proof.
+- **Names.** The two half hearts are **Lub** (red, he) and **Dub** (pink, she): together a heartbeat. Use the names in descriptions, the playlist and new episodes. Channels that grew fast on
+  wordless animation did it with one hit character and dozens of new stories for it; that is what Lub & Dub are for. A playlist that gets a new title keeps its old one as "was" in series.json.
+
 ## Ready for the Partner Program review
 
 Channels made with AI help are sometimes refused at first for "reused" or "inauthentic" content, and some win the appeal. Our answer is that everything here is drawn,

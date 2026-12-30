@@ -22,7 +22,8 @@ def call(method, url, body=None, headers=None, ok=(200, 201)):
         at = int(a.get("pageToken", 0)); r = {"items": full[at:at + 1], **({"nextPageToken": str(at + 1)} if at + 1 < len(full) else {})}  # one to a page, so paging is tried too
     else:
         posts += 1; b = json.loads(body)["snippet"]
-        if n == "playlists": names[b["title"]] = r_id = f"PL{len(names)}"; items[r_id] = []; r = {"id": r_id}
+        if n == "playlists" and method == "PUT": i = json.loads(body)["id"]; [names.pop(t) for t, x in list(names.items()) if x == i]; names[b["title"]] = i; r = {}
+        elif n == "playlists": names[b["title"]] = r_id = f"PL{len(names)}"; items[r_id] = []; r = {"id": r_id}
         else:
             v = b["resourceId"]["videoId"]; how = busy.pop(v, "")
             if how != "refused": items[b["playlistId"]].append(v)
@@ -34,4 +35,6 @@ def call(method, url, body=None, headers=None, ok=(200, 201)):
 u.call = call; series.MOST = 4; series.main(); assert posts <= 6, posts
 series.MOST = 25; series.main(); before = posts; series.main(); assert posts == before, "the third run changed something"
 got = {t: items[i] for t, i in names.items()}; print(got); assert not busy and all(len(x) == len(set(x)) for x in items.values())
-assert sorted(got["Halves"]) == ["va", "vb"] and sorted(got["Love"]) == ["vc", "vf"] and got["Loops"] == ["ve", "vd"]; print("OK")
+assert sorted(got["Halves"]) == ["va", "vb"] and sorted(got["Love"]) == ["vc", "vf"] and got["Loops"] == ["ve", "vd"]
+J = json.loads((q.HERE / "series.json").read_text()); J[0].update(title="Lub & Dub", was="Halves"); (q.HERE / "series.json").write_text(json.dumps(J)); same = names["Halves"]
+series.main(); series.main(); assert names["Lub & Dub"] == same and "Halves" not in names and len(names) == 3 and posts == before + 1, (names, posts); print("OK")
