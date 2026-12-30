@@ -659,6 +659,32 @@
   "ok": "29 Dec 2026"
  },
  {
+  "slug": "stolen-short",
+  "comp": "Stolen-short",
+  "kind": "short",
+  "family": "loop",
+  "frames": 270,
+  "start": 0,
+  "audio": "stolen",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Will he EVER catch the cat? 🐈💔",
+  "description": "Not a true story. Probably. The cat stole his other half and jumped into a painting. Then into a whale. Then into a rocket. Watch his hat. Then watch her face.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #cat #love",
+  "tags": [
+   "cat",
+   "love",
+   "half a heart",
+   "endless loop",
+   "infinite zoom",
+   "funny cat",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Will he catch the cat?",
+  "egg": 172,
+  "ok": "30 Dec 2026"
+ },
+ {
   "slug": "white-short",
   "comp": "White-short",
   "kind": "short",

@@ -16,4 +16,9 @@ for hot, names in (("puzzle", ("cats", "cups", "spy")), ("history", ("emus", "pi
 d = pathlib.Path(tempfile.mkdtemp()); (d / "studio").mkdir()
 for n in ("films", "voice"): shutil.copytree(ROOT / "my-film" / n, d / "my-film" / n)
 (d / "studio/published.json").write_text("{}"); (d / "studio/stats.json").write_text("{broken")
-q.HERE = d / "studio"; q.STATE = q.HERE / "published.json"; assert q.film("short"); assert adapt.learn([]) == {}; print("OK")
+q.HERE = d / "studio"; q.STATE = q.HERE / "published.json"; assert q.film("short"); assert adapt.learn([]) == {}; # while wordless shorts are waiting, any ten hold at most TALK long spoken ones
+W = [{"slug": f"w{i}", "kind": "short", "family": F, "frames": 400, "silent": True} for i, F in enumerate(["love", "loop", "mind", "puzzle"] * 6)]
+L = [{"slug": f"l{i}", "kind": "short", "family": F, "frames": 1200} for i, F in enumerate(["epic", "history", "comedy"] * 4)]
+o = [adapt.talks(e) for e in adapt.order(L + W, {}, {})]; n = max(i for i, x in enumerate(o) if not x) - 9
+assert len(o) == 36 and all(sum(o[i:i + 10]) <= adapt.TALK for i in range(min(n, 18))), o
+print("OK")

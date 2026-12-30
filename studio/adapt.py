@@ -3,17 +3,23 @@
 Every short has a "family" in queue.json. A family's score is how its published shorts did against all our shorts of any
 age, pulled towards the middle while there are few of them, plus a small bonus for families tried seldom, so that new
 kinds keep getting a chance. Silent or spoken and short or long count a little too. The order of queue.json (the editor's
-own judgement) breaks near ties. Whatever wins, the last ten never hold more than four of one family, nor two in a row.
+own judgement) breaks near ties. Whatever wins, the last ten never hold more than four of one family, nor two in a row, nor (while wordless ones are
+waiting) more than two long spoken ones.
 """
 import json, math, pathlib, time
 
 HERE = pathlib.Path(__file__).parent
 FAMILIES = ("history", "facts", "blocks", "epic", "loop", "puzzle", "love", "myth", "comedy", "mind", "aura")
 MOST, OF = 4, 10
+TALK = 2  # long spoken shorts in any ten: half of their viewers leave before the middle, wordless ones are watched to the end and again
 
 
 def seconds(e):
     return e["frames"] / 30 / e.get("speed", 1)
+
+
+def talks(e):
+    return not e.get("silent") and seconds(e) >= 20
 
 
 def traits(e):
@@ -51,13 +57,15 @@ def order(queue, state, stats, now=None):
     from queue_state import when
     now = time.time() if now is None else now
     fam = {e["slug"]: e.get("family") for e in queue if e["kind"] == "short"}
-    gone = [fam[k] for k, v in sorted(((k, v) for k, v in state.items() if k in fam and v.get("at")), key=lambda kv: when(kv[1].get("goes") or kv[1]["at"]))]
+    talk = {e["slug"]: talks(e) for e in queue}
+    past = [k for k, v in sorted(((k, v) for k, v in state.items() if k in fam and v.get("at")), key=lambda kv: when(kv[1].get("goes") or kv[1]["at"]))]
+    gone, said = [fam[k] for k in past], [talk[k] for k in past]
     known = learn(results(queue, state, stats, now))
     left = sorted(((score(e, known, i), e) for i, e in enumerate([e for e in queue if e["kind"] == "short" and e["slug"] not in state])), key=lambda x: -x[0]); out = []
     while left:
-        def free(e): f = e.get("family"); return gone[-1:] != [f] and gone[-(OF - 1):].count(f) < MOST
+        def free(e): f = e.get("family"); return gone[-1:] != [f] and gone[-(OF - 1):].count(f) < MOST and not (talks(e) and sum(said[-(OF - 1):]) >= TALK)
         n = next((x for x in left if free(x[1])), None) or next((x for x in left if gone[-1:] != [x[1].get("family")]), left[0])
-        left.remove(n); out.append(n[1]); gone.append(n[1].get("family"))
+        left.remove(n); out.append(n[1]); gone.append(n[1].get("family")); said.append(talks(n[1]))
     return out
 
 
