@@ -75,7 +75,7 @@ Also made on 29 December: PLUG (one centimetre of cord missing) and MATCH (he ca
 
 30 December: WALL, the second story with the same two halves, made 4,267 in twelve hours against 1,130 to 1,250 for other hearts (FIX, HUG). So it is the
 two characters people come back for. They are a series now (src/Half2.tsx has `Hf`, dressed with crowns, hats, glasses): RIVAL, YEARS and FAR made today.
-Next episodes, one every day or two, each with its own first picture and one question: AMNESIA (he forgets her, she begins again from hello), TINY (a witch
-shrinks him), TWINS (five who look like her, one is real: find her), PRISON (bars, a spoon, a tunnel, her cell is next door), TIME (he goes back to the day they
+Later the same day: TWINS (find the real one), TINY (a wand shrinks him) and FORGET (a flower pot, src/Half3.tsx). The orange cat with the sunglasses is
+in TWINS and FORGET: he is the one who causes trouble, keep him. Next episodes, one every day or two, each with its own first picture and one question: PRISON (bars, a spoon, a tunnel, her cell is next door), TIME (he goes back to the day they
 met and trips over himself), LETTER (a paper plane round the world), SWAP (they wake up as each other), GHOST (he haunts her, badly), ISLAND, DRAGON (she
 is the one who fights).

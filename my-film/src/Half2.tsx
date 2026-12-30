@@ -8,12 +8,12 @@ import { HalfHeart, Heart, Legs } from "./Quiet";
 import { Burst, Joy, Sign } from "./Love2";
 import { Sky, ease, one } from "./Loops";
 
-const span = (f: number, a: number, b: number) => clamp((f - a) / (b - a)), RED = "#FF3A5E", PINK = "#FF7AB0";
-const Tear: React.FC<{ x: number; y: number; f: number; s?: number }> = ({ x, y, f, s = 1 }) => <path transform={`translate(${x} ${y + (f % 24) * 9 * s}) scale(${s})`} d="M0 -24Q20 6 0 18Q-20 6 0 -24Z" fill="#8AD8FF" />;
-const Spark: React.FC<{ x: number; y: number; s: number; c?: string }> = ({ x, y, s, c = "#FFFFFF" }) => <path transform={`translate(${x} ${y}) scale(${Math.max(0.001, s)})`} d="M0 -40L9 -9L40 0L9 9L0 40L-9 9L-40 0L-9 -9Z" fill={c} />;
+export const span = (f: number, a: number, b: number) => clamp((f - a) / (b - a)), RED = "#FF3A5E", PINK = "#FF7AB0";
+export const Tear: React.FC<{ x: number; y: number; f: number; s?: number }> = ({ x, y, f, s = 1 }) => <path transform={`translate(${x} ${y + (f % 24) * 9 * s}) scale(${s})`} d="M0 -24Q20 6 0 18Q-20 6 0 -24Z" fill="#8AD8FF" />;
+export const Spark: React.FC<{ x: number; y: number; s: number; c?: string }> = ({ x, y, s, c = "#FFFFFF" }) => <path transform={`translate(${x} ${y}) scale(${Math.max(0.001, s)})`} d="M0 -40L9 -9L40 0L9 9L0 40L-9 9L-40 0L-9 -9Z" fill={c} />;
 type HP = { f: number; x: number; y: number; dir: number; c: string; s?: number; look?: [number, number]; mouth?: number; brow?: number; o?: number; go?: number; rot?: number; legs?: boolean; blink?: number; children?: React.ReactNode };
 /** x is the flat side: he (dir 1) stands to the left of it, she (dir -1) to the right. Feet at y + 198 s. */
-const Hf: React.FC<HP> = ({ f, x, y, dir, c, s = 1, look = [0.9, 0], mouth = 0.6, brow = 0, o = 0, go = 0, rot = 0, legs = true, blink, children }) => <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s * (dir || 0.02)} ${s})`}>{legs && <Legs f={f} go={go} c={INK} x={-60} y={140} />}<HalfHeart f={f} c={c} look={look} mouth={mouth} brow={brow} o={o} blink={blink} />{children}</g>;
+export const Hf: React.FC<HP> = ({ f, x, y, dir, c, s = 1, look = [0.9, 0], mouth = 0.6, brow = 0, o = 0, go = 0, rot = 0, legs = true, blink, children }) => <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s * (dir || 0.02)} ${s})`}>{legs && <Legs f={f} go={go} c={INK} x={-60} y={140} />}<HalfHeart f={f} c={c} look={look} mouth={mouth} brow={brow} o={o} blink={blink} />{children}</g>;
 const Shades: React.FC = () => <g><path d="M-178 -122H-30" stroke={INK} strokeWidth={12} strokeLinecap="round" /><path d="M-172 -122H-112L-118 -76Q-142 -62 -166 -78ZM-98 -122H-36L-42 -78Q-66 -62 -92 -76Z" fill={INK} /><path d="M-160 -112L-144 -84M-86 -112L-70 -84" stroke="#8AA8E8" strokeWidth={8} strokeLinecap="round" /></g>;
 const King: React.FC = () => <Cut><path d="M-196 -226L-206 -310L-160 -268L-122 -334L-84 -268L-38 -310L-48 -226Q-122 -254 -196 -226Z" fill={GOLD} stroke="#FFF4B8" strokeWidth={7} strokeLinejoin="round" /></Cut>;
 
@@ -56,7 +56,7 @@ const Rival: React.FC<{ f: number }> = ({ f }) => {
     {sad > 0.5 && <Tear x={640} y={760} f={f} />}{cold && <Tear x={1180} y={740} f={f} />}
     <Burst f={f} at={ONE} y={560} />
   </g>; };
-const Daisy: React.FC<{ n: number; s?: number }> = ({ n, s = 1 }) => <g transform={`scale(${s})`}><path d="M0 0Q8 50 -6 96" stroke="#2E9A4A" strokeWidth={11} fill="none" strokeLinecap="round" />{Array.from({ length: n }, (_, i) => <ellipse key={i} cy={-30} rx={15} ry={27} transform={`rotate(${i * 72})`} fill="#FFFFFF" stroke="#D8D0E8" strokeWidth={3} />)}<circle r={18} fill={GOLD} stroke="#C88A1E" strokeWidth={4} /></g>;
+export const Daisy: React.FC<{ n: number; s?: number }> = ({ n, s = 1 }) => <g transform={`scale(${s})`}><path d="M0 0Q8 50 -6 96" stroke="#2E9A4A" strokeWidth={11} fill="none" strokeLinecap="round" />{Array.from({ length: n }, (_, i) => <ellipse key={i} cy={-30} rx={15} ry={27} transform={`rotate(${i * 72})`} fill="#FFFFFF" stroke="#D8D0E8" strokeWidth={3} />)}<circle r={18} fill={GOLD} stroke="#C88A1E" strokeWidth={4} /></g>;
 
 // ---------- 2. FAR: she lives on the moon. Nobody looks at the string.
 export const FAR_LEN = 420; const LADDER = 64, ROCKET = 142, SEES = 262, PULL = 284, DOWN = 332, KISS = 354;
