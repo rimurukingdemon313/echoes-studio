@@ -333,7 +333,7 @@
  "air": {
   "status": "done",
   "id": "Ow_3K7SSr-s",
-  "privacy": "scheduled",
+  "privacy": "public",
   "title": "The Balloon Army",
   "at": "2026-12-29T19:49Z",
   "goes": "2026-12-30T13:10Z",
@@ -342,7 +342,7 @@
  "pause-short": {
   "status": "done",
   "id": "yLyX2EHWcDM",
-  "privacy": "scheduled",
+  "privacy": "public",
   "title": "Pause at the PERFECT moment ⏸️👑 #challenge",
   "at": "2026-12-29T19:51Z",
   "goes": "2026-12-30T13:55Z",
