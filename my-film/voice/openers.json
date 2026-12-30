@@ -1,0 +1,16 @@
+{"slugs": ["traffic-short", "gnomes-short", "walk-short", "years-short", "fits-short", "plug-short", "shade-short", "rps-short", "desert-short", "smiles-short", "twins-short", "forget-short"],
+ "tone": "Say each line like the first second of a film trailer told by a lively young man, with a clear pause of one second after every line",
+ "lines": [
+  ["Red loves green... and they can never meet!", "excited, then heartbroken"],
+  ["One of these gnomes is alive.", "whispering, creepy"],
+  ["Cool guys never look back.", "super cool, deep, slow"],
+  ["How long does love really last?", "soft, curious, warm"],
+  ["This cat fits in anything!", "excited, laughing"],
+  ["He is one centimeter away from love!", "desperate, dramatic"],
+  ["One of these shadows is lying!", "suspicious, excited"],
+  ["Rock, paper, scissors... pick one!", "fast, daring"],
+  ["An umbrella... in the desert!", "amused, disbelieving"],
+  ["This machine makes everybody happy. Almost.", "cheerful, then deadpan"],
+  ["Only one of them is real!", "urgent, excited"],
+  ["He forgot who she is.", "shocked, sad"]
+]}
