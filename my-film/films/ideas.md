@@ -79,3 +79,6 @@ Later the same day: TWINS (find the real one), TINY (a wand shrinks him) and FOR
 in TWINS and FORGET: he is the one who causes trouble, keep him. Next episodes, one every day or two, each with its own first picture and one question: PRISON (bars, a spoon, a tunnel, her cell is next door), TIME (he goes back to the day they
 met and trips over himself), LETTER (a paper plane round the world), SWAP (they wake up as each other), GHOST (he haunts her, badly), ISLAND, DRAGON (she
 is the one who fights).
+
+The orange cat has his own short now: PUSH (src/Push.tsx), he pushes a ball, a glass, a vase, a lighthouse and the Earth, which is the ball. If it does well,
+give him a series: he sits in every box, he wakes them at 5 in the morning, he fights his own reflection, he delivers the wrong parcels.
