@@ -230,7 +230,7 @@ screen (keep text inside x 575 to 1345 at its biggest), a sign behind the openin
 1. Write down in `my-film/films/ideas.md` what it had that the others did not (hero, danger, first picture, title shape, counting, length).
 2. Make two or three new stories from that: the same hero in a new problem, the same danger with a new hero, or its next chapter. Each has its own
    first picture, its own turn and its own colours. Never the same film again under another title.
-3. Give the best one or two `"rush": true` in queue.json: they go up first (never two of a family in a row). The rest wait near the front, one a day.
+3. Give the best one or two `"rush": true` in queue.json: they go up first (never two of a family in a row). `"rush": 2` is for a video the owner asked to see next: it goes before everything. The rest wait near the front, one a day.
 4. Keep every other kind going: of ten uploads a day at most four belong to the winner's family. The rest stay mixed: facts, animals, love,
    fights, the block world, old legends, food and things, loops without words, dances.
 

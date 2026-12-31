@@ -4086,5 +4086,63 @@
   "ok": "27 Dec 2026",
   "family": "comedy",
   "egg": 458
+ },
+ {
+  "slug": "six-short",
+  "comp": "Six-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 456,
+  "start": 0,
+  "audio": "six",
+  "silent": true,
+  "speed": 1.0,
+  "title": "6 had to leave last night 🥺 #2027",
+  "description": "Not a true story. Probably. The year is over and the 6 has to go into the box. For ten long years. Then he slips. And what about the real 9? Tell me in the comments.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #2027 #newyear",
+  "tags": [
+   "2027",
+   "happy new year",
+   "new year 2027",
+   "goodbye 2026",
+   "numbers",
+   "sad story",
+   "happy ending",
+   "cute",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "6 has to LEAVE 2026",
+  "egg": 196,
+  "ok": "31 Dec 2026",
+  "rush": 2
+ },
+ {
+  "slug": "gym-short",
+  "comp": "Gym-short",
+  "kind": "short",
+  "family": "comedy",
+  "frames": 450,
+  "start": 0,
+  "audio": "gym",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Everyone's 2027 gym plan 😂💪 #2027",
+  "description": "Not a true story. Probably. Bought on January 1st. By January 4th it is a clothes rack. But somebody at the window was watching the whole time. Which day do you give up?\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #2027 #gym",
+  "tags": [
+   "2027",
+   "new year resolution",
+   "gym",
+   "january 1st",
+   "treadmill",
+   "buff cat",
+   "funny",
+   "cat",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "YOUR 2027 GYM PLAN",
+  "egg": 160,
+  "ok": "31 Dec 2026",
+  "rush": true
  }
 ]

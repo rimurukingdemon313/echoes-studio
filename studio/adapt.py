@@ -60,7 +60,7 @@ def goal(stats, channel, now):
 
 def score(e, known, place):
     fam, voice, size = (known.get(t, (0, 0)) for t in traits(e))
-    return fam[0] + 0.5 / math.sqrt(fam[1] + 1) + 0.4 * voice[0] + 0.4 * size[0] - 0.02 * place + (9 if e.get("rush") else 0)  # "rush": the follow-up of a leap goes first, still never two of a family in a row
+    return fam[0] + 0.5 / math.sqrt(fam[1] + 1) + 0.4 * voice[0] + 0.4 * size[0] - 0.02 * place + 9 * int(e.get("rush") or 0)  # "rush": true: the follow-up of a leap goes first, still never two of a family in a row. 2: the owner wants this one next, whatever came before it
 
 
 def order(queue, state, stats, now=None):
@@ -76,7 +76,7 @@ def order(queue, state, stats, now=None):
     left = sorted(((score(e, known, i), e) for i, e in enumerate([e for e in queue if e["kind"] == "short" and e["slug"] not in state])), key=lambda x: -x[0]); out = []
     while left:
         def free(e): f = e.get("family"); return gone[-1:] != [f] and gone[-(OF - 1):].count(f) < MOST and not (talks(e) and f not in loud and sum(said[-(OF - 1):]) >= TALK)
-        n = next((x for x in left if free(x[1])), None) or next((x for x in left if gone[-1:] != [x[1].get("family")]), left[0])
+        n = (left[0] if int(left[0][1].get("rush") or 0) > 1 else None) or next((x for x in left if free(x[1])), None) or next((x for x in left if gone[-1:] != [x[1].get("family")]), left[0])
         left.remove(n); out.append(n[1]); gone.append(n[1].get("family")); said.append(talks(n[1]))
     return out
 

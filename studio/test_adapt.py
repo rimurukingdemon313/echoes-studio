@@ -23,6 +23,9 @@ o = [adapt.talks(e) for e in adapt.order(L + W, {}, {})]; n = max(i for i, x in 
 assert len(o) == 36 and all(sum(o[i:i + 10]) <= adapt.TALK for i in range(min(n, 18))), o
 R = [dict(e) for e in W]; R[-1]["rush"] = R[-5]["rush"] = True; o = adapt.order(R, {}, {})
 assert o[0].get("rush") and [i for i, e in enumerate(o) if e.get("rush")][1] == 2, [e["slug"] for e in o][:5]
+P = [dict(e) for e in W]; P[-1]["rush"] = 2; P[-2]["rush"] = True; done = {"w0": {"status": "done", "at": "2026-12-31T18:00Z", "goes": "2026-12-31T19:10Z"}}
+for e in P: e["family"] = "love" if e["slug"] in ("w0", P[-1]["slug"]) else e["family"]
+assert adapt.order(P, done, {})[0]["slug"] == P[-1]["slug"], "the owner's own choice goes first, even after one of its own family"
 import calendar
 now = calendar.timegm((2027, 1, 29, 12, 0, 0)); g = adapt.goal({"x": {"days": {"2027-01-20": [100, 0, 0], "2027-01-29": [3100, 0, 0]}}, "new": {"days": {"2027-01-28": [600, 0, 0]}}}, {"2027-01-29": {"subscriberCount": 400}}, now)
 assert round(g[0]) == 1200 and g[2] == 400 and 19 < g[3] < 22 and g[1] > 1_000_000, g
