@@ -91,3 +91,10 @@ to be a full stop, the last crayon in the box, a snowman in July.
 - WHITE (30 Dec, `src/Crayon.tsx`, has a crayon actor `Cr` and one-line drawings): the white crayon nobody uses, until the paper is black. If it does well: the eraser everybody fears, the pencil who is only 2 cm long, the glue stick who gets attached.
 - FITS (30 Dec, `src/Boxes.tsx`): the orange cat in ever smaller boxes, and then in your phone.
 - MEET (30 Dec, `src/Meet.tsx`): three pairs who hardly ever meet. CLOCK: the two hands are half hearts, the cat steals the battery, somebody puts in a new one. SHY: the shadows do what the people do not dare. TRAFFIC: red and green, and yellow finds out who the parents are (red light + green light = yellow light, true). If one does well: the shadows go on holiday without them, day and night at sunset, the two ends of a zip, left and right shoe, the cat and the clock's cuckoo.
+- **WHITE took off (30,760 views in its first 13 hours, 31 Dec), the fastest start we have had.** What it has that others did not: a small truth from everybody's childhood ("nobody uses the white one"),
+  said in four words; an everyday thing as the hero; three failures; one big picture nobody expects, made by the hero himself; a question people answer in the comments ("did you ever use yours?").
+  So the first question for a new story is now: *which ordinary thing does everybody treat the same way, and how does that feel for the thing?*
+- STUB (31 Dec, `src/Stub.tsx`): the smallest crayon is small because he is the favourite; every drawing behind him is red from the first frame. HEEL (31 Dec, `src/Bread.tsx`): the two ends of a loaf have never met.
+  `src/Hand.tsx` is the hand from above. Same shape, still open: the eraser everybody fears (he draws by rubbing light out of a black page); the spare wheel who waited ten years in the dark; the last page of
+  the notebook (test scribbles only); the snooze button; the middle seat; the one lonely biscuit nobody dares to take; the "door close" button that does nothing; the second sock; the penny; the full stop.
+- STOLEN (30 Dec, `src/Stolen.tsx`): an endless chase through five worlds.
