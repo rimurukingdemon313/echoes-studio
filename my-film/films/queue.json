@@ -826,6 +826,33 @@
   "rush": true
  },
  {
+  "slug": "spare-short",
+  "comp": "Spare-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 456,
+  "start": 0,
+  "audio": "spare",
+  "silent": true,
+  "speed": 1.0,
+  "title": "He waited 10 YEARS in the dark 🥺",
+  "description": "Not a true story. Probably. Four wheels see the whole world. The fifth one gets the trunk. Then, one day, BANG. Look at the picture on his wall.\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #cars #story",
+  "tags": [
+   "spare wheel",
+   "spare tire",
+   "car",
+   "road trip",
+   "sad story",
+   "happy ending",
+   "cute",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "He waited 10 YEARS",
+  "egg": 356,
+  "ok": "31 Dec 2026"
+ },
+ {
   "slug": "white-short",
   "comp": "White-short",
   "kind": "short",
