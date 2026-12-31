@@ -116,9 +116,11 @@ jobs:
           cd out && git init -q -b preview && git add video.mp4 meta.json $(ls thumb.jpg 2>/dev/null)
           git -c user.name=echoes-bot -c user.email=echoes-bot@users.noreply.github.com commit -qm "Preview $SLUG"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "preview:preview-$SLUG"
-  again: # nothing could go up now: if YouTube has room again within 90 minutes, wait for it and go on
+  # nothing could go up now: if YouTube has room again within 90 minutes, wait for it and go on. The same when another
+  # robot pushed the upload out of the waiting line (its result is then 'cancelled'), but not when the owner stopped the run
+  again:
     needs: [plan, publish]
-    if: always() && (github.event_name == 'schedule' || inputs.kind == 'auto') && needs.plan.result == 'success' && (needs.plan.outputs.entry == '{}' || (needs.publish.result == 'success' && needs.publish.outputs.more != 'yes'))
+    if: always() && (github.event_name == 'schedule' || inputs.kind == 'auto') && needs.plan.result == 'success' && (needs.plan.outputs.entry == '{}' || (needs.publish.result == 'success' && needs.publish.outputs.more != 'yes') || (needs.publish.result == 'cancelled' && !cancelled()))
     runs-on: ubuntu-latest
     timeout-minutes: 100
     env: {GH_TOKEN: "${{ github.token }}"}

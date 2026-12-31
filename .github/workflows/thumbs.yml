@@ -19,7 +19,7 @@ jobs:
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 2} # to see whether this push changed the channel art
+        with: {ref: main, fetch-depth: 20} # main, not the push that asked: another run may have saved its numbers meanwhile. 20: to see whether this push changed the channel art
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - if: env.YT_REFRESH_TOKEN != ''
@@ -28,7 +28,7 @@ jobs:
           pip install -q $(grep -E "numpy|pillow|soundfile" requirements.txt)
           python studio/upload.py thumbs
           python studio/upload.py sync
-          if [ "$(git log -1 --format=%H -- my-film/brand)" = "$(git log -1 --format=%H)" ]; then python studio/upload.py brand; fi
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$(git log -1 --format=%H -- my-film/brand)" = "$GITHUB_SHA" ]; then python studio/upload.py brand; fi
           python studio/upload.py stats | tee -a "$GITHUB_STEP_SUMMARY"
           python studio/series.py || echo "::warning::the playlists were not updated"
           git config user.name echoes-bot
