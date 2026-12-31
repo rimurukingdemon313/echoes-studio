@@ -482,5 +482,8 @@
   "at": "2026-12-31T18:21Z",
   "goes": "2026-12-31T21:10Z",
   "thumb": null
+ },
+ "traffic-short": {
+  "status": "uploading"
  }
 }
