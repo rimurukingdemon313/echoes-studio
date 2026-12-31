@@ -4144,5 +4144,34 @@
   "egg": 160,
   "ok": "31 Dec 2026",
   "rush": true
+ },
+ {
+  "slug": "midnight-short",
+  "comp": "Midnight-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 412,
+  "start": 0,
+  "audio": "midnight",
+  "silent": true,
+  "speed": 1.0,
+  "title": "They MISSED the midnight kiss 💔🕛 #2027",
+  "description": "Not a true story. Probably. But this part is true: when midnight is over in Paris, it is still coming in London, then in New York, and last of all on two tiny islands in the Pacific where nobody lives. So how many chances do you get?\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #2027 #love",
+  "tags": [
+   "2027",
+   "happy new year",
+   "midnight kiss",
+   "new year 2027",
+   "love story",
+   "time zones",
+   "heart",
+   "cat",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "They MISSED midnight",
+  "egg": 250,
+  "ok": "31 Dec 2026",
+  "rush": true
  }
 ]

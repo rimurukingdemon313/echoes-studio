@@ -2,7 +2,8 @@
 import collections, json, pathlib, shutil, sys, tempfile, time
 ROOT = pathlib.Path(__file__).parent.parent; sys.path.insert(0, str(ROOT / "studio"))
 import adapt, queue_state as q
-now = time.time(); Q = json.loads((ROOT / "my-film/films/queue.json").read_text()); fam = {e["slug"]: e.get("family") for e in Q}
+now = time.time(); Q = [{k: v for k, v in e.items() if k != "rush"} for e in json.loads((ROOT / "my-film/films/queue.json").read_text())];  # what is rushed today has its own test below
+fam = {e["slug"]: e.get("family") for e in Q}
 iso = lambda t: time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(t))
 for hot, names in (("puzzle", ("cats", "cups", "spy")), ("history", ("emus", "pig-potato", "rabbits"))):
     v = {n: 90000 for n in names} | {n: 400 for n in ("door", "deep", "wheel", "chip", "plane", "midas", "swords", "eclipse")}; S, T = {}, {}
