@@ -22,7 +22,7 @@ const BIG = move(heart, 960, 170, 10);
 const at = (v: V, u: number) => v[Math.floor(clamp(u) * (v.length - 1))];
 const arc = (u: number, a: V[0], b: V[0], h: number): V[0] => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - Math.sin(u * Math.PI) * h];
 
-const Stub: React.FC<{ f: number }> = ({ f }) => {
+const Tale: React.FC<{ f: number }> = ({ f }) => {
   const out = ease(span(f, WALL, WALL + 14)) * (1 - ease(span(f, BACK - 10, BACK))), z = 1 - 0.49 * out, laugh = f < 30 || (f > 106 && f < 128), held = f >= TAKE && f < HOME;
   const shake = hit(f, 106, 8) * wave(f, 3) * 12 + hit(f, 336, 8) * wave(f, 3) * 12;
   // his tower: rubber, dice, book
@@ -71,7 +71,10 @@ const Stub: React.FC<{ f: number }> = ({ f }) => {
     {f > 422 && [0, 1, 2, 3, 4].map((i) => { const v = ((f - 422 + i * 9) % 30) / 30; return <Heart key={i} x={960 + (i - 2) * 130} y={680 - v * 260} s={1.2 * Math.sin(v * Math.PI)} c={C[i]} />; })}
   </g>
   {/* and off he goes again, over the whole picture */}
-  {f >= MESS && <g fill="none" strokeLinecap="round" strokeLinejoin="round">{[[RED, 176, 0], ["#FF5A6C", 60, 40]].map(([c, w, dx]) => <path key={String(c)} d={"M" + line(108, (t) => [588 + t * 760 + Number(dx), 481 + Math.cos(t * 9 * Math.PI * 2) * 780]).slice(0, Math.max(2, Math.round(span(f, MESS, MESS + 10) * 108) + 1)).map((q) => q.map((z) => z.toFixed(0)).join(" ")).join("L")} stroke={String(c)} strokeWidth={Number(w)} />)}</g>}
   </g>; };
+
+/** At the end the red one scribbles over everything, and when the scribble goes, it is the first picture again. */
+const SCRIB = line(108, (t) => [588 + t * 760, 481 + Math.cos(t * 9 * Math.PI * 2) * 780]);
+const Stub: React.FC<{ f: number }> = ({ f }) => { const a = Math.round(span(f, MESS, MESS + 6) * 108), b = Math.round(span(f, MESS + 6, MESS + 13) * 108), v = SCRIB.slice(b, Math.max(b, a) + 1); return <g><Tale f={f >= MESS + 6 ? 0 : f} />{f >= MESS && v.length > 1 && <g fill="none" strokeLinecap="round" strokeLinejoin="round">{([[RED, 176, 0], ["#FF5A6C", 60, 40]] as [string, number, number][]).map(([c, q, dx]) => <path key={c} d={"M" + v.map(([x, y]) => `${(x + dx).toFixed(0)} ${y.toFixed(0)}`).join("L")} stroke={c} strokeWidth={q} />)}</g>}</g>; };
 
 export const STUBS: [string, React.FC, number][] = [["Stub-short", one(STUB_LEN, Stub, "stub"), STUB_LEN]];

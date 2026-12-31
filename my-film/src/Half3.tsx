@@ -7,7 +7,7 @@ import { Pow } from "./Blocks2";
 import { Cat } from "./Fall";
 import { Heart } from "./Quiet";
 import { Burst, Joy, Sign } from "./Love2";
-import { Sky, ease, one } from "./Loops";
+import { Sky, ease, one, seam } from "./Loops";
 import { Daisy, Hf, PINK, RED, Spark, Tear, span } from "./Half2";
 
 const HALF = "M0 -150Q-30 -236 -122 -236C-262 -236 -292 -20 0 170Z", hump = (u: number) => Math.sin(clamp(u) * Math.PI);
@@ -138,4 +138,4 @@ const Forget: React.FC<{ f: number }> = ({ f }) => {
     {f >= FORGET_LEN - 58 && (() => { const t = f - FORGET_LEN + 22, u = clamp(t / 22); return <Clay x={t < 0 ? 742 : k(u, [0, 1], [742, 776])} y={t < 0 ? 114 - (1 - pop(f, FORGET_LEN - 58)) * 300 : k(u ** 2, [0, 1], [114, 330])} rot={t < 0 ? 0 : -u * 20} />; })()}
   </g>; };
 
-export const HALF3: [string, React.FC, number][] = [["Twins-short", one(TWINS_LEN, Twins, "twins"), TWINS_LEN], ["Tiny-short", one(TINY_LEN, Tiny, "tiny"), TINY_LEN], ["Forget-short", one(FORGET_LEN, Forget, "forget"), FORGET_LEN]];
+export const HALF3: [string, React.FC, number][] = [["Twins-short", one(TWINS_LEN, seam(TWINS_LEN, Twins), "twins"), TWINS_LEN], ["Tiny-short", one(TINY_LEN, seam(TINY_LEN, Tiny), "tiny"), TINY_LEN], ["Forget-short", one(FORGET_LEN, Forget, "forget"), FORGET_LEN]];

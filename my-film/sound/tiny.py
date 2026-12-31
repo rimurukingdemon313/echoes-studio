@@ -16,4 +16,4 @@ play(206, [(69, .4), (65, .4), (62, .6)], lambda q, d: brass(q - 12, d + .1), .4
 put(279, crash(.9), .8); put(279, thump(170, 40, .4), 1.8); [put(280 + j * 1.8, xylo(96 - j * 3, .3), .5, (4 - j) / 5) for j in range(9)]; put(298, clank(), .3); wee(302, 334, 24)
 put(336, thump(150, 40, .5), 1.6); put(336, crash(1.0), .5)
 for q in (48, 60, 64, 67, 72): put(336, brass(q, 2.1), .32); put(336, pluck(q + 12, 1.6, .5), .5)
-play(342, [(84, .12), (88, .12), (91, .12), (96, .5)], lambda q, d: xylo(q, d + .4), .8); [put(342 + j * 14.5, thump(110, 46, .2), 1.1) for j in range(5)]; save("tiny", .01)
+play(342, [(84, .12), (88, .12), (91, .12), (96, .5)], lambda q, d: xylo(q, d + .4), .8); [put(342 + j * 14.5, thump(110, 46, .2), 1.1) for j in range(5)]; put(N - 11, swish(.3), .6); save("tiny", .01)

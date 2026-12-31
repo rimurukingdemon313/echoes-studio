@@ -7,7 +7,7 @@ import { Dragon, Fire } from "./Aura";
 import { Cat } from "./Fall";
 import { Heart } from "./Quiet";
 import { Burst, Sign } from "./Love2";
-import { Sky, ease, one } from "./Loops";
+import { Sky, ease, one, seam } from "./Loops";
 import { Hf, PINK, RED, Spark, span } from "./Half2";
 
 export const RES_LEN = 446; const FIRE = 22, BOX = 76, PUFF = 112, FLICK = 124, LAND = 148, GRAB = 170, SIGH = 212, DOOR = 236, SIT = 268, TAME = 276, MEET = 322, G = 965, HY = G - 119;
@@ -68,4 +68,4 @@ const Rescue: React.FC<{ f: number }> = ({ f }) => {
     {tame && [0, 1, 2].map((i) => { const u = ((f - TAME + i * 15) % 45) / 45; return <Heart key={i} x={860 + i * 80 + Math.sin(u * 6 + i) * 20} y={380 - u * 240} s={1.2 * hump(u)} c="#FF8AB0" />; })}
   </g></g>; };
 
-export const RESCUE: [string, React.FC, number][] = [["Rescue-short", one(RES_LEN, Rescue, "rescue"), RES_LEN]];
+export const RESCUE: [string, React.FC, number][] = [["Rescue-short", one(RES_LEN, seam(RES_LEN, Rescue), "rescue"), RES_LEN]];

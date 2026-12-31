@@ -1,6 +1,6 @@
 """Score for YEARS: one small tune, played at five ages and then by the stars. Run: python sound/years.py"""
 from loop import *
-N = 504; put = ring(N); T = (67, 72, 76, 74, 72, 69, 67, 64); C = ((48, 52, 55), (53, 57, 60), (45, 48, 52), (43, 47, 50))
+N = 488; put = ring(N); T = (67, 72, 76, 74, 72, 69, 67, 64); C = ((48, 52, 55), (53, 57, 60), (45, 48, 52), (43, 47, 50))
 # 5: a toy piano, in a hurry
 for j, q in enumerate(T): put(j * 7.6, xylo(q + 12, .25), .75, (-.2, .2)[j % 2]); put(j * 7.6 + 3.8, tick(), .35); put(j * 7.6, pluck(C[j // 4][j % 3] + 12, .2, .4), .5)
 put(22, thump(240, 80, .2), 1.5); put(22, crash(.35), .6); put(25, square(76, .1), .3); put(36, whistle(72, .3, 80), .3)
@@ -23,5 +23,6 @@ for j, q in enumerate((67, 72, 76)): put(370 + j * 10, xylo(q, 1.0), .55)
 for j, q in enumerate((76, 79, 81, 84, 86, 88, 91, 96)): put(400 + j * 5.6, xylo(q, 1.0), .42, (j - 3.5) / 6); put(400 + j * 5.6, pluck(q - 12, .6, .3), .3)
 for q in (36, 48, 55, 60, 64, 67, 72): put(450, brass(q, 1.7), .27); put(450, pluck(q + 12, 1.6, .5), .5)
 put(450, thump(110, 38, .5), 1.2); put(450, crash(.9), .28)
-for j, q in enumerate(T): put(454 + j * 5.8, xylo(q + 12, .7), .7)
+for j, q in enumerate(T): put(454 + j * 3.6, xylo(q + 12, .7), .7)
+put(477, swish(.3), .5)
 save("years", .01)

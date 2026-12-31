@@ -17,4 +17,4 @@ play(270, [(67, .36), (65, .36), (63, .36), (60, .8)], lambda q, d: brass(q - 12
 [put(304 + j * 7, bubble(300 + j * 50, 420 + j * 60, .16), .7) for j in range(5)]; put(322, whistle(60, .7, 79), .22)
 put(344, thump(150, 40, .5), 1.5); put(344, crash(.9), .4)
 for q in (48, 60, 64, 67, 72): put(344, brass(q, 2.3), .34); put(344, pluck(q + 12, 1.8, .6), .55)
-play(350, [(84, .12), (88, .12), (91, .12), (96, .5)], lambda q, d: xylo(q, d + .4), .75); [put(350 + j * 14.5, thump(110, 46, .2), 1.0) for j in range(5)]; save("match", .01)
+play(350, [(84, .12), (88, .12), (91, .12), (96, .5)], lambda q, d: xylo(q, d + .4), .75); [put(350 + j * 14.5, thump(110, 46, .2), 1.0) for j in range(5)]; put(N - 11, swish(.3), .6); save("match", .01)

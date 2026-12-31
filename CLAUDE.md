@@ -181,25 +181,31 @@ What can still cost us the money, and who looks after it (30 December 2026; look
   such posts are public without App Review is not confirmed. TikTok's rewards do not list Iraq. Nothing found says that Instagram pays in Iraq. So Facebook comes first, once the
   owner has opened a Page; a loop shorter than 10 seconds goes there played twice.
 
-## The first second decides (29 December)
+## Watched to the end, and again (31 December)
 
-Watch-time figures of the first twelve shorts (read on 30 December; the numbers themselves stay out of this public repository):
+Read from the watch-time figures of 21 shorts, their first days only. A small sample: a direction, not a law. The numbers themselves stay out of this public repository.
 
-- Wordless shorts under 20 seconds are watched to the end, and endless ones two or three times over. Spoken ones of 25 to 50 seconds lose about half of their
-  viewers before the middle. The five shorts with the most views are all wordless and under 20 seconds. So: new work is wordless and short first, the picker lets at
-  most two long spoken shorts into any ten (`TALK` in studio/adapt.py; a family whose long spoken short leaps is freed from it), and a spoken story worth telling is told in under 20 seconds.
-- The strongest mix we know: our own characters + one question + an end that is the beginning + something new to notice in every round. STOLEN (src/Stolen.tsx) is
-  made that way: five worlds inside each other, and he wears something from the world before. Make more like it if it does well.
+- **What goes with views is how much of a short is watched, replays included, together with how many stay at the start.** Staying past the first second alone says almost
+  nothing: spoken shorts hold slightly more people there and still get fewer views. Shorter goes with more views. HALF is no exception to this: many stayed, most reached the end, many saw it twice.
+- **Spoken shorts lose their largest group between second 4 and second 6**, when the first sentence has been understood and nothing new has come. So the second surprise
+  lands before second 4: another picture, another place, a bang, never an explanation. After that they lose viewers steadily, so a story worth telling is told in under 20 seconds.
+- **Wordless shorts lose theirs in the last second or so**, when the joke has landed and the picture only waits. So: at most a second and a half after the last new thing, then
+  straight into the first picture. Best is a story whose end IS its beginning. Where it cannot be, `seam(LEN, Scene)` in src/Loops.tsx slides the first picture in like a new
+  page over the last 10 frames (put a `swish` at N - 11 in the score). Do not use it on everything: the same trick every time is what "repetitious" means.
+- **Spoken stories with a character win about twice as many subscribers per view as wordless ones; wordless ones win the views.** The goal needs both. That is why the picker
+  keeps at most two long spoken shorts in ten (`TALK` in studio/adapt.py) and never none.
+- The strongest mix we know: our own characters + one question + an end that is the beginning + something new to notice in every round (STOLEN, src/Stolen.tsx).
 - "Views" count every start and every replay. For the Partner Program only engaged views count, and those were roughly a third to a half of ours. Use engaged views
   (Analytics) when telling the owner how far the channel is, never the public number.
 
 So:
 
-- Something HAPPENS before frame 15: a bang, a fist, a push, a jump. Nobody stands still and waits for the title to be read.
-- Look at frames 0, 14, 30 and 50 of every new short side by side before `ok`. If they look the same, cut the start (puzzles may hold still, their clock moves).
-- No scene stays after its joke has landed. The end runs into the beginning.
+- Something HAPPENS before frame 15: a bang, a fist, a push, a jump. Look at frames 0, 14, 30 and 50 of every new short side by side before `ok`. If they look the same, cut the start
+  (puzzles may hold still, their clock moves).
+- Look at frames N - 40, N - 20, N - 1 and 0 side by side as well. If the first three look the same, cut the end. If the last two do not belong together, mend the seam.
 - Many of ours slow down near 1,000 views. There is no published limit there; the answer is another subject or another form, not more of the same.
-- Read `bash studio/watched.sh <private folder>` in the weekly look and correct this section with real numbers.
+- Read `bash studio/watched.sh <private folder>` in the weekly look, compare with `python3 studio/stay.py <folder>/key.json`, and correct this section. Still open: does a spoken
+  opening line on a wordless short help? The first of those went out on 31 December.
 
 ## Our stars: the two halves (30 December)
 

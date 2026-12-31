@@ -26,5 +26,5 @@ for n, a in enumerate((342, 354, 366, 378)):
 put(394, swish(.4), .6); put(394, whistle(84, .4, 66), .25); put(406, thump(260, 90, .1), 1.2); put(406, bell(84, .8), .6); put(410, reedy(72, .1), .3); put(415, reedy(76, .1), .3); put(419, reedy(79, .1), .35)
 for i, (a, q) in enumerate(((422, 84), (426, 83), (430, 84), (434, 88), (438, 86), (442, 84))): put(a, xylo(q, .3), .7); put(a, brass(q - 12, .12), .3)
 for i in range(4): put(422 + i * 6.5, tuba((36, 43, 41, 43)[i], .16), .8); put(425 + i * 6.5, snap(), .6)
-scratch(448, .4, 1.4, 60); put(448, swish(.4), .9); put(458, snare(.05), .4)
+scratch(448, .42, 1.2, 60); put(448, swish(.4), .9); put(458, snare(.05), .4)
 save("stub", .01)

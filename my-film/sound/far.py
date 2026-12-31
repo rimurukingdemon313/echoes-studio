@@ -18,4 +18,4 @@ for j in range(4): a = 284 + j * 12; [put(a + m * 1.6, clank(), .22) for m in ra
 put(332, thump(120, 36, .5), 2.0); put(332, crash(.4), .5); put(336, boing(.5), .9); put(338, whistle(66, .5, 86), .35)
 put(354, thump(150, 40, .5), 1.6); put(354, crash(1.0), .5)
 for q in (41, 53, 57, 60, 65): put(354, brass(q, 2.1), .34); put(354, pluck(q + 12, 1.6, .5), .5)
-play(360, [(77, .12), (81, .12), (84, .12), (89, .5)], lambda q, d: xylo(q, d + .4), .8); [put(360 + j * 14.5, thump(110, 46, .2), 1.1) for j in range(4)]; save("far", .01)
+play(360, [(77, .12), (81, .12), (84, .12), (89, .5)], lambda q, d: xylo(q, d + .4), .8); [put(360 + j * 14.5, thump(110, 46, .2), 1.1) for j in range(4)]; put(N - 11, swish(.3), .6); save("far", .01)

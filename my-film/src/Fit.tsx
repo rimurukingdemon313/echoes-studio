@@ -8,7 +8,7 @@ import { Pow } from "./Blocks2";
 import { Cat } from "./Fall";
 import { Heart, Legs } from "./Quiet";
 import { Burst, Joy, Sign } from "./Love2";
-import { Sky, ease, one } from "./Loops";
+import { Sky, ease, one, seam } from "./Loops";
 import { Spark, Tear, span } from "./Half2";
 
 const hump = (u: number) => Math.sin(clamp(u) * Math.PI);
@@ -17,7 +17,7 @@ const Floor: React.FC<{ y: number; c: string; bow?: number }> = ({ y, c, bow = 1
 const Puff: React.FC<{ x: number; y: number; s: number; c?: string }> = ({ x, y, s, c = "#FFFFFF" }) => <Cut><path transform={`translate(${x} ${y}) scale(${s})`} d="M-120 30Q-130 -20 -70 -24Q-50 -76 10 -60Q60 -80 84 -26Q136 -20 120 30Z" fill={c} /></Cut>;
 
 // ---------- 1. ZERO: he adds nothing. Then somebody stands on his left.
-export const ZERO_LEN = 450; const TIMES = 80, GONE = 122, ALONE = 160, ONE = 226, NEXT = 288, MORE = [330, 344, 356, 367, 377];
+export const ZERO_LEN = 436; const TIMES = 80, GONE = 122, ALONE = 160, ONE = 226, NEXT = 288, MORE = [330, 344, 356, 367, 377];
 const EY: Record<number, [number, number]> = { 1: [0, -86], 3: [4, -78], 4: [6, -20], 5: [0, -96], 7: [0, -112], 8: [0, -74], 9: [0, -66] };
 const Dig: React.FC<Face & { f: number; n: number; x: number; y: number; s?: number; c: string }> = ({ f, n, x, y, s = 1, c, look = [0, 0], mouth = 0.6, o = 0, brow = 0, blink, go = 0, rot = 0 }) => <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}><Legs f={f} go={go} c={INK} y={150} gap={56} />
   {n === 0 ? <><Cut><ellipse rx={122} ry={168} fill={c} stroke={mix(c, "#FFFFFF", 0.5)} strokeWidth={8} /></Cut><ellipse rx={90} ry={128} fill={mix(c, "#FFFFFF", 0.82)} /><Mug f={f} x={0} y={-22} s={0.62} lid={mix(c, "#FFFFFF", 0.82)} look={look} mouth={mouth} open={o} brow={brow} blink={blink} /></>
@@ -120,4 +120,4 @@ const Shade: React.FC<{ f: number }> = ({ f }) => {
     {wet && <g>{Array.from({ length: 40 }, (_, i) => { const q = 560 + ((i * 137) % 830), r = -160 + ((i * 211 + f * 44) % 1180); return Math.abs(q - 1040) < 290 && r > 400 ? null : <path key={i} d={`M${q} ${r}l-8 58`} stroke="#C8E0FF" strokeWidth={7} strokeLinecap="round" opacity={0.85} />; })}<g transform={`translate(0 ${-Math.abs(Math.sin((f - RAIN) / 6)) * 16})`}><Cat x={900} y={G - 124} s={0.8} f={f} go={0} cool={0} face={{ look: [0, -0.8], blink: 0, mouth: 1, open: 0.5, fear: 0 }} /><Umb f={f} x={1050} y={k(ease(span(f, RAIN, RAIN + 8)), [0, 1], [460, 420])} s={1.22} open={1} look={[0, 0.8]} mouth={1} o={0.6} /><path d={`M985 ${G - 100}Q1050 ${G - 130} 1052 ${G - 262}`} stroke="#F58A2A" strokeWidth={42} fill="none" strokeLinecap="round" /></g>{[620, 780, 1130, 1310].map((q, i) => <ellipse key={q} cx={q} cy={G + 30 + (i % 2) * 40} rx={60 + ((f * 2 + i * 20) % 40)} ry={12} fill="none" stroke="#C8E0FF" strokeWidth={6} opacity={0.7} />)}{[0, 1, 2, 3].map((i) => { const u = ((f - RAIN + i * 17) % 68) / 68; return <Heart key={i} x={(i % 2 ? 1270 : 650) + Math.sin(u * 6 + i) * 30} y={800 - u * 460} s={1.7 * hump(u)} c={i % 2 ? "#FFFFFF" : "#FF5A7A"} />; })}<Spark x={1250} y={300} s={0.001} /></g>}
   </g>; };
 
-export const FIT: [string, React.FC, number][] = [["Zero-short", one(ZERO_LEN, Zero, "zero"), ZERO_LEN], ["Key-short", one(KEY_LEN, Key, "key"), KEY_LEN], ["Desert-short", one(SHADE_LEN, Shade, "desert"), SHADE_LEN]];
+export const FIT: [string, React.FC, number][] = [["Zero-short", one(ZERO_LEN, seam(ZERO_LEN, Zero), "zero"), ZERO_LEN], ["Key-short", one(KEY_LEN, seam(KEY_LEN, Key), "key"), KEY_LEN], ["Desert-short", one(SHADE_LEN, seam(SHADE_LEN, Shade), "desert"), SHADE_LEN]];

@@ -105,5 +105,7 @@ const Wheel: React.FC<{ f: number }> = ({ f }) => {
 };
 
 export const one = (len: number, D: React.FC<{ f: number }>, audio: string): React.FC => { const S: Shot[] = [[len, D, () => 960]]; return () => <Film still shots={S} audio={audio} />; };
+/** The last n frames slide the first picture in from below like a new page, so that a story with an ending still runs into its beginning. */
+export const seam = (len: number, D: React.FC<{ f: number }>, n = 10): React.FC<{ f: number }> => { const S: React.FC<{ f: number }> = ({ f }) => { if (f < len - n) return <D f={f} />; const u = ease(clamp((f - (len - n) + 1) / n)); return <g><D f={f} /><g transform={`translate(0 ${(1 - u) * 1460})`}><g filter="url(#sheet)"><path d="M-300 -262L620 -250L800 -266L1010 -248L1240 -264L2300 -252V-100H-300Z" fill="#FFFFFF" /></g><clipPath id="newpage"><rect x={-300} y={-236} width={2520} height={2600} /></clipPath><g clipPath="url(#newpage)"><D f={0} /></g></g></g>; }; return S; };
 export const LOOPS: [string, React.FC, number][] = [["Sheep-short", one(SHEEP_LEN, Sheepy, "sheep"), SHEEP_LEN], ["Cats-short", one(CATS_LEN, Cats, "cats"), CATS_LEN], ["Smiles-short", one(SMILE_LEN, Smiles, "smiles"), SMILE_LEN], ["Deep-short", one(DEEP_LEN, Deep, "deep"), DEEP_LEN], ["Waves-short", one(WAVES_LEN, Waves, "waves"), WAVES_LEN], ["Wheel-short", one(WHEEL_LEN, Wheel, "wheel"), WHEEL_LEN]];
 void PAPER; export type { P };

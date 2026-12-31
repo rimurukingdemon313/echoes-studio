@@ -1,6 +1,6 @@
 """Score for SHADE: three quiz rounds that tick, then the light goes out. Run: python sound/shade.py"""
 from loop import *
-N, RD, TH = 450, 124, 84; put = ring(N)
+N, RD, TH = 438, 124, 84; put = ring(N)
 for n in range(3):
     o = n * RD; r = 57 + n * 2
     for i in range(7):
@@ -11,4 +11,5 @@ for n in range(3):
 D = RD * 3; put(D, thump(130, 20, 1.0), 2.2); put(D, clank(), .4); [put(D + 14 + i * 2, xylo(96 - i, .12), .4) for i in range(4)]
 for q in (33, 34, 39.5): put(D + 8, whistle(q + 12, 2.0, q + 13), .5)
 for i in range(6): x = t(.16); put(D + 22 + i * 7, np.tanh(3 * np.sin(2 * np.pi * np.cumsum(170 - i * 8 + 40 * np.sin(np.pi * x / .16)) / SR)) * np.sin(np.pi * x / .16), .6, (-.5, .5)[i % 2])
+put(427, swish(.3), .7)
 save("shade", .01)

@@ -6,7 +6,7 @@ import { GOLD, INK } from "./mini";
 import { Pow } from "./Blocks2";
 import { HalfHeart, Heart, Legs } from "./Quiet";
 import { Burst, Joy, Sign } from "./Love2";
-import { Sky, ease, one } from "./Loops";
+import { Sky, ease, one, seam } from "./Loops";
 
 export const span = (f: number, a: number, b: number) => clamp((f - a) / (b - a)), RED = "#FF3A5E", PINK = "#FF7AB0";
 export const Tear: React.FC<{ x: number; y: number; f: number; s?: number }> = ({ x, y, f, s = 1 }) => <path transform={`translate(${x} ${y + (f % 24) * 9 * s}) scale(${s})`} d="M0 -24Q20 6 0 18Q-20 6 0 -24Z" fill="#8AD8FF" />;
@@ -92,7 +92,7 @@ const Far: React.FC<{ f: number }> = ({ f }) => {
   </g>; };
 
 // ---------- 3. YEARS: a whole life in sixteen seconds
-export const YEARS_LEN = 504; const AGE = [0, 66, 136, 208, 288, 366], TAG = ["5", "17", "28", "45", "80", ""], LAND: [string, string][] = [["#8AD8FF", "#6AC85A"], ["#FFB45A", "#C8783A"], ["#FFC0D8", "#E88AAE"], ["#6AC8B4", "#B88A5A"], ["#F0A04A", "#A85A2A"], ["#1E2A62", "#D8E4FA"]];
+export const YEARS_LEN = 488; const AGE = [0, 66, 136, 208, 288, 366], TAG = ["5", "17", "28", "45", "80", ""], LAND: [string, string][] = [["#8AD8FF", "#6AC85A"], ["#FFB45A", "#C8783A"], ["#FFC0D8", "#E88AAE"], ["#6AC8B4", "#B88A5A"], ["#F0A04A", "#A85A2A"], ["#1E2A62", "#D8E4FA"]];
 const Years: React.FC<{ f: number }> = ({ f }) => {
   const n = AGE.reduce((a, v, i) => (f >= v ? i : a), 0), t = f - AGE[n], S = [0.6, 0.9, 1.08, 1.0, 0.98, 1.08][n], G = 968, Y = G - 198 * S, old = n >= 4, [sky, land] = LAND[n];
   const rowA = n === 3 ? ease(span(t, 14, 24)) * (1 - ease(span(t, 48, 58))) : 0; // the bad evening
@@ -126,4 +126,4 @@ const Years: React.FC<{ f: number }> = ({ f }) => {
     {f - AGE[n] < 4 && n > 0 && <rect x={-300} y={-900} width={2520} height={3200} fill="#FFFFFF" opacity={0.6 - (f - AGE[n]) * 0.15} />}
   </g>; };
 
-export const HALF2: [string, React.FC, number][] = [["Rival-short", one(RIVAL_LEN, Rival, "rival"), RIVAL_LEN], ["Far-short", one(FAR_LEN, Far, "far"), FAR_LEN], ["Years-short", one(YEARS_LEN, Years, "years"), YEARS_LEN]];
+export const HALF2: [string, React.FC, number][] = [["Rival-short", one(RIVAL_LEN, Rival, "rival"), RIVAL_LEN], ["Far-short", one(FAR_LEN, seam(FAR_LEN, Far), "far"), FAR_LEN], ["Years-short", one(YEARS_LEN, seam(YEARS_LEN, Years), "years"), YEARS_LEN]];

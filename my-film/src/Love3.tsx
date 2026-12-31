@@ -7,7 +7,7 @@ import { Mug } from "./Minis6";
 import { Pow } from "./Blocks2";
 import { Heart, Legs } from "./Quiet";
 import { Burst, Joy, Sign } from "./Love2";
-import { Sky, ease, one, w } from "./Loops";
+import { Sky, ease, one, w, seam } from "./Loops";
 
 const span = (f: number, a: number, b: number) => clamp((f - a) / (b - a));
 const Tear: React.FC<{ x: number; y: number; f: number }> = ({ x, y, f }) => <path transform={`translate(${x} ${y + (f % 24) * 9})`} d="M0 -24Q20 6 0 18Q-20 6 0 -24Z" fill="#8AD8FF" />;
@@ -86,5 +86,5 @@ const Match: React.FC<{ f: number }> = ({ f }) => {
     <Burst f={f} at={WARM} y={480} pow={0} n={14} />
   </g>; };
 
-export const LOVE3: [string, React.FC, number][] = [["Plug-short", one(PLUG_LEN, Plug, "plug"), PLUG_LEN], ["Match-short", one(MATCH_LEN, Match, "match"), MATCH_LEN]];
+export const LOVE3: [string, React.FC, number][] = [["Plug-short", one(PLUG_LEN, seam(PLUG_LEN, Plug), "plug"), PLUG_LEN], ["Match-short", one(MATCH_LEN, seam(MATCH_LEN, Match), "match"), MATCH_LEN]];
 void Sign;

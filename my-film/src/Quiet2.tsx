@@ -7,7 +7,7 @@ import { Mug } from "./Minis6";
 import { Hen } from "./Minis3";
 import { Pow } from "./Blocks2";
 import { Heart } from "./Quiet";
-import { Sky, ease, one, w } from "./Loops";
+import { Sky, ease, one, w, seam } from "./Loops";
 
 const span = (f: number, a: number, b: number) => clamp((f - a) / (b - a));
 type P2 = [number, number];
@@ -85,7 +85,7 @@ const Stone: React.FC<{ f: number }> = ({ f }) => { const n = f < SA ? 0 : f < S
     </g>{won && f < PULL + 10 && <Pow x={960} y={640} s={3 * (1 - (f - PULL) / 11)} f={f} />}</g>; };
 
 // ---------- 4. SHADE: one of the four shadows is lying
-export const SHADE_LEN = 450; const RD = 124, THINK = 84;
+export const SHADE_LEN = 438; const RD = 124, THINK = 84;
 const SH: Record<string, string> = {
   duck: "M-110 -60Q-120 -10 -40 0H60Q130 -20 126 -110L88 -78Q50 -120 10 -110Q20 -140 12 -170Q0 -226 -56 -222Q-108 -214 -104 -164L-150 -146L-104 -134Q-92 -112 -78 -104Q-108 -92 -110 -60Z",
   cactus: "M-34 0V-90Q-104 -86 -104 -150V-190Q-84 -212 -66 -190V-150Q-60 -128 -34 -130V-226Q0 -268 34 -226V-96Q62 -96 66 -118V-156Q86 -178 104 -156V-112Q100 -58 34 -56V0Z",
@@ -99,7 +99,7 @@ const SH: Record<string, string> = {
   bent: "M-70 0Q-100 -60 -54 -100Q-74 -130 -50 -158Q-84 -256 -52 -262Q-26 -262 -16 -172H16Q30 -240 60 -236Q120 -200 96 -156Q78 -190 50 -158Q74 -130 54 -100Q100 -60 70 0Z" };
 const CLR: Record<string, string> = { duck: "#FFD23F", cactus: "#3AB86A", man: "#FFFFFF", mug: "#E8505A", cat: "#FF9A3E", pot: "#4A8AF0", boat: "#C86AE0", bun: "#FFB8D0" }, FACE: Record<string, [number, number, number]> = { duck: [-46, -172, 0.34], cactus: [0, -186, 0.32], man: [0, -200, 0.36], mug: [-10, -104, 0.56], cat: [-3, -172, 0.5], pot: [-4, -84, 0.54], boat: [0, -34, 0.3], bun: [0, -128, 0.42] };
 const ROUNDS: [string[], number, string, boolean][] = [[["duck", "man", "mug", "cactus"], 1, "dino", false], [["cat", "boat", "duck", "pot"], 3, "pot", true], [["bun", "bun", "bun", "bun"], 2, "bent", false]];
-const Shade: React.FC<{ f: number }> = ({ f }) => { const last = f >= RD * 3, n = Math.min(2, Math.floor(f / RD)), t = f - n * RD, [items, bad, wrong, flip] = ROUNDS[n], show = !last && t >= THINK, bg = last ? "#1A1440" : ["#FFD98A", "#A8E0D0", "#D8C0F8"][n], g = f - RD * 3, out = f >= SHADE_LEN - 12 ? span(f, SHADE_LEN - 12, SHADE_LEN - 1) : 0;
+const Shade: React.FC<{ f: number }> = ({ f }) => { const last = f >= RD * 3, n = Math.min(2, Math.floor(f / RD)), t = f - n * RD, [items, bad, wrong, flip] = ROUNDS[n], show = !last && t >= THINK, bg = last ? "#1A1440" : ["#FFD98A", "#A8E0D0", "#D8C0F8"][n], g = f - RD * 3, out = 0;
   return <g><Sky c={mix(bg, "#FFFFFF", 0.1)} />{!last && <g><rect x={640} y={-28} width={640} height={34} rx={17} fill="#FFFFFF" opacity={t > 8 ? 1 : 0} /><rect x={646} y={-22} width={628 * (1 - span(t, 8, THINK))} height={22} rx={11} fill={t > 60 ? "#E8303A" : "#3A7AD8"} /></g>}
     {items.map((it, i) => { const x = i % 2 ? 1158 : 762, y = i < 2 ? 440 : 890, me = i === bad, sc = n === 0 || last ? 1 : pop(t, i * 2 + 1), wall = last ? "#3A2E7A" : mix(bg, "#FFFFFF", 0.45), dark = last ? "#0A0626" : mix(bg, "#1A1440", 0.72), wob = last ? Math.sin(f / 3 + i) * 5 : 0, d = me && !last ? SH[wrong] : SH[it], fl = me && flip && !last ? -1 : 1; return <g key={`${n}${i}`} transform={`translate(${x} ${y})`}>
       <Cut><path d="M-184 -390H184V38H-184Z" fill={wall} stroke={show && me ? "#E8303A" : "#FFFFFF"} strokeWidth={show && me ? 18 : 8} /></Cut><path d="M-180 -26H180V34H-180Z" fill={mix(wall, INK, 0.2)} />
@@ -109,4 +109,4 @@ const Shade: React.FC<{ f: number }> = ({ f }) => { const last = f >= RD * 3, n 
       {show && me && <ellipse cx={26} cy={-170} rx={196 * pop(t, THINK)} ry={208 * pop(t, THINK)} fill="none" stroke="#E8303A" strokeWidth={16} />}</g>; })}
     {last && g < 5 && <rect x={-300} y={-900} width={2520} height={3200} fill="#000000" />}{out > 0 && <rect x={-300} y={-900} width={2520} height={3200} fill="#000000" opacity={out} />}</g>; };
 
-export const QUIET2: [string, React.FC, number][] = [["Punch-short", one(PUNCH_LEN, Punch, "punch"), PUNCH_LEN], ["Light-short", one(LIGHT_LEN, Light, "light"), LIGHT_LEN], ["Stone-short", one(STONE_LEN, Stone, "stone"), STONE_LEN], ["Shade-short", one(SHADE_LEN, Shade, "shade"), SHADE_LEN]];
+export const QUIET2: [string, React.FC, number][] = [["Punch-short", one(PUNCH_LEN, Punch, "punch"), PUNCH_LEN], ["Light-short", one(LIGHT_LEN, Light, "light"), LIGHT_LEN], ["Stone-short", one(STONE_LEN, Stone, "stone"), STONE_LEN], ["Shade-short", one(SHADE_LEN, seam(SHADE_LEN, Shade), "shade"), SHADE_LEN]];
