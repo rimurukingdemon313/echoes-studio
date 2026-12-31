@@ -794,7 +794,8 @@
   ],
   "hook": "Why is he so SMALL?",
   "egg": 136,
-  "ok": "31 Dec 2026"
+  "ok": "31 Dec 2026",
+  "rush": true
  },
  {
   "slug": "heel-short",
@@ -821,7 +822,8 @@
   ],
   "hook": "Nobody wants the END",
   "egg": 132,
-  "ok": "31 Dec 2026"
+  "ok": "31 Dec 2026",
+  "rush": true
  },
  {
   "slug": "white-short",

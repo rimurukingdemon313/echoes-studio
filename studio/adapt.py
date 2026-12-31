@@ -60,7 +60,7 @@ def goal(stats, channel, now):
 
 def score(e, known, place):
     fam, voice, size = (known.get(t, (0, 0)) for t in traits(e))
-    return fam[0] + 0.5 / math.sqrt(fam[1] + 1) + 0.4 * voice[0] + 0.4 * size[0] - 0.02 * place
+    return fam[0] + 0.5 / math.sqrt(fam[1] + 1) + 0.4 * voice[0] + 0.4 * size[0] - 0.02 * place + (9 if e.get("rush") else 0)  # "rush": the follow-up of a leap goes first, still never two of a family in a row
 
 
 def order(queue, state, stats, now=None):

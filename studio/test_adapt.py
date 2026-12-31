@@ -21,6 +21,8 @@ W = [{"slug": f"w{i}", "kind": "short", "family": F, "frames": 400, "silent": Tr
 L = [{"slug": f"l{i}", "kind": "short", "family": F, "frames": 1200} for i, F in enumerate(["epic", "history", "comedy"] * 4)]
 o = [adapt.talks(e) for e in adapt.order(L + W, {}, {})]; n = max(i for i, x in enumerate(o) if not x) - 9
 assert len(o) == 36 and all(sum(o[i:i + 10]) <= adapt.TALK for i in range(min(n, 18))), o
+R = [dict(e) for e in W]; R[-1]["rush"] = R[-5]["rush"] = True; o = adapt.order(R, {}, {})
+assert o[0].get("rush") and [i for i, e in enumerate(o) if e.get("rush")][1] == 2, [e["slug"] for e in o][:5]
 import calendar
 now = calendar.timegm((2027, 1, 29, 12, 0, 0)); g = adapt.goal({"x": {"days": {"2027-01-20": [100, 0, 0], "2027-01-29": [3100, 0, 0]}}, "new": {"days": {"2027-01-28": [600, 0, 0]}}}, {"2027-01-29": {"subscriberCount": 400}}, now)
 assert round(g[0]) == 1200 and g[2] == 400 and 19 < g[3] < 22 and g[1] > 1_000_000, g
