@@ -770,6 +770,34 @@
   "ok": "30 Dec 2026"
  },
  {
+  "slug": "rubout-short",
+  "comp": "Rubout-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 456,
+  "start": 0,
+  "audio": "rubout",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Everyone he HUGS disappears 🥺",
+  "description": "Not a true story. Probably. All he wants is a hug. But he is an eraser. Then something big and black comes, and nobody else can stop it. Did you see what was lying on the floor in the first second?\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #hug #story",
+  "tags": [
+   "eraser",
+   "hug",
+   "drawing",
+   "sad story",
+   "happy ending",
+   "scribble monster",
+   "cute",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "Everyone he hugs is GONE",
+  "egg": 112,
+  "ok": "31 Dec 2026",
+  "rush": true
+ },
+ {
   "slug": "stub-short",
   "comp": "Stub-short",
   "kind": "short",
@@ -822,8 +850,7 @@
   ],
   "hook": "Nobody wants the END",
   "egg": 132,
-  "ok": "31 Dec 2026",
-  "rush": true
+  "ok": "31 Dec 2026"
  },
  {
   "slug": "spare-short",

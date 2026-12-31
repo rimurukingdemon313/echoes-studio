@@ -95,7 +95,8 @@ to be a full stop, the last crayon in the box, a snowman in July.
   said in four words; an everyday thing as the hero; three failures; one big picture nobody expects, made by the hero himself; a question people answer in the comments ("did you ever use yours?").
   So the first question for a new story is now: *which ordinary thing does everybody treat the same way, and how does that feel for the thing?*
 - STUB (31 Dec, `src/Stub.tsx`): the smallest crayon is small because he is the favourite; every drawing behind him is red from the first frame. HEEL (31 Dec, `src/Bread.tsx`): the two ends of a loaf have never met.
-  `src/Hand.tsx` is the hand from above. Same shape, still open: the eraser everybody fears (he draws by rubbing light out of a black page); the last page of
+  `src/Hand.tsx` is the hand from above. Same shape, still open: the last page of
   the notebook (test scribbles only); the snooze button; the middle seat; the one lonely biscuit nobody dares to take; the "door close" button that does nothing; the second sock; the penny; the full stop.
 - STOLEN (30 Dec, `src/Stolen.tsx`): an endless chase through five worlds.
 - SPARE (31 Dec, `src/Spare.tsx`): the spare wheel waits ten years in the dark, gets one day, and hangs its picture on his wall. The picture is there from the first frame.
+- RUBOUT (31 Dec, `src/Rubout.tsx`): an eraser loves hugs, and everyone he hugs is gone, until the black scribble comes and hugging is exactly what is needed. The mittens that solve it lie on the floor in frame 0, and the scribble watches from the corner. `Kid` in that file is a drawn child, cat, dog, boy or snowman that can be drawn (`u`) and rubbed out (`e`).
