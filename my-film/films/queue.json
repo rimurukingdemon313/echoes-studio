@@ -4202,5 +4202,34 @@
   "egg": 226,
   "ok": "1 Jan 2027",
   "rush": true
+ },
+ {
+  "slug": "pair-short",
+  "comp": "Pair-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 450,
+  "start": 0,
+  "audio": "pair",
+  "silent": true,
+  "speed": 1.0,
+  "title": "2 socks go in. 1 comes out 🧦💔 #funny",
+  "description": "Not a true story. Probably. Now you know who has your other sock. And why.\n\nHow many single socks do you have at home?\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #funny #socks #animation",
+  "tags": [
+   "socks",
+   "lost socks",
+   "washing machine",
+   "missing sock",
+   "funny",
+   "sad story",
+   "love story",
+   "paper animation",
+   "animation",
+   "shorts"
+  ],
+  "hook": "2 go in. 1 comes out.",
+  "egg": 250,
+  "ok": "1 Jan 2027",
+  "rush": true
  }
 ]
