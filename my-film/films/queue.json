@@ -4231,5 +4231,34 @@
   "egg": 250,
   "ok": "1 Jan 2027",
   "rush": true
+ },
+ {
+  "slug": "penny-short",
+  "comp": "Penny-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 456,
+  "start": 0,
+  "audio": "penny",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Nobody picks up a penny 🪙💔 #funny",
+  "description": "Not a true story. Probably. The true part: the US stopped making new pennies in November 2025.\n\nWould you pick him up?\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #penny #funny #animation",
+  "tags": [
+   "penny",
+   "one cent",
+   "lucky penny",
+   "coin",
+   "last penny",
+   "funny",
+   "kindness",
+   "paper animation",
+   "animation",
+   "shorts"
+  ],
+  "hook": "Nobody wants 1 cent.",
+  "egg": 206,
+  "ok": "1 Jan 2027",
+  "rush": true
  }
 ]
