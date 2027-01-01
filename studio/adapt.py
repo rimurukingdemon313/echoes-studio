@@ -96,4 +96,4 @@ if __name__ == "__main__":
     print(f"GOAL by {BY}: {a:,.0f} public views a day of the {b:,.0f} needed ({b / max(a, 1):.0f} times more); {c} of {SUBS} subscribers, {max(d, 0):.0f} a day needed")
     for k, v in T.items():
         if isinstance(v, dict) and v.get("trouble"): print("TROUBLE:", k, v["trouble"], "- see 'Ready for the Partner Program review' in CLAUDE.md")
-    print("NEXT:", ", ".join(f"{e['slug'][:-6]} ({e.get('family')})" for e in order(Q, S, T) if q.voiced(e))[:900])
+    print("NEXT:", ", ".join(f"{e['slug'][:-6]} ({e.get('family')})" for e in order([e for e in Q if e["slug"] in S or q.voiced(e)], S, T))[:900])

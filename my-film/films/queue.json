@@ -953,7 +953,8 @@
   ],
   "hook": "He is worth NOTHING",
   "egg": 200,
-  "ok": "30 Dec 2026"
+  "ok": "30 Dec 2026",
+  "from": "2027-01-05"
  },
  {
   "slug": "liquid-short",
@@ -4172,6 +4173,34 @@
   "hook": "They MISSED midnight",
   "egg": 250,
   "ok": "31 Dec 2026",
+  "rush": true
+ },
+ {
+  "slug": "lift-short",
+  "comp": "Lift-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 444,
+  "start": 0,
+  "audio": "lift",
+  "silent": true,
+  "speed": 1.0,
+  "title": "This button does NOTHING 🛗🥺 #funny",
+  "description": "Not a true story. Probably. But this part is true: in American elevators the close button may not shut the doors before a minimum time, however hard you press it. He tries anyway. Every day.\n\nLook behind the panel. Did you see it before he did?\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #funny #elevator #animation",
+  "tags": [
+   "elevator",
+   "close door button",
+   "funny",
+   "monster",
+   "button",
+   "sad story",
+   "paper animation",
+   "animation",
+   "shorts"
+  ],
+  "hook": "This button does NOTHING",
+  "egg": 226,
+  "ok": "1 Jan 2027",
   "rush": true
  }
 ]

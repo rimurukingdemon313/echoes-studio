@@ -25,8 +25,8 @@ def pending():
 
 
 def voiced(e):
-    """Nothing goes out without its narrator, before somebody looked at it ("ok" in its entry), or while it has a "hold" reason."""
-    return bool(e.get("ok")) and not e.get("hold") and bool(e.get("silent") or (HERE.parent / "my-film/voice" / f"{e.get('voice')}.times.json").exists())
+    """Nothing goes out without its narrator, before somebody looked at it ("ok" in its entry), while it has a "hold" reason, or before the day in "from"."""
+    return bool(e.get("ok")) and not e.get("hold") and time.strftime("%Y-%m-%d", time.gmtime()) >= e.get("from", "") and bool(e.get("silent") or (HERE.parent / "my-film/voice" / f"{e.get('voice')}.times.json").exists())
 
 
 FILM_GAP = 84.0  # hours between two films

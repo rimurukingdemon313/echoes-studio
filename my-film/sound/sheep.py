@@ -1,6 +1,6 @@
 """Score for SHEEP: ten steps up a scale, one bark. Run: python sound/sheep.py"""
 from loop import *
-N, S = 510, 44; put = ring(N)
+N, S = 510, 44; put = ring(N, 394)
 def bark(p=300, d=.2): x = t(d); return low(np.sign(np.sin(2 * np.pi * np.cumsum(p * (1 + .7 * np.exp(-x * 30))) / SR)) * np.exp(-x * 14), 1800) * .6
 for i in range(10):
     a, n = i * S, (60, 62, 64, 65, 67, 69, 71, 72, 74, 76)[i]
