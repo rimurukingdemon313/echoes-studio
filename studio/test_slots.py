@@ -25,5 +25,19 @@ d = day("2027-01-02T00:10Z", 2, 60)
 assert d == ["2027-01-02T13:05Z", "2027-01-02T14:20Z"], d  # too late for the last place: the next American morning
 e = day("2027-01-01T18:12Z", 2, 60, ["2027-01-01T19:20Z"])
 assert e == ["2027-01-01T20:35Z", "2027-01-01T21:50Z"], e  # a taken place is never given twice
+# three days as they really run: every upload starts the next run, a run waits up to 90 minutes, GitHub's own timer comes about five times a day
+s = {}; q.state = lambda: s; q.paused = lambda: {"held": 10, "at": now}; q.film = lambda kind: {"slug": "x"}
+now = q.when("2027-01-01T18:09Z"); end = now + 3 * 86400; wake = [9 * 3600 + 600, 2 * 3600 + 720, 7 * 3600, 15 * 3600 + 780, 18 * 3600 + 540, 21 * 3600 + 1680]
+while now < end:
+    if q.rested(now):
+        now += 150; f = lambda t: time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(t)); s[f"v{len(s)}"] = {"at": f(now), "goes": f(q.slot(now))}
+    elif q.again(now): assert q.again(now) <= 90 * 60 + 30; now += q.again(now)
+    else: now = min(d * 86400 + w for d in (now // 86400, now // 86400 + 1) for w in wake if d * 86400 + w > now)
+up = sorted(q.when(v["at"]) for v in s.values()); out = sorted(q.when(v["goes"]) for v in s.values())
+assert len(s) == 30, len(s)  # ten a day, none lost
+assert all(b - a >= 24 * 60 for a, b in zip(up, up[1:])), up  # never a burst
+assert all(b - a >= 75 * 60 for a, b in zip(out, out[1:])), out  # never a crowd
+for v in s.values():
+    w = (q.when(v["goes"]) - q.when(v["at"])) / 60; assert 15 <= w <= 101 or v["goes"][11:13] in ("13", "14", "15", "16", "18"), v
 q.state = real
 print("slots OK")

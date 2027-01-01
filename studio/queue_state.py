@@ -31,11 +31,13 @@ def voiced(e):
 
 FILM_GAP = 84.0  # hours between two films
 # When videos go public, UTC minutes after midnight: every 75 minutes from 13:05 to 00:20. That is 8:05 am to 7:20 pm in New York (the whole
-# American day) and 4:05 pm to 3:20 am in Baghdad. Spread out on 1 January 2027: of the shorts with six or more others in the four hours before
-# them 4 of 6 were never shown to anybody (under 100 views), of all the others 9 of 54. An evening with ten of them wastes the last three.
+# American day) and 4:05 pm to 3:20 am in Baghdad. Spread out on 1 January 2027: of the shorts with five or more others in the four hours
+# before them 6 of 17 were never shown to anybody (under 100 views), of all the others 2 of 38.
 # YouTube itself publishes at that minute, because GitHub starts its timers hours late or not at all.
 SLOTS = [13 * 60 + 5 + 75 * i for i in range(10)]
 BETWEEN = [m + 37 for m in SLOTS]  # used only when every place up to AHEAD is gone, so a higher limit at YouTube still fits in
+LEAD = 100 * 60  # an evening video is uploaded at most this many seconds before its place. The five of the American morning go up the night before.
+GAP = 25 * 60  # and never two uploads closer than this: on 31 December ten went up in 21 minutes, which is what a spam robot looks like
 AHEAD = 36.0  # hours: how far ahead videos may wait on YouTube
 DAILY = 24  # our own ceiling. YouTube's is lower for a young channel (ten on 27 December 2026) and grows: see held()
 DAY = 86400 + 120  # YouTube counts a rolling day; two minutes for rounding
@@ -70,10 +72,23 @@ def held(now):
     return p["held"] if p.get("held") and now - p["at"] < 20 * 3600 else DAILY
 
 
+def ready(now):
+    """The first moment from now on that suits the next upload: GAP after the last one, and for an evening place not before LEAD. None: no place free."""
+    last = max((when(v["at"]) for v in state().values() if v.get("at")), default=0); t = now
+    for _ in range(5):
+        g = slot(t)
+        if g is None: return None
+        morning = 12 * 60 <= g % 86400 // 60 < 18 * 60 + 45
+        n = max(t, last + GAP, 0 if morning else g - LEAD)
+        if n == t: return t
+        t = n
+    return t
+
+
 def rested(now=None):
     """May another video be uploaded now?"""
     now = time.time() if now is None else now
-    return now >= paused().get("until", 0) and len(recent(now)) < held(now) and slot(now) is not None
+    return now >= paused().get("until", 0) and len(recent(now)) < held(now) and ready(now) == now
 
 
 def again(now=None):
@@ -82,7 +97,8 @@ def again(now=None):
     if not film("short"): return None
     r, h = recent(now), held(now)
     t = max(now, paused().get("until", 0), r[len(r) - h] + DAY if len(r) >= h else 0)
-    return int(t - now) + 30 if t - now <= 90 * 60 and slot(t) else None
+    t = ready(t)
+    return int(t - now) + 30 if t is not None and t - now <= 90 * 60 else None
 
 
 def auto(now=None):
