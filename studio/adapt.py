@@ -11,6 +11,7 @@ import json, math, pathlib, time
 HERE = pathlib.Path(__file__).parent
 FAMILIES = ("history", "facts", "blocks", "epic", "loop", "puzzle", "love", "myth", "comedy", "mind", "aura")
 MOST, OF = 4, 10
+HOT = 5  # of any ten, for a family that takes off often: at least two leaps, and one video in four (1 January 2027: small heroes and hearts 4 of 10, loops 2 of 9, everything else 0 of 26)
 TALK = 2  # long spoken shorts in any ten: half of their viewers leave before the middle, wordless ones are watched to the end and again
 
 
@@ -73,9 +74,10 @@ def order(queue, state, stats, now=None):
     gone, said = [fam[k] for k in past], [talk[k] for k in past]
     res = results(queue, state, stats, now); known = learn(res); mid = sorted(v for _, v in res)[len(res) // 2] if res else 0
     loud = {e.get("family") for e, v in res if talks(e) and v >= 3 * max(mid, 30)}  # a long spoken one leapt: its family may talk as much as people like
+    tries = [e.get("family") for e, _ in res]; wins = [e.get("family") for e, v in res if v >= 3 * max(mid, 30)]; hot = {f for f in wins if wins.count(f) >= 2 and wins.count(f) * 4 >= tries.count(f)}
     left = sorted(((score(e, known, i), e) for i, e in enumerate([e for e in queue if e["kind"] == "short" and e["slug"] not in state])), key=lambda x: -x[0]); out = []
     while left:
-        def free(e): f = e.get("family"); return gone[-1:] != [f] and gone[-(OF - 1):].count(f) < MOST and not (talks(e) and f not in loud and sum(said[-(OF - 1):]) >= TALK)
+        def free(e): f = e.get("family"); return gone[-1:] != [f] and gone[-(OF - 1):].count(f) < (HOT if f in hot else MOST) and not (talks(e) and f not in loud and sum(said[-(OF - 1):]) >= TALK)
         n = (left[0] if int(left[0][1].get("rush") or 0) > 1 else None) or next((x for x in left if free(x[1])), None) or next((x for x in left if gone[-1:] != [x[1].get("family")]), left[0])
         left.remove(n); out.append(n[1]); gone.append(n[1].get("family")); said.append(talks(n[1]))
     return out

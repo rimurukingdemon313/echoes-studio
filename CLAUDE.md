@@ -183,6 +183,14 @@ What can still cost us the money, and who looks after it (30 December 2026; look
   such posts are public without App Review is not confirmed. TikTok's rewards do not list Iraq. Nothing found says that Instagram pays in Iraq. So Facebook comes first, once the
   owner has opened a Page; a loop shorter than 10 seconds goes there played twice.
 
+## What takes off (1 January 2027)
+
+After 45 shorts, one kind takes off and the others hardly ever do. Small heroes and hearts: 4 of 10 went past three times our usual views. Chases and loops: 2 of 9.
+Puzzles, mind tricks, aura, blocks, epics, history and comedy together: 0 of 26 (most of them get YouTube's first thousand viewers and stop there).
+- `HOT` in studio/adapt.py gives a family that takes off often one place in two, still never two in a row. It measures this itself: when another kind starts to leap, that one gets the places.
+- New stories are small heroes first: an everyday thing everybody treats the same way, and how that feels for the thing. Family "love". The other kinds keep the places in between, for variety.
+- Every one in its own world: new place, new colours, new hero, another kind of ending. The same story with another object is what YouTube calls repetitious.
+
 ## Watched to the end, and again (31 December)
 
 Read from the watch-time figures of 21 shorts, their first days only. A small sample: a direction, not a law. The numbers themselves stay out of this public repository.

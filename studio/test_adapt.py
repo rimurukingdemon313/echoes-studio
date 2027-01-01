@@ -12,7 +12,8 @@ for hot, names in (("puzzle", ("cats", "cups", "spy")), ("history", ("emus", "pi
         T[n + "-short"] = {"privacy": "public", "seen": int(now), "days": {"2026-12-27": [x, 0, 0]}}
     g = [e["family"] for e in adapt.order(Q, S, T)][:20]; full = list(v and [fam[k] for k in S]) + g
     assert g[0] == hot, g
-    for i in range(len(full) - 9): assert i < 3 or collections.Counter(full[i:i + 10]).most_common(1)[0][1] <= 4, full[i:i + 10]
+    for i in range(len(full) - 9): assert i < 3 or collections.Counter(full[i:i + 10]).most_common(1)[0][1] <= (5 if full[i:i + 10].count(hot) == 5 else 4), full[i:i + 10]
+    assert all(a != b for a, b in zip(g, g[1:])), g
     print(hot, g[:10])
 d = pathlib.Path(tempfile.mkdtemp()); (d / "studio").mkdir()
 for n in ("films", "voice"): shutil.copytree(ROOT / "my-film" / n, d / "my-film" / n)
