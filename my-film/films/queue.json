@@ -4147,6 +4147,35 @@
   "rush": true
  },
  {
+  "slug": "purple-short",
+  "comp": "Purple-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 460,
+  "start": 0,
+  "audio": "purple",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Nobody here is PURPLE... 💜👀 #funny",
+  "description": "Not a true story. Probably. Somebody drew a moustache on the yellow one, and there is no purple crayon here. Look very closely between the red one and the blue one.\n\nWhen did you see it?\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #funny #crayon #drawing #animation",
+  "tags": [
+   "crayon",
+   "crayons",
+   "purple",
+   "red and blue",
+   "drawing",
+   "mystery",
+   "funny",
+   "paper animation",
+   "animation",
+   "shorts"
+  ],
+  "hook": "Who is the PURPLE one?",
+  "egg": 170,
+  "ok": "1 Jan 2027",
+  "rush": true
+ },
+ {
   "slug": "midnight-short",
   "comp": "Midnight-short",
   "kind": "short",
