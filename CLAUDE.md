@@ -21,8 +21,10 @@ They are switched off. Leave them alone.
 
 **Since 27 December, evening:** the owner wants as many as YouTube accepts. `studio/queue_state.py` remembers the
 count at which YouTube last refused (`held` in `pause.json`), tries for more after 20 hours, waits up to 90 minutes for the
-next free place. **Since 31 December every video goes public in the American afternoon and evening**, as the owner asked: every 30 minutes from 19:10 to 00:40 UTC
-(2:10 to 7:40 pm in New York, 10:10 pm to 3:40 am in Baghdad), with places in between only when YouTube allows more than twelve. Test: `python3 studio/test_slots.py`.
+next free place. **Every video goes public during the American day** (the owner asked for American hours on 31 December): since 1 January 2027 one
+every 75 minutes from 13:05 to 00:20 UTC (8:05 am to 7:20 pm in New York, 4:05 pm to 3:20 am in Baghdad), places in between only when everything in the next 36 hours is taken. Test: `python3 studio/test_slots.py`.
+Never squeeze them closer again. On 31 December ten went out 30 minutes apart and the last three (heel, hole, tug) got 4, 0 and 7 views in ten hours. Over all 60 videos: with six or more
+others in the four hours before it, 4 of 6 were never shown to anybody; otherwise 9 of 54. One that is not shown in its first hours stays at zero (lag, moles, stone, shy). Look again after a week of the new hours.
 What follows was the state on the morning of 27 December; its hours no longer hold.
 YouTube takes about **10 uploads in 24 hours** from this channel (it refused the eleventh on 27 December 2026). So a day is **ten shorts**, or nine and a film twice a week (the first three films got 0 to 2 views, the shorts up to 1,214), 75 minutes or more apart, between 13:00 and 01:00 UTC (4 pm to 4 am in Baghdad: the owner's choice, daytime and evening in America), and every place goes to the strongest finished short: put the strongest first in `queue.json`. The writing target is at least **two films and six shorts a day**: two stories and two mini stories (shorts of their own, 15 to 30 seconds, no film). Each story gives one film (2 to 3 minutes)
 and two shorts (15 to 35 seconds, different moments, each starting on a joke). Quality comes first. A

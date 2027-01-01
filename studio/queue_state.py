@@ -30,11 +30,12 @@ def voiced(e):
 
 
 FILM_GAP = 84.0  # hours between two films
-# When videos go public, UTC minutes after midnight: every 30 minutes from 19:10 to 00:40. That is 2:10 to 7:40 pm in New York and
-# 10:10 pm to 3:40 am in Baghdad: all of them in the American afternoon and evening, as the owner asked on 31 December 2026.
+# When videos go public, UTC minutes after midnight: every 75 minutes from 13:05 to 00:20. That is 8:05 am to 7:20 pm in New York (the whole
+# American day) and 4:05 pm to 3:20 am in Baghdad. Spread out on 1 January 2027: of the shorts with six or more others in the four hours before
+# them 4 of 6 were never shown to anybody (under 100 views), of all the others 9 of 54. An evening with ten of them wastes the last three.
 # YouTube itself publishes at that minute, because GitHub starts its timers hours late or not at all.
-SLOTS = [19 * 60 + 10 + 30 * i for i in range(12)]
-BETWEEN = [m + 15 for m in SLOTS]  # used only when an evening's own places are gone, so a higher limit at YouTube still fits into it
+SLOTS = [13 * 60 + 5 + 75 * i for i in range(10)]
+BETWEEN = [m + 37 for m in SLOTS]  # used only when every place up to AHEAD is gone, so a higher limit at YouTube still fits in
 AHEAD = 36.0  # hours: how far ahead videos may wait on YouTube
 DAILY = 24  # our own ceiling. YouTube's is lower for a young channel (ten on 27 December 2026) and grows: see held()
 DAY = 86400 + 120  # YouTube counts a rolling day; two minutes for rounding
@@ -50,7 +51,7 @@ def slot(now=None):
     now = time.time() if now is None else now
     taken = {when(v["goes"]) for v in state().values() if v.get("goes")}
     day = int(now // 86400 - 1) * 86400
-    free = (day + d * 86400 + m * 60 for d in range(4) for row in (SLOTS, BETWEEN) for m in row)
+    free = (day + d * 86400 + m * 60 for row in (SLOTS, BETWEEN) for d in range(4) for m in row)
     return next((t for t in free if now + 900 <= t <= now + AHEAD * 3600 and t not in taken), None)
 
 
