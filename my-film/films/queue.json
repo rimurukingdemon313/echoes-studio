@@ -4260,5 +4260,34 @@
   "egg": 206,
   "ok": "1 Jan 2027",
   "rush": true
+ },
+ {
+  "slug": "scuff-short",
+  "comp": "Scuff-short",
+  "kind": "short",
+  "family": "love",
+  "frames": 456,
+  "start": 0,
+  "audio": "scuff",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Why is he so DIRTY? ⚽🥺 #football",
+  "description": "Not a true story. Probably. They laugh at him. Look at the photos on the wall behind them. Who is in every single one?\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #football #soccer #funny #animation",
+  "tags": [
+   "football",
+   "soccer",
+   "goal",
+   "last second goal",
+   "underdog",
+   "funny",
+   "ball",
+   "paper animation",
+   "animation",
+   "shorts"
+  ],
+  "hook": "Why is he so DIRTY?",
+  "egg": 330,
+  "ok": "1 Jan 2027",
+  "rush": true
  }
 ]
