@@ -196,6 +196,18 @@ Puzzles, mind tricks, aura, blocks, epics, history and comedy together: 0 of 26 
 - New stories are small heroes first: an everyday thing everybody treats the same way, and how that feels for the thing. Family "love". The other kinds keep the places in between, for variety.
 - Every one in its own world: new place, new colours, new hero, another kind of ending. The same story with another object is what YouTube calls repetitious.
 
+## The first week in numbers (2 January 2027, 60 shorts public for ten hours or more)
+
+- The usual short gets about 1,200 views, whatever its family, length or day. What differs is how often one leaps (over 3,000): **small heroes and hearts 6 of 17, everything else 2 of 43**.
+- **Small heroes shown between 18 and 21 UTC: 5 of 7 leapt.** At other hours 1 of 10. Other kinds do not care about the hour. So `adapt.py` (`PRIME`) gives a hot family 18:05 and 20:35 UTC.
+  With this many comparisons some of it may be luck: look again when twenty of them have run at those hours.
+- Dead (under about 100 views): 7 of 24 on evenings with twelve uploads, 2 of 36 on evenings with ten or fewer; from the seventh of an evening on 6 of 19, before that 3 of 41. So never more than ten.
+- Titles that ask something leapt 5 of 17 times, statements 3 of 43. A question about a feeling ("Will he ever fit in?"), not a quiz. A hashtag in the title made no visible difference.
+- Spoken shorts: none of 11 has leapt, two died. They stay for variety, at most two of any ten.
+- The last 24 and the next 24 side by side: different places, colours, heroes and endings. No two look like one template.
+- Wordless stock is the narrow point: 37 on 2 January against eight used a day. Write at least four wordless ones a day; spoken ones are plenty.
+- Large flashing areas: never more than three changes a second (photosensitive viewers, and YouTube warns about it).
+
 ## Watched to the end, and again (31 December)
 
 Read from the watch-time figures of 21 shorts, their first days only. A small sample: a direction, not a law. The numbers themselves stay out of this public repository.

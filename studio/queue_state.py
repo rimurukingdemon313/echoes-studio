@@ -128,7 +128,7 @@ def film(kind):
     if kind == "short" and ready:
         try:
             import adapt
-            return adapt.order([e for e in queue if e["slug"] in done or e in ready], done, json.loads((HERE / "stats.json").read_text()))[0]
+            return adapt.order([e for e in queue if e["slug"] in done or e in ready], done, json.loads((HERE / "stats.json").read_text()), place=slot())[0]
         except Exception as x: # never stop publishing over a wrong number
             print("adapt.py failed, using the queue's own order:", repr(x), file=sys.stderr)
     return ready[0] if ready else None

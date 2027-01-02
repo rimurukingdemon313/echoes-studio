@@ -4349,6 +4349,35 @@
   "ok": "2 Jan 2027"
  },
  {
+  "slug": "lights-short",
+  "comp": "Lights-short",
+  "kind": "short",
+  "family": "comedy",
+  "frames": 456,
+  "start": 0,
+  "audio": "lights",
+  "silent": true,
+  "speed": 1.0,
+  "title": "Is the thing on my chair... ALIVE? 🪑👀",
+  "description": "Not a true story. Probably. Lights on: clothes. Lights off: not clothes.\n\nLook under the bed in the very first second. He was not guarding the chair.\n\nDid your chair do this too?\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #monster #funny #bedtime #animation",
+  "tags": [
+   "clothes on a chair",
+   "monster under the bed",
+   "lights off",
+   "bedtime",
+   "monster",
+   "relatable",
+   "funny",
+   "plot twist",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "It's just clothes...",
+  "egg": 378,
+  "rush": true,
+  "ok": "2 Jan 2027"
+ },
+ {
   "slug": "penny-short",
   "comp": "Penny-short",
   "kind": "short",

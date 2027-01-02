@@ -12,6 +12,7 @@ HERE = pathlib.Path(__file__).parent
 FAMILIES = ("history", "facts", "blocks", "epic", "loop", "puzzle", "love", "myth", "comedy", "mind", "aura")
 MOST, OF = 4, 10
 HOT = 5  # of any ten, for a family that takes off often: at least two leaps, and one video in four (1 January 2027: small heroes and hearts 4 of 10, loops 2 of 9, everything else 0 of 26)
+PRIME = 4  # index in queue_state.SLOTS of 18:05 UTC. A hot family gets 18:05 and 20:35 (early afternoon in New York): in the first week 5 of 7 small heroes shown between 18 and 21 UTC leapt, 1 of 10 at other hours
 TALK = 2  # long spoken shorts in any ten: half of their viewers leave before the middle, wordless ones are watched to the end and again
 
 
@@ -64,9 +65,10 @@ def score(e, known, place):
     return fam[0] + 0.5 / math.sqrt(fam[1] + 1) + 0.4 * voice[0] + 0.4 * size[0] - 0.02 * place + 9 * int(e.get("rush") or 0)  # "rush": true: the follow-up of a leap goes first, still never two of a family in a row. 2: the owner wants this one next, whatever came before it
 
 
-def order(queue, state, stats, now=None):
-    """The waiting entries given in `queue` that are not in `state`, best first, kept mixed."""
-    from queue_state import when
+def order(queue, state, stats, now=None, place=None):
+    """The waiting entries given in `queue` that are not in `state`, best first, kept mixed. `place`: when the first of them goes public."""
+    from queue_state import when, SLOTS
+    m = None if place is None else int(place % 86400 // 60); spot = next((i for i, x in enumerate(SLOTS) if x % 1440 == m), None)  # the last place is after midnight
     now = time.time() if now is None else now
     fam = {e["slug"]: e.get("family") for e in queue if e["kind"] == "short"}
     talk = {e["slug"]: talks(e) for e in queue}
@@ -77,8 +79,9 @@ def order(queue, state, stats, now=None):
     tries = [e.get("family") for e, _ in res]; wins = [e.get("family") for e, v in res if v >= 3 * max(mid, 30)]; hot = {f for f in wins if wins.count(f) >= 2 and wins.count(f) * 4 >= tries.count(f)}
     left = sorted(((score(e, known, i), e) for i, e in enumerate([e for e in queue if e["kind"] == "short" and e["slug"] not in state])), key=lambda x: -x[0]); out = []
     while left:
-        def free(e): f = e.get("family"); return gone[-1:] != [f] and gone[-(OF - 1):].count(f) < (HOT if f in hot else MOST) and not (talks(e) and f not in loud and sum(said[-(OF - 1):]) >= TALK)
-        n = (left[0] if int(left[0][1].get("rush") or 0) > 1 else None) or next((x for x in left if free(x[1])), None) or next((x for x in left if gone[-1:] != [x[1].get("family")]), left[0])
+        here = None if spot is None else (spot + len(out)) % len(SLOTS)
+        def free(e): f = e.get("family"); return gone[-1:] != [f] and not (f in hot and here == PRIME - 1) and gone[-(OF - 1):].count(f) < (HOT if f in hot else MOST) and not (talks(e) and f not in loud and sum(said[-(OF - 1):]) >= TALK)
+        n = (left[0] if int(left[0][1].get("rush") or 0) > 1 else None) or (next((x for x in left if x[1].get("family") in hot and free(x[1])), None) if here == PRIME else None) or next((x for x in left if free(x[1])), None) or next((x for x in left if gone[-1:] != [x[1].get("family")]), left[0])
         left.remove(n); out.append(n[1]); gone.append(n[1].get("family")); said.append(talks(n[1]))
     return out
 
@@ -96,4 +99,4 @@ if __name__ == "__main__":
     print(f"GOAL by {BY}: {a:,.0f} public views a day of the {b:,.0f} needed ({b / max(a, 1):.0f} times more); {c} of {SUBS} subscribers, {max(d, 0):.0f} a day needed")
     for k, v in T.items():
         if isinstance(v, dict) and v.get("trouble"): print("TROUBLE:", k, v["trouble"], "- see 'Ready for the Partner Program review' in CLAUDE.md")
-    print("NEXT:", ", ".join(f"{e['slug'][:-6]} ({e.get('family')})" for e in order([e for e in Q if e["slug"] in S or q.voiced(e)], S, T))[:900])
+    print("NEXT:", ", ".join(f"{e['slug'][:-6]} ({e.get('family')})" for e in order([e for e in Q if e["slug"] in S or q.voiced(e)], S, T, place=q.slot()))[:900])
