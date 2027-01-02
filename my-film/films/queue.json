@@ -4320,6 +4320,35 @@
   "ok": "2 Jan 2027"
  },
  {
+  "slug": "tin-short",
+  "comp": "Tin-short",
+  "kind": "short",
+  "family": "comedy",
+  "frames": 462,
+  "start": 0,
+  "audio": "tin",
+  "silent": true,
+  "speed": 1.0,
+  "title": "There are cookies in there... right? 🍪😭",
+  "description": "Not a true story. Probably. He climbs all the way up for one cookie. Every box in this house is a liar.\n\nLook at the floor in the very first second. He walked right past them.\n\nWhat was in YOUR cookie tin?\n\nPaper world and music made in code, with AI help.\n\n🥚 A golden egg hides in every new short. Did you find it?\n\n#shorts #funny #cat #cookies #animation",
+  "tags": [
+   "cookie tin",
+   "sewing kit",
+   "cookies",
+   "cat",
+   "funny cat",
+   "grandma",
+   "relatable",
+   "comedy",
+   "paper animation",
+   "shorts"
+  ],
+  "hook": "He just wants a COOKIE",
+  "egg": 306,
+  "rush": true,
+  "ok": "2 Jan 2027"
+ },
+ {
   "slug": "penny-short",
   "comp": "Penny-short",
   "kind": "short",
